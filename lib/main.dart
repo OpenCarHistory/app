@@ -1,0 +1,330 @@
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+
+import 'car.dart';
+
+const ink = Color(0xff112f35);
+const teal = Color(0xff006857);
+const mint = Color(0xffb4f1d5);
+const paper = Color(0xfff3f5f2);
+
+void main() => runApp(
+  MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'OpenCarHistory',
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: teal),
+      scaffoldBackgroundColor: paper,
+    ),
+    home: const Catalog(),
+  ),
+);
+
+class Catalog extends StatefulWidget {
+  const Catalog({super.key});
+  @override
+  State<Catalog> createState() => _CatalogState();
+}
+
+class _CatalogState extends State<Catalog> {
+  final query = TextEditingController();
+  List<Car>? cars;
+  List<Car> results = [];
+  final selected = <Car>[];
+  bool failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    load();
+  }
+
+  Future<void> load() async {
+    try {
+      final rows =
+          jsonDecode(await rootBundle.loadString('assets/ademe.json')) as List;
+      if (!mounted) return;
+      cars = rows.map((r) => Car(List<String>.from(r as List))).toList();
+      search(query.text);
+    } catch (_) {
+      if (mounted) setState(() => failed = true);
+    }
+  }
+
+  void search(String value) {
+    final terms = normalize(value).split(' ');
+    setState(() {
+      results = normalize(value).isEmpty
+          ? []
+          : (cars ?? <Car>[]).where((car) => car.matches(terms)).toList();
+    });
+  }
+
+  @override
+  void dispose() {
+    query.dispose();
+    super.dispose();
+  }
+
+  void compare() {
+    final cars = selected.toList();
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              cars.length == 1 ? 'Fiche technique' : 'Comparatif',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 12),
+            for (final row in <String, String Function(Car)>{
+              'Version': (c) => '${c.make} ${c.name}',
+              'CNIT': (c) => c.cnit,
+              'Type, variante, version': (c) => c.fields[10],
+              'Énergie': (c) => c.fuel,
+              'Boîte · code ADEME': (c) => c.fields[9],
+              'Puissance': (c) => c.hp == null
+                  ? '—'
+                  : '${c.fields[4]} kW · ≈ ${c.hp!.round()} ch',
+              'Masse en ordre de marche': (c) => '${c.weight} kg',
+              'Puissance par tonne · masse minimale': (c) =>
+                  c.hpPerTonne == null
+                  ? '—'
+                  : '${c.hpPerTonne!.toStringAsFixed(1)} ch/t',
+              'Consommation mixte homologuée': (c) =>
+                  c.fields[7].isEmpty ? '—' : '${c.fields[7]} L/100 km',
+              'Émissions de CO2': (c) =>
+                  c.fields[8].isEmpty ? '—' : '${c.fields[8]} g/km',
+            }.entries) ...[
+              Text(row.key, style: const TextStyle(color: teal, fontSize: 13)),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final car in cars)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 8, top: 4),
+                        child: SelectableText(
+                          row.value(car),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const Divider(height: 22),
+            ],
+            const Text(
+              'ADEME · Mars 2015. Valeurs du type homologué. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Fermer'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 820),
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                color: ink,
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      children: [
+                        Icon(Icons.directions_car_outlined, color: mint),
+                        SizedBox(width: 8),
+                        Text(
+                          'OpenCarHistory',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 19,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 15),
+                    const Text(
+                      'Catalogue ADEME  /  Mars 2015',
+                      style: TextStyle(
+                        color: mint,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: query,
+                      onChanged: search,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      decoration: InputDecoration(
+                        hintText: 'Modèle ou CNIT (case D.2.1)',
+                        filled: true,
+                        fillColor: Colors.white,
+                        prefixIcon: const Icon(Icons.search),
+                        suffixIcon: query.text.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: 'Effacer',
+                                icon: const Icon(Icons.close),
+                                onPressed: () {
+                                  query.clear();
+                                  search('');
+                                },
+                              ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: failed
+                    ? const Center(
+                        child: Text(
+                          'Catalogue indisponible. Recharge la page.',
+                        ),
+                      )
+                    : cars == null
+                    ? const Center(child: CircularProgressIndicator())
+                    : results.isEmpty
+                    ? ListView(
+                        padding: const EdgeInsets.all(22),
+                        children: [
+                          Text(
+                            query.text.isEmpty
+                                ? 'Comparer deux versions'
+                                : 'Aucune version trouvée',
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
+                          const SizedBox(height: 10),
+                          const Text(
+                            'Recherche locale dans 20 819 CNIT. Cette archive couvre les types référencés en mars 2015. Elle ne contient ni plaques ni historiques individuels.',
+                          ),
+                          const SizedBox(height: 18),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final s in [
+                                'Mégane dCi',
+                                'Golf',
+                                'M10ALFVP000G340',
+                              ])
+                                ActionChip(
+                                  label: Text(s),
+                                  onPressed: () {
+                                    query.text = s;
+                                    search(s);
+                                  },
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 24),
+                          const Text(
+                            'Coche une fiche, puis cherche une seconde voiture. La sélection reste en mémoire jusqu’au rechargement de la page.',
+                          ),
+                        ],
+                      )
+                    : ListView.builder(
+                        key: ValueKey(query.text),
+                        itemCount: results.length + 1,
+                        padding: const EdgeInsets.all(12),
+                        itemBuilder: (context, index) {
+                          if (index == 0)
+                            return Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                '${results.length} résultat(s) · choisis jusqu’à 2 versions',
+                              ),
+                            );
+                          final c = results[index - 1];
+                          final active = selected.contains(c);
+                          return Card(
+                            elevation: 0,
+                            color: active ? mint : Colors.white,
+                            child: CheckboxListTile(
+                              value: active,
+                              activeColor: teal,
+                              title: Text(
+                                '${c.make} ${c.name}',
+                                style: const TextStyle(
+                                  color: ink,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              subtitle: Text(
+                                '${c.fuel} · ${c.hp == null ? "—" : "${c.hp!.round()} ch"} · ${c.weight} kg\n${c.cnit} · ${c.fields[9]}',
+                              ),
+                              onChanged: !active && selected.length == 2
+                                  ? null
+                                  : (_) => setState(() {
+                                      if (active) {
+                                        selected.remove(c);
+                                      } else {
+                                        selected.add(c);
+                                      }
+                                    }),
+                            ),
+                          );
+                        },
+                      ),
+              ),
+              if (selected.isNotEmpty)
+                Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      TextButton(
+                        onPressed: () => setState(selected.clear),
+                        child: const Text('Vider'),
+                      ),
+                      const Spacer(),
+                      FilledButton(
+                        onPressed: compare,
+                        style: FilledButton.styleFrom(backgroundColor: teal),
+                        child: Text(
+                          selected.length == 1
+                              ? 'Voir la fiche'
+                              : 'Comparer les 2',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}

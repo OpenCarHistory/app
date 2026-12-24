@@ -1,0 +1,17 @@
+name: opencarhistory
+description: Recherche et comparaison locales des types de véhicules français.
+publish_to: none
+version: 0.1.1+2
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+dependencies:
+  material_ui: 1.14.0
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ademe.json

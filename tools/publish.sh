@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Run explicitly from a fresh source archive. Never overwrites an existing branch.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export GH_HOST=github.com
+owner="${1:-}"
+repo="${2:-opencarhistory}"
+if [[ ! "$owner" =~ ^[A-Za-z0-9-]+$ || ! "$repo" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+  echo "Usage: bash tools/publish.sh COMPTE [DEPOT]" >&2
+  exit 2
+fi
+command -v gh >/dev/null || { echo "Installer GitHub CLI (gh)." >&2; exit 1; }
+command -v git >/dev/null
+login=$(gh api user --jq .login)
+[[ "$login" == "$owner" ]] || { echo "Compte GitHub actif différent du compte demandé." >&2; exit 1; }
+target="$owner/$repo"
+url="https://github.com/$target"
+if [[ -e .git ]] || git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "Utiliser un dossier fraîchement extrait en dehors de tout dépôt Git." >&2
+  exit 1
+fi
+# Refuse to publish new local files, including untracked documents.
+files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
+for f in "${files[@]}"; do
+  [[ -f "$f" && ! -L "$f" ]] || { echo "Fichier absent ou lien symbolique : $f" >&2; exit 1; }
+done
+if gh api "repos/$target" --silent 2>/dev/null; then
+  echo "$url existe déjà. Aucun changement." >&2
+  exit 1
+fi
+echo "Création du dépôt public $target et activation de GitHub Pages."
+id=$(gh api user --jq .id)
+git init -q -b main
+git add -- "${files[@]}"
+git -c user.name="$login" -c user.email="$id+$login@users.noreply.github.com" commit -qm "Initialiser le comparateur Flutter et les données ADEME"
+gh repo create "$target" --public --description "Comparateur automobile local en Flutter Web, basé sur les données ouvertes de l’ADEME."
+git remote add origin "$url.git"
+git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' push -u origin main
+if ! gh api --method POST "repos/$target/pages" -f build_type=workflow --silent; then
+  echo "Code publié. Dans $url/settings/pages choisir GitHub Actions et relancer le workflow." >&2
+  exit 1
+fi
+echo "Suivre la compilation et le déploiement sur $url/actions"
