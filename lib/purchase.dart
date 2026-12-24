@@ -1,10 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'inspection.dart';
+import 'inspection_ui.dart';
+
 /// Une déclaration ne modifie jamais les données d'homologation.
 class PurchaseFile {
   PurchaseFile(this.alias);
   final String alias;
+  final inspections = InspectionLog();
   String model = '';
   String mileage = '';
   bool fromSeller = false;
@@ -159,6 +163,11 @@ class _PurchasePageState extends State<PurchasePage> {
                         ),
                       ],
                     ),
+                  ),
+                  const Divider(height: 28),
+                  InspectionSection(
+                    key: ObjectKey(file.inspections),
+                    log: file.inspections,
                   ),
                   const Divider(height: 28),
                   OutlinedButton.icon(
