@@ -8,6 +8,12 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 2. Cocher une version pour ouvrir sa fiche. Conserver cette sélection et effectuer une deuxième recherche pour comparer deux voitures.
 3. Vérifier la puissance en kW, la masse en ordre de marche et les données d’homologation. Le rapport ch/t utilise la masse minimale. Les valeurs d’homologation ne prédisent pas la consommation réelle.
 
+## Préparer une demande au vendeur
+
+« Demander les documents » ouvre un brouillon modifiable, même sans modèle identifié. Le texte demande HistoVec, le dernier contrôle technique et les justificatifs d’entretien. La copie nécessite une action volontaire. Si elle échoue, sélectionner le texte puis utiliser la copie manuelle. Fermer la page supprime le brouillon de l’application. Une copie déjà effectuée reste dans le presse-papiers de l’appareil.
+
+Le [guide HistoVec acheteur](https://histovec.interieur.gouv.fr/histovec/acheteur) s’ouvre sur demande sans reprendre les valeurs saisies. Ne pas coller de lien de partage dans l’application. Un rapport manquant laisse l’historique à vérifier et un rapport consulté peut être incomplet.
+
 ## Couverture
 
 Source [ADEME, données des véhicules commercialisés en France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), édition de mars 2015, [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Extraction de 11 champs et suppression des espaces en bordure, sans dédoublonnage. 20 880 lignes, 20 819 CNIT distincts. Un CNIT peut correspondre à plusieurs lignes. Cette date désigne l’édition du catalogue, pas l’année d’immatriculation du véhicule. Les codes d’énergie inconnus restent affichés tels quels.
