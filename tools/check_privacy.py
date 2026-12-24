@@ -71,7 +71,7 @@ def run(browser):
     page.goto(HOME)
     ready()
     state()
-    field = page.get_by_role("textbox").first
+    field = page.get_by_role("textbox").filter(visible=True).first
     for offline in (False, True):
         context.set_offline(offline)
         before = len(requests)
