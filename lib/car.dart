@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 String normalize(String text) => text
     .toLowerCase()
     .replaceAll(RegExp('[éèêë]'), 'e')
@@ -5,25 +7,111 @@ String normalize(String text) => text
     .replaceAll(RegExp('[^a-z0-9]+'), ' ')
     .trim();
 
+const march2015 = CatalogEdition(
+  sourceId: 'ademe',
+  editionId: '2015-03',
+  label: 'ADEME · Mars 2015',
+  asset: 'assets/ademe.json',
+  schemaVersion: 1,
+);
+
+/// Le format historique n'a pas d'en-tête. Le descripteur fixe son contrat.
+class CatalogEdition {
+  const CatalogEdition({
+    required this.sourceId,
+    required this.editionId,
+    required this.label,
+    required this.asset,
+    required this.schemaVersion,
+  });
+
+  final String sourceId;
+  final String editionId;
+  final String label;
+  final String asset;
+  final int schemaVersion;
+
+  String get id => '$sourceId/$editionId';
+
+  List<Car> decode(String json) {
+    if (schemaVersion != 1) {
+      throw FormatException('Schéma inconnu pour $id');
+    }
+    final rows = jsonDecode(json);
+    if (rows is! List || rows.isEmpty) {
+      throw FormatException('Catalogue vide ou invalide pour $id');
+    }
+    return [for (var i = 0; i < rows.length; i++) _readRow(rows[i], i + 1)];
+  }
+
+  Car _readRow(Object? row, int number) {
+    if (row is! List ||
+        row.length != 11 ||
+        !row.every((value) => value is String) ||
+        row.take(3).any((value) => (value as String).trim().isEmpty)) {
+      throw FormatException('Ligne invalide $id/$number');
+    }
+    return Car._(this, number, List<String>.unmodifiable(row));
+  }
+}
+
 class Car {
-  Car(this.fields);
-  final List<String> fields;
-  String get make => fields[0];
-  String get name => fields[1];
-  String get cnit => fields[2];
+  Car._(this.edition, this.rowNumber, this.raw);
+
+  final CatalogEdition edition;
+  final int rowNumber;
+  final List<String> raw;
+  String get id => '${edition.id}/$rowNumber';
+
+  // Ordre v1 défini par FIELDS dans tools/catalog.py et docs/CATALOGUE.md.
+  String get make => raw[0];
+  String get name => raw[1];
+  String get cnit => raw[2];
+  String get energyCode => raw[3];
+  double? get kw => _number(raw[4]);
+  double? get mass => _number(raw[5], positive: true);
+  double? get maxMass => _number(raw[6], positive: true);
+  double? get consumption => _number(raw[7]);
+  double? get co2 => _number(raw[8]);
+  String get gearbox => raw[9];
+  String get tvv => raw[10];
+
+  static final _decimal = RegExp(r'^\d+([.,]\d+)?$');
+
+  static double? _number(String raw, {bool positive = false}) {
+    if (!_decimal.hasMatch(raw)) return null;
+    final value = double.tryParse(raw.replaceFirst(',', '.'));
+    if (value == null || !value.isFinite || (positive && value == 0)) {
+      return null;
+    }
+    return value;
+  }
+
   String get fuel =>
-      const {'GO': 'Diesel', 'ES': 'Essence', 'EL': 'Électrique'}[fields[3]] ??
-      fields[3];
-  double? get kw => double.tryParse(fields[4]);
-  double? get mass => double.tryParse(fields[5]);
-  double? get hp => kw == null ? null : kw! * 1.3596216173;
-  double? get hpPerTonne =>
-      hp == null || mass == null || mass! <= 0 ? null : hp! * 1000 / mass!;
-  String get weight => fields[5] == fields[6] || fields[6].isEmpty
-      ? fields[5]
-      : '${fields[5]}–${fields[6]}';
-  late final String searchKey = normalize(
-    '$make $name $cnit $fuel ${fields[10]}',
-  );
+      const {'GO': 'Diesel', 'ES': 'Essence', 'EL': 'Électrique'}[energyCode] ??
+      energyCode;
+  double? get hp {
+    final power = kw;
+    if (power == null) return null;
+    final result = power * 1.3596216173;
+    return result.isFinite ? result : null;
+  }
+
+  double? get hpPerTonne {
+    final power = hp;
+    final kg = mass;
+    if (power == null || kg == null) return null;
+    final ratio = power * 1000 / kg;
+    return ratio.isFinite ? ratio : null;
+  }
+
+  String? get weight {
+    final min = mass;
+    final max = maxMass;
+    if (min == null || (max != null && max < min)) return null;
+    return max == null || min == max ? raw[5] : '${raw[5]}–${raw[6]}';
+  }
+
+  late final String searchKey = normalize('$make $name $cnit $fuel $tvv');
   bool matches(List<String> terms) => terms.every(searchKey.contains);
 }
