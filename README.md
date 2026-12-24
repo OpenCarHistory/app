@@ -27,6 +27,8 @@ Avec Flutter déjà installé sur macOS ou Linux, exécuter `flutter pub get` pu
 
 `python3 tools/catalog.py` contrôle la structure du catalogue inclus. Pour reconstruire le fichier depuis l’archive officielle, utiliser `python3 tools/catalog.py --download`. L’empreinte de l’archive est vérifiée avant traitement.
 
+[Mesures de chargement mobile et méthode de comparaison](docs/PERFORMANCES.md)
+
 ## Publication et contribution
 
 [Configuration de GitHub et de Codex](docs/SETUP.md) · [Instructions pour les contributions](AGENTS.md)
