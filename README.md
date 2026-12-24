@@ -25,7 +25,7 @@ bash tools/check.sh
 
 Avec Flutter déjà installé sur macOS ou Linux, exécuter `flutter pub get` puis `flutter run -d chrome`. La cible initiale est le Web. Les projets Android et iOS restent à générer et tester.
 
-`python3 tools/catalog.py` contrôle la structure du catalogue inclus. Pour reconstruire le fichier depuis l’archive officielle, utiliser `python3 tools/catalog.py --download`. L’empreinte de l’archive est vérifiée avant traitement.
+`python3 tools/catalog.py` contrôle la structure du catalogue inclus. Le [schéma v1](docs/CATALOGUE.md) décrit les colonnes, les unités et les identifiants de provenance. Pour reconstruire le fichier depuis l’archive officielle, utiliser `python3 tools/catalog.py --download`. L’empreinte de l’archive est vérifiée avant traitement.
 
 ## Publication et contribution
 
