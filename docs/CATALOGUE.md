@@ -38,7 +38,17 @@ Le [convertisseur](../tools/catalog.py) sélectionne les colonnes CSV par nom da
 Le contrôle local vérifie les effectifs de mars 2015 (20 880 lignes, 20 819 CNIT distincts) et l’empreinte du JSON figé, distincte de celle du ZIP. Un échange de colonnes textuelles ou un tri peut être invisible au lecteur positionnel. L’empreinte en préparation protège contre cette dérive. La lecture dans le navigateur vérifie la structure, sans recalculer l’empreinte.
 
 - **#4** — attribuer un autre descripteur et un fichier distinct à chaque nouvelle édition, y compris une correction qui modifie les lignes ou leur ordre. Figer les empreintes, droits, unités et correspondances. Décoder séparément avant de réunir les candidats. Une structure incompatible demande un nouveau lecteur et une nouvelle version explicite. Rejeter une version inconnue.
-- **#5** — contrôler par édition les colonnes originales, valeurs invalides ou absentes, codes inconnus, bornes incohérentes et collisions. Les deux valeurs de masse restent accessibles indépendamment. Les contrôles statistiques futurs ne doivent pas renuméroter les lignes.
+- **#5** — contrôler par édition les colonnes originales, valeurs invalides ou absentes, codes inconnus, bornes incohérentes et collisions. Les deux valeurs de masse restent accessibles indépendamment. Les contrôles statistiques ne doivent pas renuméroter les lignes.
 - **#7** — lire la provenance sur chaque fiche via `car.edition`. Compléter les descripteurs avec les références publiques et mentions vérifiées avant d’exposer plusieurs éditions ensemble.
 
 Rejouer les tests locaux et la compilation avec `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh` après la [préparation](../README.md). Les tests utilisent le lot inclus et deux éditions fictives, sans accès à un catalogue distant.
+
+## Qualité par édition
+
+`python3 tools/catalog.py` produit un rapport JSON agrégé hors ligne, également exécuté par `tools/check.sh` avec les tests synthétiques. Pour mars 2015, 20 880 lignes, 20 819 CNIT distincts et 61 codes partagés. La puissance, la consommation mixte et le CO₂ manquent chacun sur 56 lignes (0,2682 %). Les huit autres champs sont renseignés sur tout le lot.
+
+- **Blocage** — structure, clé obligatoire absente, valeur numérique illisible ou non finie, suffixe d’unité, masse nulle ou bornes inversées, effectif ou empreinte inattendus. Le message indique l’édition, la règle et le compte sans recopier une ligne.
+- **À examiner** — les collisions et absences facultatives sont quantifiées, sans suppression. Un code énergie extérieur aux treize codes observés dans cette édition déclenche une alerte. Les codes recensés ne constituent pas une nomenclature universelle.
+- **Limite** — les nombres doivent être fournis sans suffixe dans les unités du schéma v1. Le contrôle repère un suffixe inattendu, mais un nombre seul ne permet pas de détecter un changement d’unité implicite. Vérifier la notice avant tout ajout d’édition.
+
+Pour une nouvelle source compatible, appeler `audit` séparément avec son identifiant et ses codes connus, puis contrôler ses propres effectifs et empreintes. Ne jamais agréger les collisions entre éditions.
