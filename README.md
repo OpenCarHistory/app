@@ -15,7 +15,7 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 
 **Relevés HistoVec.** Dans un dossier, recopier seulement les mentions visibles sur le rapport consulté. Conserver la date du fait et celle de consultation séparément, sans inventer de date. Chaque saisie reste à vérifier tant que sa transcription n’est pas confirmée. Une correction retire la confirmation. Le nombre de propriétaires doit être explicitement indiqué. Il ne se déduit pas des changements de titulaire. Un rapport partiel ne permet pas d’exclure un accident.
 
-Changer de dossier ou revenir au catalogue conserve la saisie en mémoire. Un rechargement complet réinitialise les dossiers. Les commandes d’effacement demandent confirmation et laissent les sélections publiques intactes. N’indiquer ni coordonnées, ni plaque, ni VIN, ni lien de partage.
+Changer de dossier ou revenir au catalogue conserve la saisie en mémoire. Un rechargement complet réinitialise les dossiers. Les commandes d’effacement demandent confirmation et laissent les sélections publiques intactes. Ne pas saisir de coordonnées ni de lien de partage. Réserver le VIN ou la plaque à la [comparaison locale facultative](docs/IDENTIFIANTS.md).
 
 ## Préparer une demande au vendeur
 

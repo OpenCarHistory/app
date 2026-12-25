@@ -6,6 +6,7 @@ import 'history_ui.dart';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opencarhistory/identifiers.dart';
 
 import 'inspection.dart';
 import 'inspection_ui.dart';
@@ -19,6 +20,7 @@ class PurchaseFile {
   final inspections = InspectionLog();
   Car? candidate;
   String model = '';
+  final matches = <Identifier, MatchResult>{};
   String mileage = '';
   bool fromSeller = false;
   final history = <HistoryFact>[];
@@ -155,7 +157,7 @@ class _PurchasePageState extends State<PurchasePage> {
                 children: [
                   const Text(
                     'Ces dossiers restent en mémoire sur cet appareil. Recharger la page efface les deux dossiers. '
-                    'Ne saisis ni nom, ni plaque, ni VIN, ni lien privé.',
+                    'Évite tout nom ou lien privé. Réserve le VIN et la plaque aux champs de comparaison masqués.',
                   ),
                   const SizedBox(height: 16),
                   SegmentedButton<int>(
@@ -292,6 +294,16 @@ class _PurchasePageState extends State<PurchasePage> {
                         ),
                       ],
                     ),
+                  ),
+                  IdentifierSection(
+                    results: file.matches,
+                    onChange: (type, result) => setState(() {
+                      if (result == null) {
+                        file.matches.remove(type);
+                      } else {
+                        file.matches[type] = result;
+                      }
+                    }),
                   ),
                   const Divider(height: 28),
                   InspectionSection(
