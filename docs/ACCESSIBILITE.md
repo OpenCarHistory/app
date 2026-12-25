@@ -1,0 +1,39 @@
+# Recette mobile et accessibilité
+
+Dans le catalogue, les deux modes de recherche restent accessibles en paysage. Sous 400 px de hauteur disponible ou avec un texte de 16 px agrandi à 24 px ou plus, utiliser le bouton « Mode de recherche » à gauche du champ. Changer de mode efface la requête et garde les fiches cochées. Fermer le clavier pour afficher la barre de comparaison.
+
+## Essais reproductibles
+
+Utiliser uniquement les exemples du catalogue et des valeurs fictives. Exécuter `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`. Pour rejouer les cinq tests ciblés, utiliser `flutter --no-version-check test --no-pub test/accessibility_test.dart`.
+
+- Aux largeurs 320, 360 et 390 px, rechercher une version au libellé long, la cocher, pivoter et passer à la recherche par CNIT. Vérifier que « Voir la fiche » reste accessible. Revenir en portrait, agrandir le texte à 200 % et simuler 310 px occupés par le clavier. Essayer « Effacer », fermer le clavier, ouvrir la fiche et revenir avec Échap.
+- Comparer deux versions et inverser les colonnes. Le nom accessible d’une valeur inclut le champ et sa position. Vérifier que la position suit la valeur après inversion. Une comparaison reste lisible sans couleur grâce aux signes des écarts et aux mentions gauche et droite.
+- Injecter une ligne incomplète. Le message « Catalogue indisponible » doit être annoncé comme une mise à jour. Ouvrir « Mes dossiers », puis utiliser Tab et Entrée pour revenir au message. Le test contrôle la région dynamique et la navigation, sans évaluer la restitution vocale.
+
+## Contraste
+
+Rapports de luminance relative sRGB calculés sur les couleurs opaques du catalogue, arrondis au centième. Le seuil de référence pour le texte courant est 4,5 pour 1.
+
+| Premier plan | Fond | Rapport |
+|---|---|---|
+| Encre #112F35 | Blanc #FFFFFF | 14,17 |
+| Encre #112F35 | Menthe #B4F1D5 | 11,12 |
+| Vert #006857 | Blanc #FFFFFF | 6,74 |
+| Vert #006857 | Papier #F3F5F2 | 6,14 |
+
+Ce relevé couvre les couleurs indiquées. Les thèmes système, états désactivés et contours de focus nécessitent une vérification distincte.
+
+## À contrôler sur téléphone
+
+Les tests de widgets simulent la fenêtre, le clavier et la taille du texte. Ils ne reproduisent pas un téléphone physique. La lecture de l’arbre d’accessibilité Web ne valide pas la restitution par un lecteur d’écran.
+
+1. Sur iPhone avec VoiceOver puis sur Android avec TalkBack, atteindre la recherche par balayage, changer de mode, saisir une requête fictive sans résultat et l’effacer.
+2. Rechercher « Mégane dCi », sélectionner deux versions, ouvrir le comparatif et inverser. Vérifier à voix haute le champ, la valeur et la position de chaque colonne, puis le retour du focus à la fermeture.
+3. Ouvrir « Mes dossiers », renseigner une version fictive, corriger un kilométrage invalide et relire la synthèse à 200 %. Vérifier la portée des messages, la visibilité du focus et l’accès aux actions en portrait et paysage, clavier ouvert puis fermé.
+4. Consigner appareil, OS, navigateur, lecteur, étape et écart. Ne joindre ni document, ni identifiant, ni capture de saisie personnelle.
+
+## Résultats locaux
+
+Sur Linux x86-64, Flutter 3.50.4 et Chromium 156 sans interface graphique, les cinq tests de widgets passent. Avec les interactions tactiles simulées et l’arbre d’accessibilité activé, les bascules modèle → CNIT → modèle ont été rejouées à 640 × 320, 720 × 360 et 844 × 390 après rotation. Avant correction, ces trois vues perdaient le sélecteur. L’accueil vide, l’erreur de chargement, une fiche avec des champs absents et deux versions comparées ont aussi été contrôlés à 320 px.
+
+La restitution vocale et le clavier virtuel sur téléphone physique restent à tester. Le retour par Tab et Entrée est couvert sur le trajet dossier → erreur. L’ordre de focus complet sur téléphone reste à parcourir.
