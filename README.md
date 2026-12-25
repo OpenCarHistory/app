@@ -34,6 +34,6 @@ Avec Flutter déjà installé sur macOS ou Linux, exécuter `flutter pub get` pu
 Prochaines étapes proposées, par ordre de priorité
 
 - Ajouter les autres millésimes ouverts en indiquant la date de chaque source et les ambiguïtés de correspondance.
-- Analyser localement les documents fournis par le vendeur, avec validation des champs et distinction entre données absentes et faits établis.
+- Privilégier la transcription guidée des justificatifs. La [lecture locale de PDF](docs/LECTURE_PDF.md) reste expérimentale et désactivée.
 - Croiser les relevés kilométriques et afficher les rappels potentiels avec un lien vers la vérification constructeur.
 - Ajouter des essais d’installation et de fonctionnement hors ligne sur iPhone et Android.
