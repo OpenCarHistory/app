@@ -12,7 +12,15 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 
 **Critère facultatif « CT favorable documenté avant déplacement ».** Seul un résultat favorable sur le dernier PV daté peut satisfaire ce critère personnel. Une contre-visite à effectuer ou un résultat manquant reste en attente. Un PV sans date, des résultats contradictoires le même jour ou une déclaration de contrôle plus récente demandent une clarification. L’ordre de saisie ne décide pas du dernier contrôle. Modifier ou supprimer un relevé recalcule ce statut. Le kilométrage est indépendant de ce critère. Aucune conclusion sur la validité juridique du CT.
 
+**Relevés HistoVec.** Dans un dossier, recopier seulement les mentions visibles sur le rapport consulté. Conserver la date du fait et celle de consultation séparément, sans inventer de date. Chaque saisie reste à vérifier tant que sa transcription n’est pas confirmée. Une correction retire la confirmation. Le nombre de propriétaires doit être explicitement indiqué. Il ne se déduit pas des changements de titulaire. Un rapport partiel ne permet pas d’exclure un accident.
+
 Changer de dossier ou revenir au catalogue conserve la saisie en mémoire. Un rechargement complet réinitialise les dossiers. Les commandes d’effacement demandent confirmation et laissent les sélections publiques intactes. N’indiquer ni coordonnées, ni plaque, ni VIN, ni lien de partage.
+
+## Préparer une demande au vendeur
+
+« Demander les documents » ouvre un brouillon modifiable, même sans modèle identifié. Le texte demande HistoVec, le dernier contrôle technique et les justificatifs d’entretien. La copie nécessite une action volontaire. Si elle échoue, sélectionner le texte puis utiliser la copie manuelle. Fermer la page supprime le brouillon de l’application. Une copie déjà effectuée reste dans le presse-papiers de l’appareil.
+
+Le [guide HistoVec acheteur](https://histovec.interieur.gouv.fr/histovec/acheteur) s’ouvre sur demande sans reprendre les valeurs saisies. Ne pas coller de lien de partage dans l’application. Un rapport manquant laisse l’historique à vérifier et un rapport consulté peut être incomplet.
 
 ## Couverture
 
