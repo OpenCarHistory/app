@@ -1,9 +1,16 @@
 import 'dart:convert';
 
+import 'public_page.dart';
+
 String normalize(String text) => text
     .toLowerCase()
     .replaceAll(RegExp('[éèêë]'), 'e')
     .replaceAll(RegExp('[àâä]'), 'a')
+    .replaceAll(RegExp('[îïìí]'), 'i')
+    .replaceAll(RegExp('[ôöòó]'), 'o')
+    .replaceAll(RegExp('[ûüùú]'), 'u')
+    .replaceAll('ç', 'c')
+    .replaceAll('œ', 'oe')
     .replaceAll(RegExp('[^a-z0-9]+'), ' ')
     .trim();
 
@@ -13,6 +20,8 @@ const march2015 = CatalogEdition(
   label: 'ADEME · Mars 2015',
   asset: 'assets/ademe.json',
   schemaVersion: 1,
+  publicNotice: PublicPage.ademe,
+  license: 'Licence Ouverte',
 );
 
 /// Le format historique n'a pas d'en-tête. Le descripteur fixe son contrat.
@@ -23,6 +32,8 @@ class CatalogEdition {
     required this.label,
     required this.asset,
     required this.schemaVersion,
+    this.publicNotice,
+    this.license,
   });
 
   final String sourceId;
@@ -30,6 +41,8 @@ class CatalogEdition {
   final String label;
   final String asset;
   final int schemaVersion;
+  final PublicPage? publicNotice;
+  final String? license;
 
   String get id => '$sourceId/$editionId';
 
@@ -112,6 +125,47 @@ class Car {
     return max == null || min == max ? raw[5] : '${raw[5]}–${raw[6]}';
   }
 
+  late final String code = normalize(cnit).replaceAll(' ', '');
   late final String searchKey = normalize('$make $name $cnit $fuel $tvv');
   bool matches(List<String> terms) => terms.every(searchKey.contains);
+}
+
+/// Le schéma v1 n’identifie pas le cycle de mesure de la consommation et du CO₂.
+Iterable<String> differences(Car left, Car right) sync* {
+  final measures = <(String, String, double? Function(Car))>[
+    ('Puissance', 'kW', (c) => c.kw),
+    ('Masse minimale', 'kg', (c) => c.weight == null ? null : c.mass),
+    (
+      'Puissance par tonne',
+      'ch/t',
+      (c) => c.weight == null ? null : c.hpPerTonne,
+    ),
+  ];
+  for (final (label, unit, read) in measures) {
+    final a = read(left), b = read(right);
+    if (a == null || b == null) {
+      yield '$label · écart indisponible';
+      continue;
+    }
+    final delta = b - a;
+    final sign = delta == 0
+        ? ''
+        : delta < 0
+        ? '-'
+        : '+';
+    final value = delta
+        .abs()
+        .toStringAsFixed(1)
+        .replaceFirst(RegExp(r'\.0$'), '')
+        .replaceFirst('.', ',');
+    yield '$label · $sign${value == "0" && delta != 0 ? "< 0,1" : value} $unit';
+  }
+  for (final (label, a, b) in [
+    ('Énergie', left.fuel, right.fuel),
+    ('Boîte', left.gearbox, right.gearbox),
+    ('Variante', left.tvv, right.tvv),
+  ]) {
+    if (a.isNotEmpty && b.isNotEmpty && a != b)
+      yield '$label · $a à gauche, $b à droite';
+  }
 }
