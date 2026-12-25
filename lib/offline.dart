@@ -175,6 +175,19 @@ class _OfflinePageState extends State<OfflinePage> with WidgetsBindingObserver {
                       onPressed: pending ? null : purge,
                       child: const Text('Supprimer la copie publique'),
                     ),
+                  const Divider(height: 32),
+                  Text(
+                    'Sur l’écran d’accueil',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Sur iPhone, ouvre le menu de partage de Safari puis « Sur l’écran d’accueil ». Sur Android, ouvre le menu de Chrome puis « Ajouter à l’écran d’accueil ».',
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'L’installation est facultative. Lance l’icône en ligne et vérifie la copie depuis cette fenêtre. Le stockage peut être distinct de celui du navigateur.',
+                  ),
                 ],
               ),
             ),

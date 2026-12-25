@@ -6,6 +6,7 @@ from pathlib import Path
 # Aucune découverte récursive de fichiers. Les modules de débogage et autres
 # variantes du moteur ne sont pas requis par notre configuration CanvasKit.
 PUBLIC = (
+    "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
     "index.html", "flutter_bootstrap.js", "main.dart.js", "print.js", "offline.js",
     "assets/AssetManifest.bin.json", "assets/FontManifest.json", "assets/NOTICES",
     "assets/assets/ademe.json", "assets/fonts/MaterialIcons-Regular.otf",
