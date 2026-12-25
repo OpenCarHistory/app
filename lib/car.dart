@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'public_page.dart';
+
 String normalize(String text) => text
     .toLowerCase()
     .replaceAll(RegExp('[éèêë]'), 'e')
@@ -13,6 +15,8 @@ const march2015 = CatalogEdition(
   label: 'ADEME · Mars 2015',
   asset: 'assets/ademe.json',
   schemaVersion: 1,
+  publicNotice: PublicPage.ademe,
+  license: 'Licence Ouverte',
 );
 
 /// Le format historique n'a pas d'en-tête. Le descripteur fixe son contrat.
@@ -23,6 +27,8 @@ class CatalogEdition {
     required this.label,
     required this.asset,
     required this.schemaVersion,
+    this.publicNotice,
+    this.license,
   });
 
   final String sourceId;
@@ -30,6 +36,8 @@ class CatalogEdition {
   final String label;
   final String asset;
   final int schemaVersion;
+  final PublicPage? publicNotice;
+  final String? license;
 
   String get id => '$sourceId/$editionId';
 

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:opencarhistory/public_link.dart';
 
 import 'car.dart';
 
@@ -80,65 +81,7 @@ class _CatalogState extends State<Catalog> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (context) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              cars.length == 1 ? 'Fiche technique' : 'Comparatif',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 12),
-            for (final row in <String, String Function(Car)>{
-              'Version': (c) => '${c.make} ${c.name}',
-              'Source et édition': (c) => c.edition.label,
-              'CNIT': (c) => c.cnit,
-              'Type, variante, version': (c) => display(c.tvv),
-              'Énergie': (c) => display(c.fuel),
-              'Boîte · code ADEME': (c) => display(c.gearbox),
-              'Puissance': (c) => c.hp == null
-                  ? 'Non renseigné'
-                  : '${display(c.kw, "kW")} · ≈ ${c.hp!.round()} ch',
-              'Masse en ordre de marche': (c) => display(c.weight, 'kg'),
-              'Puissance par tonne · masse minimale': (c) =>
-                  display(c.hpPerTonne?.toStringAsFixed(1), 'ch/t'),
-              'Consommation mixte homologuée': (c) =>
-                  display(c.consumption, 'L/100 km'),
-              'Émissions de CO2': (c) => display(c.co2, 'g/km'),
-            }.entries) ...[
-              Text(row.key, style: const TextStyle(color: teal, fontSize: 13)),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final car in cars)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 8, top: 4),
-                        child: SelectableText(
-                          row.value(car),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const Divider(height: 22),
-            ],
-            const Text(
-              'Valeurs du type homologué. L’édition ne donne ni la date d’immatriculation ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Fermer'),
-            ),
-          ],
-        ),
-      ),
+      builder: (context) => TechnicalSheet(cars),
     );
   }
 
@@ -332,6 +275,78 @@ class _CatalogState extends State<Catalog> {
           ),
         ),
       ),
+    ),
+  );
+}
+
+class TechnicalSheet extends StatelessWidget {
+  const TechnicalSheet(this.cars, {super.key});
+  final List<Car> cars;
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          cars.length == 1 ? 'Fiche technique' : 'Comparatif',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+        const SizedBox(height: 12),
+        for (final row in <String, String Function(Car)>{
+          'Version': (c) => '${c.make} ${c.name}',
+          'Source et édition': (c) => c.edition.label,
+          'CNIT': (c) => c.cnit,
+          'Type, variante, version': (c) => display(c.tvv),
+          'Énergie': (c) => display(c.fuel),
+          'Boîte · code ADEME': (c) => display(c.gearbox),
+          'Puissance': (c) => c.hp == null
+              ? 'Non renseigné'
+              : '${display(c.kw, "kW")} · ≈ ${c.hp!.round()} ch',
+          'Masse en ordre de marche': (c) => display(c.weight, 'kg'),
+          'Puissance par tonne · masse minimale': (c) =>
+              display(c.hpPerTonne?.toStringAsFixed(1), 'ch/t'),
+          'Consommation mixte homologuée': (c) =>
+              display(c.consumption, 'L/100 km'),
+          'Émissions de CO2': (c) => display(c.co2, 'g/km'),
+        }.entries) ...[
+          Text(row.key, style: const TextStyle(color: teal, fontSize: 13)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final car in cars)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 8, top: 4),
+                    child: SelectableText(
+                      row.value(car),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: ink,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const Divider(height: 22),
+        ],
+        for (final edition in {
+          for (final car in cars) car.edition.id: car.edition,
+        }.values) ...[
+          Text('${edition.label} · ${edition.license ?? "Licence à vérifier"}'),
+          if (edition.publicNotice case final page?) PublicLink(page),
+        ],
+        const SizedBox(height: 8),
+        const Text(
+          'Valeurs du type homologué. L’édition ne donne ni la date de fabrication, ni l’année d’immatriculation, ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Fermer'),
+        ),
+      ],
     ),
   );
 }
