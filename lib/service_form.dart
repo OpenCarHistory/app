@@ -1,0 +1,169 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'inspection.dart';
+import 'observation_date.dart';
+import 'timeline.dart';
+
+class ServiceForm extends StatefulWidget {
+  const ServiceForm(this.original, {super.key});
+  final ServiceRecord? original;
+
+  @override
+  State<ServiceForm> createState() => _ServiceFormState();
+}
+
+class _ServiceFormState extends State<ServiceForm> {
+  final form = GlobalKey<FormState>();
+  late ServiceSource source = widget.original?.source ?? ServiceSource.invoice;
+  late ReadingUnit unit = widget.original?.unit ?? ReadingUnit.unknown;
+  late bool replacement = widget.original?.replacement ?? false;
+  late String date = widget.original?.date ?? '';
+  bool confirmed = false;
+  DateTime? consulted;
+  int? reading;
+
+  void change(VoidCallback apply) => setState(() {
+    apply();
+    confirmed = false;
+  });
+
+  void save() {
+    if (!form.currentState!.validate()) return;
+    form.currentState!.save();
+    Navigator.pop(
+      context,
+      ServiceRecord(
+        source: source,
+        date: date,
+        confirmed: confirmed,
+        consulted: consulted,
+        reading: reading,
+        unit: unit,
+        replacement: replacement,
+      ),
+    );
+  }
+
+  String? checkConsultation(String? value) {
+    final error = validatePastDay(value);
+    if (error != null || validateEventDate(date) != null) return error;
+    final day = parseDay(value?.trim() ?? '');
+    if (day == null || date.isEmpty) return null;
+    final first = switch (date.length) {
+      4 => '01/01/$date',
+      7 => '01/$date',
+      _ => date,
+    };
+    return parseDay(first)!.isAfter(day)
+        ? 'Consultation antérieure au fait'
+        : null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final previous = widget.original?.consulted;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Relevé d’entretien')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 620),
+            child: Form(
+              key: form,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Recopie seulement les faits. Laisse les champs inconnus vides. Aucun nom ni document à joindre.',
+                    ),
+                    const SizedBox(height: 18),
+                    DropdownButtonFormField<ServiceSource>(
+                      initialValue: source,
+                      decoration: const InputDecoration(labelText: 'Source'),
+                      items: [
+                        for (final s in ServiceSource.values)
+                          DropdownMenuItem(value: s, child: Text(s.label)),
+                      ],
+                      onChanged: (v) => change(() => source = v!),
+                    ),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Remplacement du compteur'),
+                      value: replacement,
+                      onChanged: (v) => change(() => replacement = v),
+                    ),
+                    TextFormField(
+                      initialValue: date,
+                      decoration: const InputDecoration(
+                        labelText: 'Date du fait',
+                        helperText: 'JJ/MM/AAAA, MM/AAAA ou AAAA',
+                      ),
+                      validator: validateEventDate,
+                      onChanged: (v) => change(() => date = v.trim()),
+                    ),
+                    TextFormField(
+                      initialValue: previous == null ? '' : formatDay(previous),
+                      decoration: const InputDecoration(
+                        labelText: 'Date de consultation',
+                        hintText: 'JJ/MM/AAAA',
+                      ),
+                      validator: checkConsultation,
+                      onChanged: (_) => change(() {}),
+                      onSaved: (v) => consulted = parseDay(v!.trim()),
+                    ),
+                    TextFormField(
+                      initialValue: widget.original?.reading?.toString() ?? '',
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(
+                        labelText: 'Compteur relevé',
+                      ),
+                      onChanged: (_) => change(() {}),
+                      validator: (v) =>
+                          v!.trim().isEmpty ||
+                              RegExp(r'^\d{1,7}$')
+                                  .hasMatch(v.replaceAll(' ', ''))
+                          ? null
+                          : 'Saisis un entier de 1 à 7 chiffres',
+                      onSaved: (v) =>
+                          reading = int.tryParse(v!.replaceAll(' ', '')),
+                    ),
+                    DropdownButtonFormField<ReadingUnit>(
+                      initialValue: unit,
+                      decoration: const InputDecoration(labelText: 'Unité'),
+                      items: [
+                        for (final u in ReadingUnit.values)
+                          DropdownMenuItem(value: u, child: Text(u.label)),
+                      ],
+                      onChanged: (v) => change(() => unit = v!),
+                    ),
+                    if (source != ServiceSource.seller)
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text(
+                          'J’ai vérifié ces données sur la pièce',
+                        ),
+                        value: confirmed,
+                        onChanged: (v) => setState(() => confirmed = v!),
+                      )
+                    else
+                      const Text('Une déclaration reste à vérifier.'),
+                    FilledButton(
+                      onPressed: save,
+                      child: const Text('Enregistrer le relevé'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Annuler'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

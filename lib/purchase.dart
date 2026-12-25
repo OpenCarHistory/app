@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'inspection.dart';
 import 'inspection_ui.dart';
+import 'timeline.dart';
+import 'timeline_ui.dart';
 
 /// Une déclaration ne modifie jamais les données d'homologation.
 class PurchaseFile {
@@ -16,6 +18,16 @@ class PurchaseFile {
   String mileage = '';
   bool fromSeller = false;
   final history = <HistoryFact>[];
+  final services = <ServiceRecord>[];
+
+  Timeline timeline() => Timeline(
+    inspections: inspections,
+    history: history,
+    services: services,
+    model: model,
+    mileage: mileage,
+    fromSeller: fromSeller,
+  );
 }
 
 /// Appartient à la page du catalogue, sans stockage ni singleton.
@@ -115,6 +127,16 @@ class _PurchasePageState extends State<PurchasePage> {
                       );
                       if (mounted) setState(() {});
                     },
+                  ),
+                  FilledButton.icon(
+                    icon: const Icon(Icons.timeline),
+                    label: const Text('Préparer ma visite'),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            VisitPage(alias: file.alias, read: file.timeline),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 22),
                   Text(
