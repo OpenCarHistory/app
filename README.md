@@ -4,7 +4,7 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 
 ## Essayer
 
-1. Rechercher une marque, une motorisation ou un CNIT (case D.2.1). Essayer `Mégane dCi` ou `M10ALFVP000G340`.
+1. [Rechercher](docs/RECHERCHE.md) une marque, une motorisation ou un CNIT (case D.2.1). Essayer `Mégane dCi` ou `M10ALFVP000G340`.
 2. Cocher une version pour ouvrir sa fiche. Conserver cette sélection et effectuer une deuxième recherche pour comparer deux voitures.
 3. Vérifier la puissance en kW, la masse en ordre de marche et les données d’homologation. Le rapport ch/t utilise la masse minimale. Les valeurs d’homologation ne prédisent pas la consommation réelle.
 4. Ouvrir « Mes dossiers » pour noter séparément la version et le kilométrage annoncés des voitures A et B. Indiquer l’origine de la déclaration. La consultation du catalogue reste indépendante et les données de l’annonce ne remplacent jamais une fiche technique.
@@ -40,7 +40,7 @@ bash tools/check.sh
 
 Avec Flutter déjà installé sur macOS ou Linux, exécuter `flutter pub get` puis `flutter run -d chrome`. La cible initiale est le Web. Les projets Android et iOS restent à générer et tester.
 
-`python3 tools/catalog.py` contrôle la structure du catalogue inclus. Pour reconstruire le fichier depuis l’archive officielle, utiliser `python3 tools/catalog.py --download`. L’empreinte de l’archive est vérifiée avant traitement.
+`python3 tools/catalog.py` contrôle la structure du catalogue inclus. Le [schéma v1](docs/CATALOGUE.md) décrit les colonnes, les unités et les identifiants de provenance. Pour reconstruire le fichier depuis l’archive officielle, utiliser `python3 tools/catalog.py --download`. L’empreinte de l’archive est vérifiée avant traitement.
 
 ## Publication et contribution
 

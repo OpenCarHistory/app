@@ -1,0 +1,207 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'car.dart';
+
+enum SearchMode { model, cnit }
+
+class Filters {
+  const Filters({
+    this.energy,
+    this.gearbox,
+    this.edition,
+    this.minKw,
+    this.maxKw,
+  });
+  final String? energy;
+  final String? gearbox;
+  final String? edition;
+  final double? minKw;
+  final double? maxKw;
+
+  bool get empty =>
+      energy == null &&
+      gearbox == null &&
+      edition == null &&
+      minKw == null &&
+      maxKw == null;
+
+  bool accepts(Car car) {
+    if (energy != null && car.energyCode != energy) return false;
+    if (gearbox != null && car.gearbox != gearbox) return false;
+    if (edition != null && car.edition.id != edition) return false;
+    if (minKw == null && maxKw == null) return true;
+    final kw = car.kw;
+    return kw != null &&
+        (minKw == null || kw >= minKw!) &&
+        (maxKw == null || kw <= maxKw!);
+  }
+
+  String summary(List<Car> cars) => [
+    if (energy != null) cars.firstWhere((c) => c.energyCode == energy).fuel,
+    if (gearbox != null) gearbox,
+    if (minKw != null) '≥ ${formatPower(minKw)} kW',
+    if (maxKw != null) '≤ ${formatPower(maxKw)} kW',
+    if (edition != null)
+      cars.firstWhere((c) => c.edition.id == edition).edition.label,
+  ].join(' · ');
+}
+
+String formatPower(double? power) => power == null
+    ? ''
+    : power.toString().replaceFirst(RegExp(r'\.0$'), '').replaceFirst('.', ',');
+
+List<Car> candidates(
+  List<Car> cars,
+  String query,
+  SearchMode mode,
+  Filters filters,
+) {
+  final text = normalize(query);
+  if (text.isEmpty && (filters.empty || query.trim().isNotEmpty)) return [];
+  final code = text.replaceAll(' ', '');
+  final terms = text.split(' ');
+  final exact = <Car>[], other = <Car>[];
+  for (final car in cars) {
+    if (!filters.accepts(car)) continue;
+    if (car.code == code) {
+      exact.add(car);
+    } else if (mode == SearchMode.cnit
+        ? car.code.contains(code)
+        : car.matches(terms)) {
+      other.add(car);
+    }
+  }
+  return exact..addAll(other);
+}
+
+class FilterForm extends StatefulWidget {
+  const FilterForm(this.cars, this.filters, {super.key});
+  final List<Car> cars;
+  final Filters filters;
+  @override
+  State<FilterForm> createState() => _FilterFormState();
+}
+
+class _FilterFormState extends State<FilterForm> {
+  final form = GlobalKey<FormState>();
+  late String? energy = widget.filters.energy;
+  late String? gearbox = widget.filters.gearbox;
+  late String? edition = widget.filters.edition;
+  late String min = formatPower(widget.filters.minKw);
+  late String max = formatPower(widget.filters.maxKw);
+  final energies = <String, String>{},
+      boxes = <String, String>{},
+      editions = <String, String>{};
+
+  @override
+  void initState() {
+    super.initState();
+    for (final car in widget.cars) {
+      if (car.energyCode.isNotEmpty) energies[car.energyCode] = car.fuel;
+      if (car.gearbox.isNotEmpty) boxes[car.gearbox] = car.gearbox;
+      editions[car.edition.id] = car.edition.label;
+    }
+  }
+
+  Widget choice(
+    String label,
+    String? initial,
+    Map<String, String> items,
+    ValueChanged<String?> select,
+  ) => DropdownButtonFormField<String>(
+    initialValue: initial ?? '',
+    isExpanded: true,
+    decoration: InputDecoration(labelText: label),
+    items: [
+      const DropdownMenuItem(value: '', child: Text('Sans filtre')),
+      for (final key
+          in items.keys.toList()
+            ..sort((a, b) => items[a]!.compareTo(items[b]!)))
+        DropdownMenuItem(value: key, child: Text(items[key]!)),
+    ],
+    onChanged: (v) => select(v == '' ? null : v),
+  );
+
+  double? parse(String s) => double.tryParse(s.trim().replaceFirst(',', '.'));
+  Widget power(bool lower) => TextFormField(
+    initialValue: lower ? min : max,
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    decoration: InputDecoration(
+      labelText: lower ? 'Puissance minimale (kW)' : 'Puissance maximale (kW)',
+    ),
+    onChanged: (value) {
+      if (lower) {
+        min = value;
+      } else {
+        max = value;
+      }
+    },
+    validator: (value) {
+      final s = value!.trim();
+      if (s.isEmpty) return null;
+      if (!RegExp(r'^\d+([.,]\d+)?$').hasMatch(s) || parse(s)?.isFinite != true)
+        return 'Nombre positif ou nul attendu';
+      if (!lower && parse(min) != null && parse(min)! > parse(s)!)
+        return 'Maximum inférieur au minimum';
+      return null;
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Filtres')),
+    body: SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 580),
+          child: Form(
+            key: form,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Les filtres se cumulent. Une valeur inconnue est exclue si tu filtres ce champ.',
+                  ),
+                  const SizedBox(height: 12),
+                  choice('Énergie', energy, energies, (v) => energy = v),
+                  choice(
+                    'Boîte · code ADEME',
+                    gearbox,
+                    boxes,
+                    (v) => gearbox = v,
+                  ),
+                  power(true),
+                  power(false),
+                  choice('Édition', edition, editions, (v) => edition = v),
+                  const SizedBox(height: 20),
+                  FilledButton(
+                    onPressed: () {
+                      if (form.currentState!.validate())
+                        Navigator.pop(
+                          context,
+                          Filters(
+                            energy: energy,
+                            gearbox: gearbox,
+                            edition: edition,
+                            minKw: parse(min),
+                            maxKw: parse(max),
+                          ),
+                        );
+                    },
+                    child: const Text('Appliquer les filtres'),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, const Filters()),
+                    child: const Text('Réinitialiser les filtres'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
