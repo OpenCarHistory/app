@@ -31,6 +31,10 @@ for f in lib/purchase.dart test/purchase_test.dart; do
   check_source "$f"
   files+=("$f")
 done
+for f in lib/history.dart lib/history_ui.dart lib/observation_date.dart test/history_test.dart; do
+  check_source "$f"
+  files+=("$f")
+done
 if gh api "repos/$target" --silent 2>/dev/null; then
   echo "$url existe déjà. Aucun changement." >&2
   exit 1
