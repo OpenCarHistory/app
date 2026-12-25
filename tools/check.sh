@@ -12,3 +12,4 @@ slug="${repo##*/}"
 base="/$slug/"
 if [[ "$slug" == *.github.io ]]; then base="/"; fi
 flutter --no-version-check build web --no-pub --release --base-href "$base" --no-web-resources-cdn --no-wasm-dry-run
+python3 -B tools/offline.py
