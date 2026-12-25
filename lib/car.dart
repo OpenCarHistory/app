@@ -6,6 +6,11 @@ String normalize(String text) => text
     .toLowerCase()
     .replaceAll(RegExp('[éèêë]'), 'e')
     .replaceAll(RegExp('[àâä]'), 'a')
+    .replaceAll(RegExp('[îïìí]'), 'i')
+    .replaceAll(RegExp('[ôöòó]'), 'o')
+    .replaceAll(RegExp('[ûüùú]'), 'u')
+    .replaceAll('ç', 'c')
+    .replaceAll('œ', 'oe')
     .replaceAll(RegExp('[^a-z0-9]+'), ' ')
     .trim();
 
@@ -120,6 +125,7 @@ class Car {
     return max == null || min == max ? raw[5] : '${raw[5]}–${raw[6]}';
   }
 
+  late final String code = normalize(cnit).replaceAll(' ', '');
   late final String searchKey = normalize('$make $name $cnit $fuel $tvv');
   bool matches(List<String> terms) => terms.every(searchKey.contains);
 }

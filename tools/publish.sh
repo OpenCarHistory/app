@@ -24,7 +24,7 @@ files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.j
 for f in "${files[@]}"; do
   [[ -f "$f" && ! -L "$f" ]] || { echo "Fichier absent ou lien symbolique : $f" >&2; exit 1; }
 done
-for f in lib/public_page.dart lib/public_link.dart lib/public_link_web.dart lib/public_link_stub.dart test/public_link_test.dart; do
+for f in docs/RECHERCHE.md lib/filters.dart test/filters_test.dart lib/public_page.dart lib/public_link.dart lib/public_link_web.dart lib/public_link_stub.dart test/public_link_test.dart; do
   [[ -f "$f" && ! -L "$f" ]] || exit 1
   files+=("$f")
 done
