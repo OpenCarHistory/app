@@ -4,6 +4,8 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 
 ## Essayer
 
+[Confidentialité, effacement et signalement privé](docs/CONFIDENTIALITE.md)
+
 1. Rechercher une marque, une motorisation ou un CNIT (case D.2.1). Essayer `Mégane dCi` ou `M10ALFVP000G340`.
 2. Cocher une version pour ouvrir sa fiche. Conserver cette sélection et effectuer une deuxième recherche pour comparer deux voitures.
 3. Vérifier la puissance en kW, la masse en ordre de marche et les données d’homologation. Le rapport ch/t utilise la masse minimale. Les valeurs d’homologation ne prédisent pas la consommation réelle.
