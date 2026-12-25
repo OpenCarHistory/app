@@ -10,3 +10,13 @@ La synthèse est un instantané en mémoire. Elle ne reprend ni alias, ni texte 
 ## Essai local
 
 Sans fiche associée, vérifier que la version reste à confirmer. Choisir ensuite une fiche et vérifier la source, la puissance et l’édition. Dans A, ajouter deux PV fictifs du 09/03/2024 et du 09/03/2026 à 147 200 et 143 800 km. Vérifier la baisse de 3 400 km et la demande HistoVec. Corriger à 148 300 km, rouvrir et retrouver +1 100 km sans la question sur la baisse. La demande de rapport subsiste. B reste indépendant.
+
+## Enregistrer localement
+
+L’icône d’impression de la synthèse ouvre une confirmation. « Annuler » ne prépare aucun document. « Ouvrir l’impression » transmet la vue filtrée au dialogue du navigateur. Choisir « Enregistrer au format PDF », un nom générique comme `OpenCarHistory.pdf` et un dossier local non synchronisé. Désactiver les en-têtes et pieds de page ajoutés par le navigateur. Contrôler l’aperçu et les propriétés avant toute transmission.
+
+Le titre proposé reste OpenCarHistory. Le nom final, les options d’impression, les dates et les propriétés ajoutées par le système dépendent du navigateur et de la destination. L’application ne sait pas si la copie a été enregistrée. Si aucun dialogue ne s’ouvre, revenir à la synthèse consultable. Si le PDF local est indisponible, ne pas choisir d’imprimante distante. Effacer le dossier ne supprime ni le fichier, ni une éventuelle copie gérée par le système.
+
+Le navigateur compose une table temporaire à partir de la même synthèse. Aucun téléchargement de police ou de service PDF. La date, la version et la réserve sur l’historique sont répétées dans l’en-tête du tableau. La mise en page des sauts et la répétition de l’en-tête sont à vérifier sur le navigateur utilisé. La table est retirée en fin d’impression, à la fermeture de la vue ou au départ de la page.
+
+Après compilation, exécuter `python3 tools/check_print.py` avec Chromium, Playwright Python 1.62 et pypdf 6.21.4. Le test produit deux PDF synthétiques en mémoire et vérifie la pagination, le texte, le titre, l’absence d’auteur et d’un marqueur privé, le retrait de la table et l’absence de requête. Il simule la commande d’impression. Compléter sur téléphone en vérifiant l’annulation et les options locales du système.

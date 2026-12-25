@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'print_button.dart';
 import 'summary.dart';
 
 class SummaryPage extends StatelessWidget {
@@ -41,7 +42,10 @@ class SummaryPage extends StatelessWidget {
       ],
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Synthèse')),
+      appBar: AppBar(
+        title: const Text('Synthèse'),
+        actions: [PrintButton(summary)],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
