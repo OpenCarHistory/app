@@ -113,7 +113,8 @@ class _CatalogState extends State<Catalog> {
       child: TextButton.icon(
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => PurchasePage(session: purchases),
+            builder: (_) =>
+                PurchasePage(session: purchases, candidates: selected.toList()),
           ),
         ),
         icon: const Icon(Icons.folder_open_outlined),
