@@ -417,7 +417,7 @@ class _TechnicalSheetState extends State<TechnicalSheet> {
           for (final delta in differences(cars.first, cars.last)) Text(delta),
           const SizedBox(height: 8),
           const Text(
-            'Consommation et CO₂ sans écart calculé, car le cycle n’est pas précisé.',
+            'Consommation et CO2 sans écart calculé, car le cycle n’est pas précisé.',
           ),
           const Divider(height: 24),
         ],

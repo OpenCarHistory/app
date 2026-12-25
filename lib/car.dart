@@ -151,7 +151,7 @@ Iterable<String> differences(Car left, Car right) sync* {
     final sign = delta == 0
         ? ''
         : delta < 0
-        ? '−'
+        ? '-'
         : '+';
     final value = delta
         .abs()
@@ -165,6 +165,7 @@ Iterable<String> differences(Car left, Car right) sync* {
     ('Boîte', left.gearbox, right.gearbox),
     ('Variante', left.tvv, right.tvv),
   ]) {
-    if (a.isNotEmpty && b.isNotEmpty && a != b) yield '$label · $a → $b';
+    if (a.isNotEmpty && b.isNotEmpty && a != b)
+      yield '$label · $a à gauche, $b à droite';
   }
 }

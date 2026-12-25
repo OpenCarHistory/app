@@ -152,8 +152,11 @@ void main() {
     expect(find.text('Puissance · +20 kW'), findsOneWidget);
     await tester.tap(find.text('Inverser les colonnes'));
     await tester.pumpAndSettle();
-    expect(find.text('Puissance · −20 kW'), findsOneWidget);
-    expect(find.text('Énergie · Essence → Diesel'), findsOneWidget);
+    expect(find.text('Puissance · -20 kW'), findsOneWidget);
+    expect(
+      find.text('Énergie · Essence à gauche, Diesel à droite'),
+      findsOneWidget,
+    );
     await tester.ensureVisible(find.text('Fermer'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Fermer'));
