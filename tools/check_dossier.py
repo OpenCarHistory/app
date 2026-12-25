@@ -49,7 +49,7 @@ class Visit:
         self.check()
 
     def wait(self, text):
-        self.page.get_by_text(text, exact=False).first.wait_for()
+        self.page.get_by_text(text).or_(self.page.get_by_label(text)).first.wait_for()
         self.check()
 
     def field(self, label):
@@ -259,7 +259,7 @@ def run(browser, server):
     require(not audit.errors, ", ".join(sorted(audit.errors)))
 
 
-def main():
+def serve(scenario):
     with LocalServer(("127.0.0.1", 0), LocalHandler) as server:
         server.online, server.edition, server.leak = True, "A", False
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -270,21 +270,25 @@ def main():
                     headless=True, args=["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"],
                 )
                 try:
-                    run(browser, server)
+                    scenario(browser, server)
                 finally:
                     browser.close()
         finally:
             server.shutdown()
 
 
-if __name__ == "__main__":
+def verify(scenario):
     try:
-        main()
+        serve(scenario)
     except AuditFailure as exc:
         raise SystemExit(f"Publication bloquée · {exc}") from None
     except Exception as exc:
         # Les exceptions Playwright peuvent inclure la valeur d’un champ.
         raise SystemExit("Publication bloquée · " + type(exc).__name__) from None
+
+
+if __name__ == "__main__":
+    verify(run)
     print("Vérifiés · saisie, retour et effacement des dossiers · réseau et historique")
     print("Vérifiés · journal et stockages · cache public et reprise hors ligne")
     print("Vérifiés · copie et lien simulés · impression PDF en mémoire")
