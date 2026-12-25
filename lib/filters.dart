@@ -124,6 +124,8 @@ class _FilterFormState extends State<FilterForm> {
 
   double? parse(String s) => double.tryParse(s.trim().replaceFirst(',', '.'));
   Widget power(bool lower) => TextFormField(
+    autofillHints: null,
+    enableIMEPersonalizedLearning: false,
     initialValue: lower ? min : max,
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     decoration: InputDecoration(

@@ -95,6 +95,8 @@ class _ServiceFormState extends State<ServiceForm> {
                       onChanged: (v) => change(() => replacement = v),
                     ),
                     TextFormField(
+                      autofillHints: null,
+                      enableIMEPersonalizedLearning: false,
                       initialValue: date,
                       decoration: const InputDecoration(
                         labelText: 'Date du fait',
@@ -104,6 +106,8 @@ class _ServiceFormState extends State<ServiceForm> {
                       onChanged: (v) => change(() => date = v.trim()),
                     ),
                     TextFormField(
+                      autofillHints: null,
+                      enableIMEPersonalizedLearning: false,
                       initialValue: previous == null ? '' : formatDay(previous),
                       decoration: const InputDecoration(
                         labelText: 'Date de consultation',
@@ -114,6 +118,8 @@ class _ServiceFormState extends State<ServiceForm> {
                       onSaved: (v) => consulted = parseDay(v!.trim()),
                     ),
                     TextFormField(
+                      autofillHints: null,
+                      enableIMEPersonalizedLearning: false,
                       initialValue: widget.original?.reading?.toString() ?? '',
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(

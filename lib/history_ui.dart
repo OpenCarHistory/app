@@ -172,6 +172,8 @@ class _HistoryFormState extends State<_HistoryForm> {
 
   Widget dateField(String label, TextEditingController controller) =>
       TextFormField(
+        autofillHints: null,
+        enableIMEPersonalizedLearning: false,
         controller: controller,
         decoration: InputDecoration(
           labelText: label,
@@ -244,6 +246,8 @@ class _HistoryFormState extends State<_HistoryForm> {
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
+                      autofillHints: null,
+                      enableIMEPersonalizedLearning: false,
                       controller: owners,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(

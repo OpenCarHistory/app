@@ -236,6 +236,8 @@ class _CatalogState extends State<Catalog> {
                       const SizedBox(height: 8),
                     ],
                     TextField(
+                      autofillHints: null,
+                      enableIMEPersonalizedLearning: false,
                       controller: query,
                       onChanged: search,
                       autocorrect: false,
