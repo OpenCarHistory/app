@@ -1,0 +1,165 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:opencarhistory/car.dart';
+import 'package:opencarhistory/inspection.dart';
+import 'package:opencarhistory/purchase.dart';
+import 'package:opencarhistory/summary.dart';
+import 'package:opencarhistory/summary_ui.dart';
+import 'package:opencarhistory/timeline.dart';
+
+final today = DateTime(2026, 6, 15);
+final car = march2015
+    .decode(
+      '[["Fictive","Étoile","TYPEEXCLU","ES","90","1100","","","","M 5","VARIANTEEXCLUE"]]',
+    )
+    .single;
+
+String read(PurchaseSummary summary) => [
+  summary.date,
+  summary.model,
+  for (final section in summary.sections) ...[
+    section.heading,
+    for (final line in section.lines) ...[line.title, line.detail],
+  ],
+].join('\n');
+
+void main() {
+  test(
+    'Dossier vide, source et projection sans texte libre ni codes de type',
+    () {
+      final file = PurchaseFile('ALIASPRIVE');
+      final empty = read(file.summary(today));
+      expect(empty, contains('Aucune fiche associée'));
+      expect(empty, contains('Aucun justificatif confirmé'));
+      expect(empty, contains('partager le rapport HistoVec'));
+      file
+        ..model = 'ANNONCEPRIVEE'
+        ..mileage = '143800'
+        ..candidate = car;
+      file.services.add(
+        ServiceRecord(
+          source: ServiceSource.invoice,
+          date: 'DATEPRIVEE',
+          confirmed: true,
+          reading: 141100,
+        ),
+      );
+      final text = read(file.summary(today));
+      for (final excluded in [
+        'ALIASPRIVE',
+        'ANNONCEPRIVEE',
+        'DATEPRIVEE',
+        'TYPEEXCLU',
+        'VARIANTEEXCLUE',
+      ]) {
+        expect(text, isNot(contains(excluded)));
+      }
+      for (final value in [
+        '15/06/2026',
+        'Fictive Étoile',
+        '90 kW',
+        'ADEME · Mars 2015',
+        'Licence Ouverte',
+        '143 800 km annoncés',
+        'Date inconnue · Facture',
+      ]) {
+        expect(text, contains(value));
+      }
+    },
+  );
+
+  test(
+    'Les calculs suivent les corrections sans modifier la vue déjà préparée',
+    () {
+      final file = PurchaseFile('A');
+      Inspection report(int year, int amount) => Inspection(
+        day: DateTime.utc(year, 3, 9),
+        source: InspectionSource.report,
+        verdict: Verdict.favorable,
+        reading: amount,
+        unit: ReadingUnit.km,
+      );
+      file.inspections.entries.addAll([
+        report(2024, 147200),
+        report(2026, 143800),
+      ]);
+      final first = file.summary(today);
+      file.inspections.entries.last = report(2026, 148300);
+      expect(read(first), contains('Baisse de compteur'));
+      expect(read(first), contains('09/03/2024 · PV consulté · 147 200 km'));
+      expect(read(first), contains('−3 400 km'));
+      final second = read(file.summary(today));
+      expect(second, isNot(contains('Baisse de compteur')));
+      expect(second, contains('+1 100 km'));
+      expect(second, contains('partager le rapport HistoVec'));
+    },
+  );
+
+  testWidgets(
+    'Associer, relire, retirer et effacer une fiche sans toucher à B',
+    (tester) async {
+      final session = PurchaseSession();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PurchasePage(session: session, candidates: [car]),
+        ),
+      );
+      Future<void> tap(Finder item) async {
+        await tester.ensureVisible(item);
+        await tester.pumpAndSettle();
+        await tester.tap(item);
+        await tester.pumpAndSettle();
+      }
+
+      expect(session.current.candidate, isNull);
+      await tap(find.text('Associer une fiche'));
+      await tap(find.text('Annuler'));
+      expect(session.current.candidate, isNull);
+      await tap(find.text('Associer une fiche'));
+      await tap(find.textContaining('Fictive Étoile'));
+      await tap(find.text('Relire la synthèse'));
+      expect(find.text('Fictive Étoile'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tap(find.text('Voiture B'));
+      expect(session.current.candidate, isNull);
+      await tap(find.text('Voiture A'));
+      expect(session.current.candidate, car);
+      await tap(find.text('Retirer la fiche'));
+      expect(session.current.candidate, isNull);
+      await tap(find.text('Associer une fiche'));
+      await tap(find.textContaining('Fictive Étoile'));
+      await tap(find.text('Effacer ce dossier'));
+      await tap(find.text('Confirmer l’effacement'));
+      expect(session.current.candidate, isNull);
+    },
+  );
+
+  testWidgets('320 px · le rappel reste visible après une longue chronologie', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 740));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final file = PurchaseFile('A')..model = 'NE PAS AFFICHER';
+    for (var year = 1990; year < 2026; year++) {
+      file.services.add(
+        ServiceRecord(
+          source: ServiceSource.book,
+          date: '01/01/$year',
+          confirmed: true,
+        ),
+      );
+    }
+    await tester.pumpWidget(
+      MaterialApp(home: SummaryPage(file.summary(today))),
+    );
+    expect(find.text('Aucune fiche associée'), findsOneWidget);
+    expect(find.text(PurchaseSummary.warning).hitTestable(), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Calculs du compteur'), 380);
+    await tester.pumpAndSettle();
+    expect(find.text(PurchaseSummary.warning).hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
