@@ -1,11 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opencarhistory/identifiers.dart';
 
 /// Une déclaration ne modifie jamais les données d'homologation.
 class PurchaseFile {
   PurchaseFile(this.alias);
   final String alias;
   String model = '';
+  final matches = <Identifier, MatchResult>{};
   String mileage = '';
   bool fromSeller = false;
 }
@@ -80,7 +82,7 @@ class _PurchasePageState extends State<PurchasePage> {
                 children: [
                   const Text(
                     'Ces dossiers restent en mémoire sur cet appareil. Recharger la page efface les deux dossiers. '
-                    'Ne saisis ni nom, ni plaque, ni VIN, ni lien privé.',
+                    'Évite tout nom ou lien privé. Réserve le VIN et la plaque aux champs de comparaison masqués.',
                   ),
                   const SizedBox(height: 16),
                   SegmentedButton<int>(
@@ -159,6 +161,16 @@ class _PurchasePageState extends State<PurchasePage> {
                         ),
                       ],
                     ),
+                  ),
+                  IdentifierSection(
+                    results: file.matches,
+                    onChange: (type, result) => setState(() {
+                      if (result == null) {
+                        file.matches.remove(type);
+                      } else {
+                        file.matches[type] = result;
+                      }
+                    }),
                   ),
                   const Divider(height: 28),
                   OutlinedButton.icon(
