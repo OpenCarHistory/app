@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'mileage.dart';
+import 'mileage_ui.dart';
 import 'observation_date.dart';
 import 'service_form.dart';
 import 'timeline.dart';
@@ -164,13 +166,27 @@ class _VisitPageState extends State<VisitPage> {
   @override
   Widget build(BuildContext context) {
     final data = widget.read();
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.alias)),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 680),
-            child: chronology(data),
+    final report = MileageReport(data);
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.alias),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: 'Chronologie'),
+              Tab(text: 'Compteur'),
+            ],
+          ),
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 680),
+              child: TabBarView(
+                children: [chronology(data), MileageView(report)],
+              ),
+            ),
           ),
         ),
       ),
