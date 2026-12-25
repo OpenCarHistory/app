@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'checklist.dart';
+import 'checklist_ui.dart';
 import 'mileage.dart';
 import 'mileage_ui.dart';
 import 'observation_date.dart';
@@ -168,14 +170,16 @@ class _VisitPageState extends State<VisitPage> {
     final data = widget.read();
     final report = MileageReport(data);
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.alias),
           bottom: const TabBar(
+            labelPadding: EdgeInsets.symmetric(horizontal: 2),
             tabs: [
               Tab(text: 'Chronologie'),
               Tab(text: 'Compteur'),
+              Tab(text: 'Questions'),
             ],
           ),
         ),
@@ -184,7 +188,11 @@ class _VisitPageState extends State<VisitPage> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 680),
               child: TabBarView(
-                children: [chronology(data), MileageView(report)],
+                children: [
+                  chronology(data),
+                  MileageView(report),
+                  ChecklistView(Checklist(data, report)),
+                ],
               ),
             ),
           ),

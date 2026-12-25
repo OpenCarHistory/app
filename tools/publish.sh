@@ -31,7 +31,7 @@ for f in lib/purchase.dart test/purchase_test.dart lib/observation_date.dart lib
   check_source "$f"
   files+=("$f")
 done
-for f in lib/mileage.dart lib/mileage_ui.dart test/mileage_test.dart lib/timeline.dart lib/timeline_ui.dart lib/service_form.dart test/timeline_test.dart docs/VISITE.md; do
+for f in lib/checklist.dart lib/checklist_ui.dart test/checklist_test.dart lib/mileage.dart lib/mileage_ui.dart test/mileage_test.dart lib/timeline.dart lib/timeline_ui.dart lib/service_form.dart test/timeline_test.dart docs/VISITE.md; do
   check_source "$f"
   files+=("$f")
 done

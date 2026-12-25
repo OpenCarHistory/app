@@ -130,7 +130,7 @@ class _PurchasePageState extends State<PurchasePage> {
                   ),
                   FilledButton.icon(
                     icon: const Icon(Icons.timeline),
-                    label: const Text('Chronologie et entretien'),
+                    label: const Text('Préparer ma visite'),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) =>
