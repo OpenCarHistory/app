@@ -129,3 +129,42 @@ class Car {
   late final String searchKey = normalize('$make $name $cnit $fuel $tvv');
   bool matches(List<String> terms) => terms.every(searchKey.contains);
 }
+
+/// Le schéma v1 n’identifie pas le cycle de mesure de la consommation et du CO₂.
+Iterable<String> differences(Car left, Car right) sync* {
+  final measures = <(String, String, double? Function(Car))>[
+    ('Puissance', 'kW', (c) => c.kw),
+    ('Masse minimale', 'kg', (c) => c.weight == null ? null : c.mass),
+    (
+      'Puissance par tonne',
+      'ch/t',
+      (c) => c.weight == null ? null : c.hpPerTonne,
+    ),
+  ];
+  for (final (label, unit, read) in measures) {
+    final a = read(left), b = read(right);
+    if (a == null || b == null) {
+      yield '$label · écart indisponible';
+      continue;
+    }
+    final delta = b - a;
+    final sign = delta == 0
+        ? ''
+        : delta < 0
+        ? '−'
+        : '+';
+    final value = delta
+        .abs()
+        .toStringAsFixed(1)
+        .replaceFirst(RegExp(r'\.0$'), '')
+        .replaceFirst('.', ',');
+    yield '$label · $sign${value == "0" && delta != 0 ? "< 0,1" : value} $unit';
+  }
+  for (final (label, a, b) in [
+    ('Énergie', left.fuel, right.fuel),
+    ('Boîte', left.gearbox, right.gearbox),
+    ('Variante', left.tvv, right.tvv),
+  ]) {
+    if (a.isNotEmpty && b.isNotEmpty && a != b) yield '$label · $a → $b';
+  }
+}

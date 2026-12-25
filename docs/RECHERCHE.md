@@ -7,3 +7,7 @@ Le bouton « Filtres » à droite de la saisie permet de combiner énergie, code
 Changer de mode vide la saisie. Les filtres restent actifs. Réinitialiser les filtres conserve le texte saisi et les fiches cochées. « Vider » retire les sélections. Une recherche infructueuse ne prouve pas qu’un modèle n’existe pas.
 
 Chaque fiche et le comparatif donnent la provenance, la licence déclarée et la notice publique disponible pour leur édition. L’ouverture du site nécessite une confirmation. Aucun texte de recherche ne figure dans le lien.
+
+## Lire le comparatif
+
+Les écarts suivent l’ordre des colonnes, droite moins gauche. « Inverser les colonnes » modifie cet ordre dans le comparatif ouvert, sans modifier la sélection. La puissance en kW, la masse minimale en kg et le rapport ch/t se comparent quand les deux valeurs sont disponibles. La consommation et les émissions restent visibles séparément puisque le schéma v1 ne donne pas les cycles de mesure. Les conversions sont effectuées avant arrondi à l’affichage.

@@ -112,4 +112,53 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  test('Pas de différence de masse nulle ou de cycle inconnu', () {
+    final cars = march2015.decode(
+      jsonEncode([
+        sample,
+        [...sample]
+          ..[5] = '0'
+          ..[8] = '0',
+      ]),
+    );
+    final values = differences(cars.first, cars.last).toList();
+    expect(values, contains('Masse minimale · écart indisponible'));
+    expect(values, contains('Puissance par tonne · écart indisponible'));
+    expect(values, contains('Puissance · 0 kW'));
+    expect(values, hasLength(3));
+    expect(cars.last.co2, 0);
+  });
+
+  testWidgets('360 px · inverser les colonnes conserve la sélection', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(360, 740));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await openCatalog(tester, [
+      sample,
+      [...sample]
+        ..[4] = '101'
+        ..[3] = 'ES',
+    ]);
+    await tester.enterText(find.byType(TextField), 'abc');
+    await tester.pumpAndSettle();
+    for (final i in [0, 1]) {
+      await tester.tap(find.byType(CheckboxListTile).at(i));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('Comparer les 2'));
+    await tester.pumpAndSettle();
+    expect(find.text('Puissance · +20 kW'), findsOneWidget);
+    await tester.tap(find.text('Inverser les colonnes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Puissance · −20 kW'), findsOneWidget);
+    expect(find.text('Énergie · Essence → Diesel'), findsOneWidget);
+    await tester.ensureVisible(find.text('Fermer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fermer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Comparer les 2'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

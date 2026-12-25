@@ -382,9 +382,16 @@ class _CatalogState extends State<Catalog> {
   );
 }
 
-class TechnicalSheet extends StatelessWidget {
+class TechnicalSheet extends StatefulWidget {
   const TechnicalSheet(this.cars, {super.key});
   final List<Car> cars;
+  @override
+  State<TechnicalSheet> createState() => _TechnicalSheetState();
+}
+
+class _TechnicalSheetState extends State<TechnicalSheet> {
+  bool reversed = false;
+  List<Car> get cars => reversed ? widget.cars.reversed.toList() : widget.cars;
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
@@ -396,6 +403,24 @@ class TechnicalSheet extends StatelessWidget {
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 12),
+        if (cars.length == 2) ...[
+          OutlinedButton.icon(
+            icon: const Icon(Icons.swap_horiz),
+            label: const Text('Inverser les colonnes'),
+            onPressed: () => setState(() => reversed = !reversed),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Écarts · droite moins gauche',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          for (final delta in differences(cars.first, cars.last)) Text(delta),
+          const SizedBox(height: 8),
+          const Text(
+            'Consommation et CO₂ sans écart calculé, car le cycle n’est pas précisé.',
+          ),
+          const Divider(height: 24),
+        ],
         for (final row in <String, String Function(Car)>{
           'Version': (c) => '${c.make} ${c.name}',
           'Source et édition': (c) => c.edition.label,
@@ -442,7 +467,7 @@ class TechnicalSheet extends StatelessWidget {
         ],
         const SizedBox(height: 8),
         const Text(
-          'Valeurs du type homologué. L’édition ne donne ni la date de fabrication, ni l’année d’immatriculation, ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
+          'Calculs · ch = kW × 1,3596216173. Le rapport ch/t utilise la masse minimale en ordre de marche (ch × 1 000 / kg).\n\nValeurs du type homologué. L’édition ne donne ni la date de fabrication, ni l’année d’immatriculation, ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
         ),
         const SizedBox(height: 12),
         OutlinedButton(
