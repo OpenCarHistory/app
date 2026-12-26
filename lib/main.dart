@@ -1,14 +1,22 @@
-import 'dart:convert';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'purchase.dart';
 import 'car.dart';
+import 'seller_request.dart';
 
 const ink = Color(0xff112f35);
 const teal = Color(0xff006857);
 const mint = Color(0xffb4f1d5);
 const paper = Color(0xfff3f5f2);
+
+String display(Object? value, [String unit = '']) {
+  if (value == null || value == '') return 'Non renseigné';
+  final text = value is double && value == value.truncateToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toString();
+  return unit.isEmpty ? text : '$text $unit';
+}
 
 void main() => runApp(
   MaterialApp(
@@ -29,6 +37,7 @@ class Catalog extends StatefulWidget {
 }
 
 class _CatalogState extends State<Catalog> {
+  final purchases = PurchaseSession();
   final query = TextEditingController();
   List<Car>? cars;
   List<Car> results = [];
@@ -43,10 +52,9 @@ class _CatalogState extends State<Catalog> {
 
   Future<void> load() async {
     try {
-      final rows =
-          jsonDecode(await rootBundle.loadString('assets/ademe.json')) as List;
+      final json = await rootBundle.loadString(march2015.asset);
       if (!mounted) return;
-      cars = rows.map((r) => Car(List<String>.from(r as List))).toList();
+      cars = march2015.decode(json);
       search(query.text);
     } catch (_) {
       if (mounted) setState(() => failed = true);
@@ -87,22 +95,20 @@ class _CatalogState extends State<Catalog> {
             const SizedBox(height: 12),
             for (final row in <String, String Function(Car)>{
               'Version': (c) => '${c.make} ${c.name}',
+              'Source et édition': (c) => c.edition.label,
               'CNIT': (c) => c.cnit,
-              'Type, variante, version': (c) => c.fields[10],
-              'Énergie': (c) => c.fuel,
-              'Boîte · code ADEME': (c) => c.fields[9],
+              'Type, variante, version': (c) => display(c.tvv),
+              'Énergie': (c) => display(c.fuel),
+              'Boîte · code ADEME': (c) => display(c.gearbox),
               'Puissance': (c) => c.hp == null
-                  ? '—'
-                  : '${c.fields[4]} kW · ≈ ${c.hp!.round()} ch',
-              'Masse en ordre de marche': (c) => '${c.weight} kg',
+                  ? 'Non renseigné'
+                  : '${display(c.kw, "kW")} · ≈ ${c.hp!.round()} ch',
+              'Masse en ordre de marche': (c) => display(c.weight, 'kg'),
               'Puissance par tonne · masse minimale': (c) =>
-                  c.hpPerTonne == null
-                  ? '—'
-                  : '${c.hpPerTonne!.toStringAsFixed(1)} ch/t',
+                  display(c.hpPerTonne?.toStringAsFixed(1), 'ch/t'),
               'Consommation mixte homologuée': (c) =>
-                  c.fields[7].isEmpty ? '—' : '${c.fields[7]} L/100 km',
-              'Émissions de CO2': (c) =>
-                  c.fields[8].isEmpty ? '—' : '${c.fields[8]} g/km',
+                  display(c.consumption, 'L/100 km'),
+              'Émissions de CO2': (c) => display(c.co2, 'g/km'),
             }.entries) ...[
               Text(row.key, style: const TextStyle(color: teal, fontSize: 13)),
               Row(
@@ -126,7 +132,7 @@ class _CatalogState extends State<Catalog> {
               const Divider(height: 22),
             ],
             const Text(
-              'ADEME · Mars 2015. Valeurs du type homologué. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
+              'Valeurs du type homologué. L’édition ne donne ni la date d’immatriculation ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
             ),
             const SizedBox(height: 12),
             OutlinedButton(
@@ -141,6 +147,18 @@ class _CatalogState extends State<Catalog> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: SafeArea(
+      top: false,
+      child: TextButton.icon(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => PurchasePage(session: purchases),
+          ),
+        ),
+        icon: const Icon(Icons.folder_open_outlined),
+        label: const Text('Mes dossiers'),
+      ),
+    ),
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(
@@ -158,20 +176,22 @@ class _CatalogState extends State<Catalog> {
                       children: [
                         Icon(Icons.directions_car_outlined, color: mint),
                         SizedBox(width: 8),
-                        Text(
-                          'OpenCarHistory',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 19,
+                        Flexible(
+                          child: Text(
+                            'OpenCarHistory',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 19,
+                            ),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 15),
-                    const Text(
-                      'Catalogue ADEME  /  Mars 2015',
-                      style: TextStyle(
+                    Text(
+                      'Catalogue ${march2015.label}',
+                      style: const TextStyle(
                         color: mint,
                         fontWeight: FontWeight.w500,
                       ),
@@ -208,10 +228,13 @@ class _CatalogState extends State<Catalog> {
               ),
               Expanded(
                 child: failed
-                    ? const Center(
-                        child: Text(
-                          'Catalogue indisponible. Recharge la page.',
-                        ),
+                    ? ListView(
+                        padding: const EdgeInsets.all(22),
+                        children: const [
+                          Text('Catalogue indisponible. Recharge la page.'),
+                          SizedBox(height: 16),
+                          SellerRequestButton(),
+                        ],
                       )
                     : cars == null
                     ? const Center(child: CircularProgressIndicator())
@@ -252,6 +275,8 @@ class _CatalogState extends State<Catalog> {
                           const Text(
                             'Coche une fiche, puis cherche une seconde voiture. La sélection reste en mémoire jusqu’au rechargement de la page.',
                           ),
+                          const SizedBox(height: 20),
+                          const SellerRequestButton(),
                         ],
                       )
                     : ListView.builder(
@@ -262,8 +287,17 @@ class _CatalogState extends State<Catalog> {
                           if (index == 0)
                             return Padding(
                               padding: const EdgeInsets.all(8),
-                              child: Text(
-                                '${results.length} résultat(s) · choisis jusqu’à 2 versions',
+                              child: Wrap(
+                                alignment: WrapAlignment.spaceBetween,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  Text(
+                                    '${results.length} résultat(s) · choisis jusqu’à 2 versions',
+                                  ),
+                                  const SellerRequestButton(),
+                                ],
                               ),
                             );
                           final c = results[index - 1];
@@ -282,7 +316,7 @@ class _CatalogState extends State<Catalog> {
                                 ),
                               ),
                               subtitle: Text(
-                                '${c.fuel} · ${c.hp == null ? "—" : "${c.hp!.round()} ch"} · ${c.weight} kg\n${c.cnit} · ${c.fields[9]}',
+                                '${display(c.fuel)} · ${display(c.hp?.round(), "ch")} · ${display(c.weight, "kg")}\n${c.cnit} · ${display(c.gearbox)}',
                               ),
                               onChanged: !active && selected.length == 2
                                   ? null
@@ -302,13 +336,15 @@ class _CatalogState extends State<Catalog> {
                 Container(
                   color: Colors.white,
                   padding: const EdgeInsets.all(12),
-                  child: Row(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       TextButton(
                         onPressed: () => setState(selected.clear),
                         child: const Text('Vider'),
                       ),
-                      const Spacer(),
                       FilledButton(
                         onPressed: compare,
                         style: FilledButton.styleFrom(backgroundColor: teal),
