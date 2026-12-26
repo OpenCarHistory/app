@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:opencarhistory/public_link.dart';
+import 'package:opencarhistory/filters.dart';
 
 import 'car.dart';
 
@@ -40,6 +42,26 @@ class _CatalogState extends State<Catalog> {
   List<Car> results = [];
   final selected = <Car>[];
   bool failed = false;
+  SearchMode mode = SearchMode.model;
+  Filters filters = const Filters();
+
+  Future<void> filter() async {
+    FocusScope.of(context).unfocus();
+    final selectedFilters = await Navigator.push<Filters>(
+      context,
+      MaterialPageRoute(builder: (_) => FilterForm(cars!, filters)),
+    );
+    if (!mounted || selectedFilters == null) return;
+    filters = selectedFilters;
+    search(query.text);
+  }
+
+  void changeMode(Set<SearchMode> value) {
+    if (mode == value.single) return;
+    mode = value.single;
+    query.clear();
+    search('');
+  }
 
   @override
   void initState() {
@@ -59,11 +81,8 @@ class _CatalogState extends State<Catalog> {
   }
 
   void search(String value) {
-    final terms = normalize(value).split(' ');
     setState(() {
-      results = normalize(value).isEmpty
-          ? []
-          : (cars ?? <Car>[]).where((car) => car.matches(terms)).toList();
+      results = candidates(cars ?? [], value, mode, filters);
     });
   }
 
@@ -80,65 +99,7 @@ class _CatalogState extends State<Catalog> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (context) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              cars.length == 1 ? 'Fiche technique' : 'Comparatif',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 12),
-            for (final row in <String, String Function(Car)>{
-              'Version': (c) => '${c.make} ${c.name}',
-              'Source et édition': (c) => c.edition.label,
-              'CNIT': (c) => c.cnit,
-              'Type, variante, version': (c) => display(c.tvv),
-              'Énergie': (c) => display(c.fuel),
-              'Boîte · code ADEME': (c) => display(c.gearbox),
-              'Puissance': (c) => c.hp == null
-                  ? 'Non renseigné'
-                  : '${display(c.kw, "kW")} · ≈ ${c.hp!.round()} ch',
-              'Masse en ordre de marche': (c) => display(c.weight, 'kg'),
-              'Puissance par tonne · masse minimale': (c) =>
-                  display(c.hpPerTonne?.toStringAsFixed(1), 'ch/t'),
-              'Consommation mixte homologuée': (c) =>
-                  display(c.consumption, 'L/100 km'),
-              'Émissions de CO2': (c) => display(c.co2, 'g/km'),
-            }.entries) ...[
-              Text(row.key, style: const TextStyle(color: teal, fontSize: 13)),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final car in cars)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 8, top: 4),
-                        child: SelectableText(
-                          row.value(car),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const Divider(height: 22),
-            ],
-            const Text(
-              'Valeurs du type homologué. L’édition ne donne ni la date d’immatriculation ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Fermer'),
-            ),
-          ],
-        ),
-      ),
+      builder: (context) => TechnicalSheet(cars),
     );
   }
 
@@ -157,44 +118,86 @@ class _CatalogState extends State<Catalog> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
-                      children: [
-                        Icon(Icons.directions_car_outlined, color: mint),
-                        SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            'OpenCarHistory',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 19,
+                    if (MediaQuery.viewInsetsOf(context).bottom == 0 &&
+                        MediaQuery.sizeOf(context).height >= 540) ...[
+                      const Row(
+                        children: [
+                          Icon(Icons.directions_car_outlined, color: mint),
+                          SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              'OpenCarHistory',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 19,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 15),
-                    Text(
-                      'Catalogue ${march2015.label}',
-                      style: const TextStyle(
-                        color: mint,
-                        fontWeight: FontWeight.w500,
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 10),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Catalogue ${march2015.label}',
+                        style: const TextStyle(
+                          color: mint,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    if (MediaQuery.sizeOf(context).height -
+                            MediaQuery.viewInsetsOf(context).bottom >=
+                        400)
+                      SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<SearchMode>(
+                          style: SegmentedButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: ink,
+                            selectedBackgroundColor: mint,
+                            selectedForegroundColor: ink,
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                          ),
+                          showSelectedIcon: false,
+                          segments: const [
+                            ButtonSegment(
+                              value: SearchMode.model,
+                              label: Text(
+                                'Marque et modèle',
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: SearchMode.cnit,
+                              label: Text(
+                                'CNIT (D.2.1)',
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ],
+                          selected: {mode},
+                          onSelectionChanged: changeMode,
+                        ),
+                      ),
+                    const SizedBox(height: 8),
                     TextField(
                       controller: query,
                       onChanged: search,
                       autocorrect: false,
                       enableSuggestions: false,
                       decoration: InputDecoration(
-                        hintText: 'Modèle ou CNIT (case D.2.1)',
+                        hintText: mode == SearchMode.model
+                            ? 'Marque, modèle…'
+                            : 'Code D.2.1',
                         filled: true,
                         fillColor: Colors.white,
                         prefixIcon: const Icon(Icons.search),
-                        suffixIcon: query.text.isEmpty
-                            ? null
-                            : IconButton(
+                        suffixIcon: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (query.text.isNotEmpty)
+                              IconButton(
                                 tooltip: 'Effacer',
                                 icon: const Icon(Icons.close),
                                 onPressed: () {
@@ -202,6 +205,13 @@ class _CatalogState extends State<Catalog> {
                                   search('');
                                 },
                               ),
+                            IconButton(
+                              tooltip: 'Filtres',
+                              icon: const Icon(Icons.tune),
+                              onPressed: cars == null ? null : filter,
+                            ),
+                          ],
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide.none,
@@ -211,6 +221,30 @@ class _CatalogState extends State<Catalog> {
                   ],
                 ),
               ),
+              if (!filters.empty)
+                Material(
+                  color: mint,
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          filters.summary(cars!),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Réinitialiser les filtres',
+                        icon: const Icon(Icons.filter_alt_off),
+                        onPressed: () {
+                          filters = const Filters();
+                          search(query.text);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
               Expanded(
                 child: failed
                     ? const Center(
@@ -225,7 +259,7 @@ class _CatalogState extends State<Catalog> {
                         padding: const EdgeInsets.all(22),
                         children: [
                           Text(
-                            query.text.isEmpty
+                            query.text.isEmpty && filters.empty
                                 ? 'Comparer deux versions'
                                 : 'Aucune version trouvée',
                             style: Theme.of(context).textTheme.headlineSmall,
@@ -234,16 +268,27 @@ class _CatalogState extends State<Catalog> {
                           const Text(
                             'Recherche locale dans 20 819 CNIT. Cette archive couvre les types référencés en mars 2015. Elle ne contient ni plaques ni historiques individuels.',
                           ),
+                          if (mode == SearchMode.cnit)
+                            const Text(
+                              'Sur la carte grise, demande le code de la case D.2.1. Si tu ne le connais pas, repasse à la recherche par modèle.',
+                            ),
+                          if (query.text.isNotEmpty || !filters.empty)
+                            const Text(
+                              '0 candidat · essaie une autre recherche ou retire les filtres.',
+                            ),
                           const SizedBox(height: 18),
                           Wrap(
                             spacing: 8,
                             runSpacing: 8,
                             children: [
-                              for (final s in [
-                                'Mégane dCi',
-                                'Golf',
-                                'M10ALFVP000G340',
-                              ])
+                              for (final s
+                                  in mode == SearchMode.cnit
+                                      ? ['M10ALFVP000G340']
+                                      : [
+                                          'Mégane dCi',
+                                          'Golf',
+                                          'M10ALFVP000G340',
+                                        ])
                                 ActionChip(
                                   label: Text(s),
                                   onPressed: () {
@@ -260,7 +305,7 @@ class _CatalogState extends State<Catalog> {
                         ],
                       )
                     : ListView.builder(
-                        key: ValueKey(query.text),
+                        key: ValueKey((query.text, mode, filters)),
                         itemCount: results.length + 1,
                         padding: const EdgeInsets.all(12),
                         itemBuilder: (context, index) {
@@ -303,7 +348,8 @@ class _CatalogState extends State<Catalog> {
                         },
                       ),
               ),
-              if (selected.isNotEmpty)
+              if (selected.isNotEmpty &&
+                  MediaQuery.viewInsetsOf(context).bottom == 0)
                 Container(
                   color: Colors.white,
                   padding: const EdgeInsets.all(12),
@@ -332,6 +378,103 @@ class _CatalogState extends State<Catalog> {
           ),
         ),
       ),
+    ),
+  );
+}
+
+class TechnicalSheet extends StatefulWidget {
+  const TechnicalSheet(this.cars, {super.key});
+  final List<Car> cars;
+  @override
+  State<TechnicalSheet> createState() => _TechnicalSheetState();
+}
+
+class _TechnicalSheetState extends State<TechnicalSheet> {
+  bool reversed = false;
+  List<Car> get cars => reversed ? widget.cars.reversed.toList() : widget.cars;
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          cars.length == 1 ? 'Fiche technique' : 'Comparatif',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+        const SizedBox(height: 12),
+        if (cars.length == 2) ...[
+          OutlinedButton.icon(
+            icon: const Icon(Icons.swap_horiz),
+            label: const Text('Inverser les colonnes'),
+            onPressed: () => setState(() => reversed = !reversed),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Écarts · droite moins gauche',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          for (final delta in differences(cars.first, cars.last)) Text(delta),
+          const SizedBox(height: 8),
+          const Text(
+            'Consommation et CO2 sans écart calculé, car le cycle n’est pas précisé.',
+          ),
+          const Divider(height: 24),
+        ],
+        for (final row in <String, String Function(Car)>{
+          'Version': (c) => '${c.make} ${c.name}',
+          'Source et édition': (c) => c.edition.label,
+          'CNIT': (c) => c.cnit,
+          'Type, variante, version': (c) => display(c.tvv),
+          'Énergie': (c) => display(c.fuel),
+          'Boîte · code ADEME': (c) => display(c.gearbox),
+          'Puissance': (c) => c.hp == null
+              ? 'Non renseigné'
+              : '${display(c.kw, "kW")} · ≈ ${c.hp!.round()} ch',
+          'Masse en ordre de marche': (c) => display(c.weight, 'kg'),
+          'Puissance par tonne · masse minimale': (c) =>
+              display(c.hpPerTonne?.toStringAsFixed(1), 'ch/t'),
+          'Consommation mixte homologuée': (c) =>
+              display(c.consumption, 'L/100 km'),
+          'Émissions de CO2': (c) => display(c.co2, 'g/km'),
+        }.entries) ...[
+          Text(row.key, style: const TextStyle(color: teal, fontSize: 13)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final car in cars)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 8, top: 4),
+                    child: SelectableText(
+                      row.value(car),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: ink,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const Divider(height: 22),
+        ],
+        for (final edition in {
+          for (final car in cars) car.edition.id: car.edition,
+        }.values) ...[
+          Text('${edition.label} · ${edition.license ?? "Licence à vérifier"}'),
+          if (edition.publicNotice case final page?) PublicLink(page),
+        ],
+        const SizedBox(height: 8),
+        const Text(
+          'Calculs · ch = kW × 1,3596216173. Le rapport ch/t utilise la masse minimale en ordre de marche (ch × 1 000 / kg).\n\nValeurs du type homologué. L’édition ne donne ni la date de fabrication, ni l’année d’immatriculation, ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Fermer'),
+        ),
+      ],
     ),
   );
 }
