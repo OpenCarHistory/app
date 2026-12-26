@@ -14,6 +14,8 @@ Source [ADEME, données des véhicules commercialisés en France](https://www.da
 
 Aucune consultation du SIV par plaque. Aucun historique nominatif, aucune garantie sur un exemplaire précis. La recherche et les sélections restent en mémoire, dans le navigateur. Les requêtes d’accès au site passent par son hébergeur. Aucune clé API ni service d’IA nécessaire.
 
+Voir le [registre des sources et des vérifications restantes](docs/SOURCES.md).
+
 ## Développement
 
 Flutter 3.50.4, Python 3, Git, curl, xz. Sur Linux x86_64, lancer depuis la racine du dépôt.
