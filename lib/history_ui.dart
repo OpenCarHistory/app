@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'confirmation.dart';
 import 'history.dart';
 import 'observation_date.dart';
 
@@ -27,24 +28,13 @@ class _HistoryPageState extends State<HistoryPage> {
   }
 
   Future<void> remove(HistoryFact fact) async {
-    final accepted = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Supprimer ce relevé ?'),
-        content: Text('${fact.title}\n${fact.dates}'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Supprimer'),
-          ),
-        ],
-      ),
+    final accepted = await confirmChange(
+      context,
+      title: 'Supprimer ce relevé ?',
+      message: '${fact.title}\n${fact.dates}',
+      action: 'Supprimer',
     );
-    if (mounted && accepted == true) setState(() => widget.facts.remove(fact));
+    if (mounted && accepted) setState(() => widget.facts.remove(fact));
   }
 
   @override

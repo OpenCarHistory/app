@@ -4,11 +4,22 @@ Dans le catalogue, les deux modes de recherche restent accessibles en paysage. S
 
 ## Essais reproductibles
 
-Utiliser uniquement les exemples du catalogue et des valeurs fictives. Exécuter `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`. Pour rejouer les cinq tests ciblés, utiliser `flutter --no-version-check test --no-pub test/accessibility_test.dart`.
+Utiliser uniquement les exemples du catalogue et des valeurs fictives. Exécuter `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`. Pour rejouer les tests ciblés, utiliser `flutter --no-version-check test --no-pub test/accessibility_test.dart`.
 
 - Aux largeurs 320, 360 et 390 px, rechercher une version au libellé long, la cocher, pivoter et passer à la recherche par CNIT. Vérifier que « Voir la fiche » reste accessible. Revenir en portrait, agrandir le texte à 200 % et simuler 310 px occupés par le clavier. Essayer « Effacer », fermer le clavier, ouvrir la fiche et revenir avec Échap.
 - Comparer deux versions et inverser les colonnes. Le nom accessible d’une valeur inclut le champ et sa position. Vérifier que la position suit la valeur après inversion. Une comparaison reste lisible sans couleur grâce aux signes des écarts et aux mentions gauche et droite.
 - Injecter une ligne incomplète. Le message « Catalogue indisponible » doit être annoncé comme une mise à jour. Ouvrir « Mes dossiers », puis utiliser Tab et Entrée pour revenir au message. Le test contrôle la région dynamique et la navigation, sans évaluer la restitution vocale.
+
+## Effacer un dossier à 200 %
+
+Avant correction, les confirmations d’effacement débordaient aux trois largeurs simulées. À 320 px, le débordement vertical atteignait 360 px. Après rotation, « Annuler » ou « Confirmer l’effacement » pouvait être hors d’atteinte. Le titre, le message et les boutons défilent maintenant ensemble. La même présentation sert à supprimer un contrôle, un relevé HistoVec ou un entretien, et à confirmer un regroupement dans la chronologie.
+
+Rejouer les trois tests avec `flutter --no-version-check test --no-pub test/accessibility_test.dart --plain-name "Confirmer"`. Les tests utilisent deux versions fictives distinctes, aux largeurs de 320, 360 et 390 px avec texte à 200 %.
+
+1. Ouvrir « Effacer ce dossier » dans B. Vérifier que la confirmation désigne bien B. Pivoter en paysage et faire défiler jusqu’à « Annuler ». B doit rester intact.
+2. Recommencer et confirmer. B est vide. Revenir en portrait et vérifier que A a gardé sa saisie.
+3. Depuis A, choisir « Effacer les deux dossiers ». Fermer avec Échap puis recommencer avec une hauteur de clavier simulée de 310 px. Tab doit atteindre « Annuler » avant le bouton de confirmation. Entrée doit fermer la boîte et conserver A.
+4. Vérifier que seul le choix explicite « Confirmer l’effacement » vide les deux dossiers. Les fiches cochées du catalogue restent disponibles.
 
 ## Contraste
 
@@ -34,6 +45,6 @@ Les tests de widgets simulent la fenêtre, le clavier et la taille du texte. Ils
 
 ## Résultats locaux
 
-Sur Linux x86-64, Flutter 3.50.4 et Chromium 156 sans interface graphique, les cinq tests de widgets passent. Avec les interactions tactiles simulées et l’arbre d’accessibilité activé, les bascules modèle → CNIT → modèle ont été rejouées à 640 × 320, 720 × 360 et 844 × 390 après rotation. Avant correction, ces trois vues perdaient le sélecteur. L’accueil vide, l’erreur de chargement, une fiche avec des champs absents et deux versions comparées ont aussi été contrôlés à 320 px.
+Sur Linux x86-64, Flutter 3.50.4 et Chromium 156 sans interface graphique, les tests de widgets du catalogue et de l’effacement passent. Avec les interactions tactiles simulées et l’arbre d’accessibilité activé, les bascules modèle → CNIT → modèle ont été rejouées à 640 × 320, 720 × 360 et 844 × 390 après rotation. Avant correction, ces trois vues perdaient le sélecteur. L’accueil vide, l’erreur de chargement, une fiche avec des champs absents et deux versions comparées ont aussi été contrôlés à 320 px.
 
 La restitution vocale et le clavier virtuel sur téléphone physique restent à tester. Le retour par Tab et Entrée est couvert sur le trajet dossier → erreur. L’ordre de focus complet sur téléphone reste à parcourir.

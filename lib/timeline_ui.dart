@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'checklist.dart';
 import 'checklist_ui.dart';
+import 'confirmation.dart';
 import 'mileage.dart';
 import 'mileage_ui.dart';
 import 'observation_date.dart';
@@ -36,31 +37,12 @@ class _VisitPageState extends State<VisitPage> {
     });
   }
 
-  Future<bool> confirm(String title, String message, String action) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(title),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Annuler'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(action),
-            ),
-          ],
-        ),
-      ) ??
-      false;
-
   Future<void> remove(Observation event) async {
-    final yes = await confirm(
-      'Supprimer ce relevé ?',
-      '${event.when} · ${event.label}',
-      'Supprimer',
+    final yes = await confirmChange(
+      context,
+      title: 'Supprimer ce relevé ?',
+      message: '${event.when} · ${event.label}',
+      action: 'Supprimer',
     );
     if (mounted && yes)
       setState(() {
@@ -70,10 +52,11 @@ class _VisitPageState extends State<VisitPage> {
   }
 
   Future<void> group(Record key) async {
-    final yes = await confirm(
-      'Regrouper ces mentions ?',
-      'Seul l’affichage change. Les sources sont conservées. Une modification ou la fermeture de cette page les séparera.',
-      'Regrouper',
+    final yes = await confirmChange(
+      context,
+      title: 'Regrouper ces mentions ?',
+      message: 'Seul l’affichage change. Les sources sont conservées. Une modification ou la fermeture de cette page les séparera.',
+      action: 'Regrouper',
     );
     if (mounted && yes) setState(() => grouped.add(key));
   }
