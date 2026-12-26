@@ -15,6 +15,7 @@ SEARCH, DRAFT, FIRST, CORRECTED, SECOND = (
 )
 PRIVATE = [SEARCH, DRAFT, FIRST, CORRECTED, SECOND,
            *(v for _, one, two, _ in CASES for v in (one, two))]
+MISMATCH = "VIN · les deux saisies diffèrent"
 MILEAGE = "156789"
 READING = "148321"
 OTHER_MILEAGE = "165432"
@@ -159,6 +160,13 @@ class Visit:
         self.page.get_by_role("group", name="Transcription confirmée").first.wait_for()
         self.click("Back")
 
+    def questions(self):
+        self.click("Préparer ma visite")
+        self.click("Questions", "tab")
+        self.wait(MISMATCH)
+        self.absent(PRIVATE + ["Plaque ·", "Concordance"])
+        self.click("Back")
+
     def export(self):
         self.click("Relire la synthèse")
         self.page.get_by_role("button", name="Enregistrer en PDF").first.wait_for()
@@ -178,6 +186,8 @@ class Visit:
                 "synthèse incomplète")
         require(not any(normalized(v) in normalized((text, html, pdf.metadata))
                         for v in PRIVATE + [INVALID, OTHER_MILEAGE, "M10REN", "BZ0R02"]), "export non expurgé")
+        require(normalized(MISMATCH) in text and normalized("Plaque ·") not in text
+                and "CONCORDANCE" not in text, "comparaison des pièces")
         require(pdf.metadata.title == "OpenCarHistory" and not pdf.metadata.author
                 and not pdf.attachments and not any(p.get("/Annots") for p in pdf.pages),
                 "propriétés ou pièces jointes")
@@ -239,6 +249,7 @@ def run(browser, server):
     visit.click("Mes dossiers")
     visit.model(CORRECTED)
     visit.history()
+    visit.questions()
     visit.export()
     visit.clear()
     require(page.evaluate("calls.copies.length === 2 && calls.links.length === 1 "

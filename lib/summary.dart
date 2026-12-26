@@ -1,6 +1,7 @@
 import 'car.dart';
 import 'checklist.dart';
 import 'history.dart';
+import 'identifier_match.dart';
 import 'inspection.dart';
 import 'mileage.dart';
 import 'observation_date.dart';
@@ -28,6 +29,7 @@ class PurchaseSummary {
 
   factory PurchaseSummary.prepare({
     required DateTime today,
+    required Map<Identifier, MatchResult> matches,
     required InspectionLog inspections,
     required List<HistoryFact> history,
     required List<ServiceRecord> services,
@@ -57,7 +59,7 @@ class PurchaseSummary {
       ],
     );
     final report = MileageReport(data);
-    final checks = Checklist(data, report);
+    final checks = Checklist(data, report, matches: matches);
     final dated = [
       for (final day in data.days.reversed) ...data.byDay[day]!,
       ...data.undated,
