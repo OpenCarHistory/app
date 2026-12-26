@@ -47,6 +47,14 @@ python3 -B tools/check_offline.py
 
 Le [workflow Pages](../.github/workflows/pages.yml) vérifie les PR. Une mise à jour de `main` ou un lancement manuel sur `main` peut publier après vérification. L’autorisation doit donc précéder l’intégration sur cette branche. Ne pas utiliser le script d’initialisation de dépôt pour une livraison.
 
+## Préparer une copie privée de recette
+
+Après les contrôles sur une copie propre du commit retenu, lancer `python3 -B tools/candidate.py`. Cette étape facultative écrit dans `build/`, hors de `build/web/`. Elle ne publie rien. Pour un même build, le même [guide](ESSAIS.md) et les mêmes versions de Python et zlib, deux exécutions produisent les mêmes octets. Le nom reprend les douze premiers caractères du SHA-256 du ZIP. Conserver l’empreinte complète affichée avec le commit testé. Un fichier de même nom au contenu différent bloque l’écriture.
+
+Le ZIP contient le guide, les 22 ressources publiques utilisées hors ligne et `och-worker.js` sous `app/`. Le script vérifie le chemin de base, le catalogue figé, le repère des crédits de polices et la correspondance exacte du worker avec les ressources et son modèle. Une modification du build nécessite une nouvelle compilation et une nouvelle recette. Les autres fichiers restent exclus, y compris les sources, les journaux et les fichiers de débogage.
+
+Sur Linux, comparer le résultat de `sha256sum chemin/vers/archive.zip` à l’empreinte communiquée. Sur macOS, utiliser `shasum -a 256 chemin/vers/archive.zip`. Décompresser ensuite dans un dossier vide et suivre `ESSAIS.md`. Le guide indique la version complète du cache, distincte de l’empreinte du ZIP. Ces contrôles de cohérence ne prouvent ni l’origine du build ni la validation des droits. Ils ne remplacent pas les essais navigateur et téléphone.
+
 ## Après un déploiement autorisé
 
 - Contrôler le commit de l’exécution et la réussite de `verify` puis de `publish`. Depuis un profil neuf, vérifier l’adresse HTTPS indiquée par Pages, la base `/app/`, le catalogue de mars 2015, les mentions dans `assets/NOTICES` et la version de `och-worker.js` sur le serveur.
