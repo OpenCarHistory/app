@@ -51,3 +51,16 @@ Deux nombres confirmés différents pour le même jour de constat appellent une 
 2. Ouvre « Préparer ma visite » puis « Questions ». Vérifie qu’un seul écart cite les deux nombres et les dates. Dans « Relire la synthèse », retrouve le même écart et la demande du dernier PV si celui-ci manque.
 3. Remplace 3 par 2 et enregistre sans confirmer. L’écart disparaît et une demande de relecture apparaît. Confirme ensuite la correction. Seule cette demande disparaît.
 4. Vérifie que B reste vide. Utilise uniquement les valeurs fictives de cet essai, sans rapport réel ni lien personnel.
+
+## Relire un rapport partiellement confirmé
+
+Une confirmation HistoVec vaut pour une seule transcription. Dans « Questions » et la synthèse, chaque mention non confirmée apparaît dans « À demander » avec le rappel « Transcription à vérifier ». Relis-la sur le rapport avant de cocher la confirmation. Laisse vide une date inconnue. La date de consultation ne remplace ni celle du rapport ni celle de l’événement.
+
+Le dossier demande le rapport tant qu’aucune transcription n’est confirmée. Pour un sinistre à réparation contrôlée, la demande de justificatifs de réparation apparaît après confirmation de la mention. Cette relecture ne certifie ni le contenu du rapport ni l’état du véhicule. Un historique partiel ne permet pas d’exclure un accident.
+
+### Essai avec un sinistre fictif
+
+1. Dans A, ouvre « Relevés HistoVec ». Ajoute « Consultation du rapport » avec la date du rapport au 08/04/2024, confirme et enregistre.
+2. Ajoute « Sinistre à réparation contrôlée » au 05/04/2024, consulté le 08/04/2024. Enregistre sans confirmer. Dans « Préparer ma visite » puis « Questions », vérifie que la relecture cite les deux dates. Retrouve-la dans la synthèse. Seule la consultation est documentée.
+3. Confirme la transcription du sinistre. Rouvre la synthèse et retrouve la demande de justificatifs de réparation à la place du rappel.
+4. Corrige la date de l’événement au 04/04/2024 sans confirmer à nouveau. Le rappel revient avec la nouvelle date. Supprime la mention et vérifie que la consultation reste documentée et que B est vide. Aucun rapport réel ni lien de partage n’est nécessaire.
