@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'confirmation.dart';
 import 'inspection.dart';
 import 'observation_date.dart';
 
@@ -28,26 +29,14 @@ class _InspectionSectionState extends State<InspectionSection> {
   }
 
   Future<void> remove(Inspection entry) async {
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Supprimer ce contrôle ?'),
-        content: Text(
+    final accepted = await confirmChange(
+      context,
+      title: 'Supprimer ce contrôle ?',
+      message:
           '${entry.source.label} · ${entry.dateLabel}\n${entry.verdict.label}',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Supprimer'),
-          ),
-        ],
-      ),
+      action: 'Supprimer',
     );
-    if (mounted && yes == true) setState(() => log.entries.remove(entry));
+    if (mounted && accepted) setState(() => log.entries.remove(entry));
   }
 
   @override

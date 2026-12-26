@@ -1,4 +1,5 @@
 import 'car.dart';
+import 'confirmation.dart';
 import 'summary.dart';
 import 'summary_ui.dart';
 import 'history.dart';
@@ -151,26 +152,13 @@ class _PurchasePageState extends State<PurchasePage> {
     final target = all
         ? 'les deux dossiers'
         : 'le dossier « ${session.current.alias} »';
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Effacer $target ?'),
-        content: const Text(
-          'Les informations saisies seront perdues. La recherche et les fiches cochées dans le catalogue resteront disponibles.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Confirmer l’effacement'),
-          ),
-        ],
-      ),
+    final confirmed = await confirmChange(
+      context,
+      title: 'Effacer $target ?',
+      message: 'Les informations saisies seront perdues. La recherche et les fiches cochées dans le catalogue resteront disponibles.',
+      action: 'Confirmer l’effacement',
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     FocusScope.of(context).unfocus();
     setState(() => session.clear(all: all));
   }
