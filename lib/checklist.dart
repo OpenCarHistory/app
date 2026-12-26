@@ -54,7 +54,8 @@ class Checklist {
       );
     }
     inspect(data.inspections);
-    _checkSituations(data.history);
+    _checkDatedMentions(data.history, HistoryKind.situation);
+    _checkDatedMentions(data.history, HistoryKind.owners);
     if (!data.history.any((e) => e.confirmed)) {
       add(
         Category.request,
@@ -99,22 +100,28 @@ class Checklist {
 
   // La consultation peut être postérieure au constat. Seul le jour du
   // constat permet de rapprocher des mentions, sans présumer leur ordre.
-  void _checkSituations(List<HistoryFact> history) {
+  void _checkDatedMentions(List<HistoryFact> history, HistoryKind kind) {
+    final owners = kind == HistoryKind.owners;
     final byDay = <DateTime, List<HistoryFact>>{};
-    for (final fact in history.where((e) => e.kind == HistoryKind.situation)) {
+    for (final fact in history.where((e) => e.kind == kind)) {
       final day = fact.day;
       final reason = _historyEvidence(fact);
+      final missing = owners
+          ? fact.owners == null
+          : fact.situation == AdministrativeNote.unknown;
       if (!fact.confirmed) {
         add(
           Category.request,
           'Transcription à vérifier · $reason',
           'Relis la mention et sa date sur le rapport avant de les confirmer.',
         );
-      } else if (day == null || fact.situation == AdministrativeNote.unknown) {
+      } else if (day == null || missing) {
         add(
           Category.request,
           reason,
-          'Pouvez-vous préciser la mention et la date du constat sur le rapport HistoVec ?',
+          owners
+              ? 'Pouvez-vous préciser le nombre de propriétaires indiqué et la date du constat sur le rapport HistoVec ?'
+              : 'Pouvez-vous préciser la mention et la date du constat sur le rapport HistoVec ?',
         );
       } else {
         (byDay[day] ??= []).add(fact);
@@ -123,8 +130,18 @@ class Checklist {
     final days = byDay.keys.toList()..sort();
     for (final day in days.reversed) {
       final facts = byDay[day]!;
-      final notes = facts.map((e) => e.situation).toSet();
       final evidence = facts.map(_historyEvidence).toSet().join('\n');
+      if (owners) {
+        if (facts.map((e) => e.owners).toSet().length > 1) {
+          add(
+            Category.conflict,
+            'Nombre de propriétaires différent le même jour\n$evidence',
+            'Pouvez-vous vérifier le nombre indiqué et la date du constat sur chaque rapport ?',
+          );
+        }
+        continue;
+      }
+      final notes = facts.map((e) => e.situation).toSet();
       if (notes.length > 1) {
         add(
           Category.conflict,
