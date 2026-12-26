@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'confirmation.dart';
 import 'public_link_stub.dart'
     if (dart.library.js_interop) 'public_link_web.dart';
 
@@ -16,9 +17,8 @@ class PublicLink extends StatelessWidget {
     label: Text(page.label),
     onPressed: () => showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: const Text('Ouvrir un site externe ?'),
+      builder: (context) => ConfirmationDialog(
+        title: 'Ouvrir un site externe ?',
         content: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -30,29 +30,21 @@ class PublicLink extends StatelessWidget {
             SelectableText(page.url),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () {
-              try {
-                open(page.url);
-                Navigator.pop(context);
-              } catch (_) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      'Ouverture indisponible. Copie l’adresse du site.',
-                    ),
-                  ),
-                );
-              }
-            },
-            child: const Text('Ouvrir le site'),
-          ),
-        ],
+        action: 'Ouvrir le site',
+        onConfirm: () {
+          try {
+            open(page.url);
+            Navigator.pop(context);
+          } catch (_) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Ouverture indisponible. Copie l’adresse du site.',
+                ),
+              ),
+            );
+          }
+        },
       ),
     ),
   );

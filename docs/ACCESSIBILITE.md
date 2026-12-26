@@ -21,6 +21,16 @@ Rejouer les trois tests avec `flutter --no-version-check test --no-pub test/acce
 3. Depuis A, choisir « Effacer les deux dossiers ». Fermer avec Échap puis recommencer avec une hauteur de clavier simulée de 310 px. Tab doit atteindre « Annuler » avant le bouton de confirmation. Entrée doit fermer la boîte et conserver A.
 4. Vérifier que seul le choix explicite « Confirmer l’effacement » vide les deux dossiers. Les fiches cochées du catalogue restent disponibles.
 
+## Comparer deux documents et confirmer une action
+
+Rejouer les essais avec `flutter --no-version-check test --no-pub test/dialog_test.dart`. L’application adapte le défilement à la hauteur disponible après ouverture du clavier et à la taille du texte. Sur une fenêtre haute avec du texte courant, les boutons restent accessibles au bas de la boîte pendant la lecture d’une adresse longue.
+
+1. Dans « Mes dossiers », ouvrir « Comparer · VIN » et utiliser uniquement les [chaînes fictives de la recette](../tools/check_identifiers.py). À 200 %, pivoter en paysage, laisser le clavier ouvert et faire défiler la boîte. Les deux champs doivent rester accessibles et masqués. Annuler, recommencer et comparer. Seul le résultat de la comparaison reste dans le dossier.
+2. Avec la taille de texte habituelle, saisir une plaque fictive. Vérifier que l’ouverture du clavier garde la saisie masquée et le focus sur le même champ. Annuler pour fermer la boîte.
+3. À 200 %, réduire la fenêtre pendant la lecture des avertissements de « Notice ADEME », « Enregistrer en PDF » et « Supprimer la copie publique ». Faire défiler jusqu’à « Annuler ». Aucun site ne doit s’ouvrir, aucune impression ne doit démarrer et la copie publique doit rester disponible. Les tests simulent ensuite chaque confirmation et vérifient que seule l’action choisie est exécutée une fois.
+
+Avant correction, à 640 × 320 px avec 180 px de clavier simulé, le premier champ masqué restait hors d’atteinte. À 320 × 260 px, les confirmations d’impression et de lien débordaient de 52 et 12 px respectivement. La suppression de la copie publique est couverte à titre préventif. Les tests de widgets ne valident ni les claviers système ni les dialogues natifs du navigateur.
+
 ## Contraste
 
 Rapports de luminance relative sRGB calculés sur les couleurs opaques du catalogue, arrondis au centième. Le seuil de référence pour le texte courant est 4,5 pour 1.

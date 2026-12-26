@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'confirmation.dart';
 import 'print_stub.dart' if (dart.library.js_interop) 'print_web.dart';
 import 'summary.dart';
 
@@ -25,27 +26,13 @@ class _PrintButtonState extends State<PrintButton> {
   }
 
   Future<void> confirm() async {
-    final consent = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: const Text('Enregistrer en PDF'),
-        content: const Text(
-          'Relis la synthèse. Choisis « Enregistrer au format PDF » et un emplacement local, sans imprimante distante ni dossier synchronisé. Utilise un nom générique comme OpenCarHistory.pdf.\n\nLa copie restera sur l’appareil même après effacement du dossier.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Ouvrir l’impression'),
-          ),
-        ],
-      ),
+    final consent = await confirmChange(
+      context,
+      title: 'Enregistrer en PDF',
+      message: 'Relis la synthèse. Choisis « Enregistrer au format PDF » et un emplacement local, sans imprimante distante ni dossier synchronisé. Utilise un nom générique comme OpenCarHistory.pdf.\n\nLa copie restera sur l’appareil même après effacement du dossier.',
+      action: 'Ouvrir l’impression',
     );
-    if (!mounted || consent != true) return;
+    if (!mounted || !consent) return;
     final summary = widget.summary;
     try {
       widget.output(
