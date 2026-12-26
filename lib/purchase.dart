@@ -29,6 +29,7 @@ class PurchaseFile {
 
   PurchaseSummary summary(DateTime today) => PurchaseSummary.prepare(
     today: today,
+    matches: matches,
     candidate: candidate,
     history: history,
     inspections: inspections,
@@ -213,8 +214,11 @@ class _PurchasePageState extends State<PurchasePage> {
                     label: const Text('Préparer ma visite'),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) =>
-                            VisitPage(alias: file.alias, read: file.timeline),
+                        builder: (_) => VisitPage(
+                          alias: file.alias,
+                          read: file.timeline,
+                          matches: file.matches,
+                        ),
                       ),
                     ),
                   ),

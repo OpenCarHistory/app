@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'checklist.dart';
 import 'checklist_ui.dart';
 import 'confirmation.dart';
+import 'identifier_match.dart';
 import 'mileage.dart';
 import 'mileage_ui.dart';
 import 'observation_date.dart';
@@ -10,7 +11,13 @@ import 'service_form.dart';
 import 'timeline.dart';
 
 class VisitPage extends StatefulWidget {
-  const VisitPage({super.key, required this.alias, required this.read});
+  const VisitPage({
+    super.key,
+    required this.alias,
+    required this.read,
+    this.matches = const {},
+  });
+  final Map<Identifier, MatchResult> matches;
   final String alias;
   final Timeline Function() read;
 
@@ -174,7 +181,9 @@ class _VisitPageState extends State<VisitPage> {
                 children: [
                   chronology(data),
                   MileageView(report),
-                  ChecklistView(Checklist(data, report)),
+                  ChecklistView(
+                    Checklist(data, report, matches: widget.matches),
+                  ),
                 ],
               ),
             ),

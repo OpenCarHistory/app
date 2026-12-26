@@ -1,4 +1,5 @@
 import 'history.dart';
+import 'identifier_match.dart';
 import 'inspection.dart';
 import 'mileage.dart';
 import 'timeline.dart';
@@ -21,7 +22,32 @@ class Checklist {
   void add(Category group, String reason, String action) =>
       groups[group]!.add((reason: reason, action: action));
 
-  Checklist(Timeline data, MileageReport report) {
+  Checklist(
+    Timeline data,
+    MileageReport report, {
+    Map<Identifier, MatchResult> matches = const {},
+  }) {
+    // Une concordance ne prouve pas l’identité du véhicule. Ne transmettre
+    // aux questions que le type de comparaison et ce qui reste à vérifier.
+    for (final type in Identifier.values) {
+      switch (matches[type]) {
+        case MatchResult.different:
+          add(
+            Category.conflict,
+            '${type.label} · les deux saisies diffèrent',
+            'Relis les deux pièces pour écarter une erreur de saisie. Si l’écart persiste, demande au vendeur de le clarifier.',
+          );
+        case MatchResult.unknown:
+          add(
+            Category.request,
+            '${type.label} · comparaison impossible',
+            'Vérifie le format et les caractères sur chaque pièce. Si une mention est illisible, demande à voir l’original.',
+          );
+        case MatchResult.same:
+        case null:
+          break;
+      }
+    }
     for (final change in report.changes.reversed) {
       if (change.difference < 0) {
         add(
