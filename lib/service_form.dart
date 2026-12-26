@@ -19,6 +19,7 @@ class _ServiceFormState extends State<ServiceForm> {
   late ReadingUnit unit = widget.original?.unit ?? ReadingUnit.unknown;
   late bool replacement = widget.original?.replacement ?? false;
   late String date = widget.original?.date ?? '';
+  late final operations = <ServiceOperation>{...?widget.original?.operations};
   bool confirmed = false;
   DateTime? consulted;
   int? reading;
@@ -41,6 +42,7 @@ class _ServiceFormState extends State<ServiceForm> {
         reading: reading,
         unit: unit,
         replacement: replacement,
+        operations: operations,
       ),
     );
   }
@@ -147,6 +149,30 @@ class _ServiceFormState extends State<ServiceForm> {
                           DropdownMenuItem(value: u, child: Text(u.label)),
                       ],
                       onChanged: (v) => change(() => unit = v!),
+                    ),
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: const Text('Opérations'),
+                      subtitle: Text(
+                        operations.isEmpty
+                            ? 'Facultatif · plusieurs choix'
+                            : ServiceOperation.describe(operations),
+                      ),
+                      children: [
+                        for (final operation in ServiceOperation.values)
+                          CheckboxListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(operation.label),
+                            value: operations.contains(operation),
+                            onChanged: (selected) => change(() {
+                              if (selected == true) {
+                                operations.add(operation);
+                              } else {
+                                operations.remove(operation);
+                              }
+                            }),
+                          ),
+                      ],
                     ),
                     if (source != ServiceSource.seller)
                       CheckboxListTile(

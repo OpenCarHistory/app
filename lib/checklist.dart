@@ -41,12 +41,15 @@ class Checklist {
     for (final item in report.replacements) {
       add(
         Category.request,
-        'Remplacement du compteur · ${evidence(item)}',
+        '${item.title} · ${evidence(item)}',
         'Quels étaient la date et les relevés avant et après l’intervention ?',
       );
     }
     for (final (item, reason) in report.excluded) {
       if (item.replacement || reason.startsWith('Période')) continue;
+      // Demander en une fois la preuve des travaux et du relevé associé.
+      if (!item.confirmed && item.service?.operations.isNotEmpty == true)
+        continue;
       add(
         Category.request,
         '$reason · ${evidence(item)}',
@@ -77,14 +80,25 @@ class Checklist {
         );
       }
     }
-    for (final item in data.events.where(
-      (e) => e.service != null && e.confirmed,
-    )) {
-      add(
-        Category.documented,
-        '${item.title} · ${evidence(item)}',
-        'Conserve la référence de la pièce pour la visite.',
-      );
+    for (final item in data.events) {
+      final service = item.service;
+      if (service == null) continue;
+      final reason = '${item.title} · ${evidence(item)}';
+      if (item.confirmed) {
+        add(
+          Category.documented,
+          reason,
+          'Conserve la référence de la pièce pour la visite.',
+        );
+      } else if (service.operations.isNotEmpty && !item.replacement) {
+        add(
+          Category.request,
+          reason,
+          item.reading == null
+              ? 'Pouvez-vous présenter le justificatif de ces travaux pour vérifier les opérations et leur date ?'
+              : 'Pouvez-vous présenter le justificatif de ces travaux pour vérifier les opérations, la date, la lecture et l’unité du compteur ?',
+        );
+      }
     }
     add(
       Category.request,
