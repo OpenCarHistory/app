@@ -78,10 +78,13 @@ class PurchaseSummary {
     String count(int value, String unit) =>
         '$value $unit${value > 1 ? "s" : ""}';
     final status = inspections.status;
-    final inspectionLabel =
-        status == InspectionStatus.satisfied && !inspections.requireFavorable
-        ? 'Dernier PV favorable.'
-        : status.label;
+    final inspectionLabel = switch (status) {
+      InspectionStatus.satisfied when !inspections.requireFavorable =>
+        'Dernier PV favorable.',
+      InspectionStatus.negative when !inspections.requireFavorable =>
+        'Dernier PV défavorable.',
+      _ => status.label,
+    };
     final overview = SummarySection('Avant la visite', [
       (
         title:
