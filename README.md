@@ -2,6 +2,8 @@
 
 Comparer des versions de voitures d’occasion depuis un téléphone ou un ordinateur. La première version cherche dans une archive publique française, sans compte, sans publicité et sans service payant.
 
+[Spécification du parcours acheteur](docs/SPEC.md) · [Plan de développement et issues](docs/ROADMAP.md)
+
 ## Essayer
 
 1. Rechercher une marque, une motorisation ou un CNIT (case D.2.1). Essayer `Mégane dCi` ou `M10ALFVP000G340`.
