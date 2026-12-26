@@ -28,6 +28,10 @@ for f in docs/RECHERCHE.md lib/filters.dart test/filters_test.dart lib/public_pa
   [[ -f "$f" && ! -L "$f" ]] || exit 1
   files+=("$f")
 done
+for f in lib/registration_guide.dart test/registration_guide_test.dart; do
+  [[ -f "$f" && ! -L "$f" ]] || exit 1
+  files+=("$f")
+done
 if gh api "repos/$target" --silent 2>/dev/null; then
   echo "$url existe déjà. Aucun changement." >&2
   exit 1

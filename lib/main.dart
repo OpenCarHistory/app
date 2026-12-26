@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:opencarhistory/public_link.dart';
 import 'package:opencarhistory/filters.dart';
+import 'package:opencarhistory/registration_guide.dart';
 
 import 'car.dart';
 
@@ -272,6 +273,11 @@ class _CatalogState extends State<Catalog> {
                             const Text(
                               'Sur la carte grise, demande le code de la case D.2.1. Si tu ne le connais pas, repasse à la recherche par modèle.',
                             ),
+                          const SizedBox(height: 12),
+                          const Align(
+                            alignment: Alignment.centerLeft,
+                            child: RegistrationGuideButton(),
+                          ),
                           if (query.text.isNotEmpty || !filters.empty)
                             const Text(
                               '0 candidat · essaie une autre recherche ou retire les filtres.',
@@ -403,6 +409,14 @@ class _TechnicalSheetState extends State<TechnicalSheet> {
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 12),
+        Text(
+          'Version à confirmer',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        if (cars.length == 2) Text(versionQuestion(cars.first, cars.last)),
+        const SizedBox(height: 8),
+        const RegistrationGuideButton(),
+        const SizedBox(height: 8),
         if (cars.length == 2) ...[
           OutlinedButton.icon(
             icon: const Icon(Icons.swap_horiz),
