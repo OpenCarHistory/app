@@ -21,6 +21,7 @@ if [[ -e .git ]] || git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 fi
 # Refuse to publish new local files, including untracked documents.
 files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
+files+=(tools/test_catalog.py)
 for f in "${files[@]}"; do
   [[ -f "$f" && ! -L "$f" ]] || { echo "Fichier absent ou lien symbolique : $f" >&2; exit 1; }
 done
