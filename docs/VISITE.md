@@ -1,5 +1,7 @@
 # Préparer une visite
 
+**Avant de partir**, demander les documents au vendeur. Si la connexion risque de manquer, [préparer le mode hors ligne](HORS_LIGNE.md) et tester une réouverture dans le navigateur qui servira sur place. Commencer les dossiers après cet essai. Le rechargement efface la saisie.
+
 Depuis « Mes dossiers », consulter la chronologie de la voiture sélectionnée. Les dates complètes sont regroupées par jour. Les années, mois et dates absentes restent à part. La date de consultation ne remplace jamais la date du fait.
 
 « Ajouter un entretien » permet de relever le compteur et son unité, la date, la source et un éventuel remplacement du compteur. Relire et confirmer la transcription après chaque modification. Une déclaration du vendeur reste à vérifier. Corriger les autres faits depuis leur rubrique du dossier.
@@ -14,7 +16,13 @@ Un remplacement, même déclaré, sépare les séries et neutralise sa période.
 
 ## Préparer les questions
 
-L’onglet « Questions » présente les écarts à clarifier, les pièces à demander puis les faits documentés. Les lignes évoluent avec les données. Le message au vendeur reste un brouillon générique à personnaliser. Aucune question ni donnée de dossier n’est envoyée. La version exacte reste à vérifier tant que le dossier n’est pas lié à une variante confirmée.
+L’onglet « Questions » présente les écarts à clarifier, les pièces à demander puis les faits documentés. Les lignes évoluent avec les données. Le message au vendeur reste un brouillon générique à personnaliser. Aucune question ni donnée de dossier n’est envoyée. Même avec une fiche associée, vérifier la variante sur les pièces.
+
+## Terminer la visite
+
+Dans le dossier A ou B, choisir « Relire la synthèse ». Comparer chaque écart avec les justificatifs et corriger la saisie avant de rouvrir la synthèse. Un rapport incomplet ne permet jamais d’écarter un accident. Si une copie est nécessaire, [vérifier l’aperçu et la destination locale](SYNTHESE.md). Éviter les emplacements synchronisés.
+
+Sur un appareil partagé, effacer les dossiers et vérifier que les deux sont vides. Retirer séparément le brouillon copié du presse-papiers et les éventuels fichiers enregistrés. La copie hors ligne contient l’application et ses ressources publiques. Sa suppression ne vide pas un dossier en cours.
 
 ### Essai fictif
 
