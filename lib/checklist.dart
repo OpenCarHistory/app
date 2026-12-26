@@ -54,18 +54,27 @@ class Checklist {
       );
     }
     inspect(data.inspections);
-    _checkDatedMentions(data.history, HistoryKind.situation);
-    _checkDatedMentions(data.history, HistoryKind.owners);
-    if (!data.history.any((e) => e.confirmed)) {
+    // Une confirmation ne vaut que pour la transcription relue.
+    final confirmed = data.history.where((item) => item.confirmed).toList();
+    for (final item in data.history.where((item) => !item.confirmed)) {
+      add(
+        Category.request,
+        'Transcription à vérifier · ${_historyEvidence(item)}',
+        'Relis cette mention dans le rapport et vérifie sa date si elle est indiquée.',
+      );
+    }
+    _checkDatedMentions(confirmed, HistoryKind.situation);
+    _checkDatedMentions(confirmed, HistoryKind.owners);
+    if (confirmed.isEmpty) {
       add(
         Category.request,
         data.history.isEmpty
             ? 'HistoVec · aucun relevé'
-            : 'HistoVec · transcription à vérifier',
+            : 'HistoVec · aucune transcription confirmée',
         'Pouvez-vous partager le rapport HistoVec pour vérifier l’historique ?',
       );
     }
-    for (final item in data.history.where((e) => e.confirmed)) {
+    for (final item in confirmed) {
       add(
         Category.documented,
         _historyEvidence(item),
@@ -100,22 +109,16 @@ class Checklist {
 
   // La consultation peut être postérieure au constat. Seul le jour du
   // constat permet de rapprocher des mentions, sans présumer leur ordre.
-  void _checkDatedMentions(List<HistoryFact> history, HistoryKind kind) {
+  void _checkDatedMentions(List<HistoryFact> confirmed, HistoryKind kind) {
     final owners = kind == HistoryKind.owners;
     final byDay = <DateTime, List<HistoryFact>>{};
-    for (final fact in history.where((e) => e.kind == kind)) {
+    for (final fact in confirmed.where((e) => e.kind == kind)) {
       final day = fact.day;
       final reason = _historyEvidence(fact);
       final missing = owners
           ? fact.owners == null
           : fact.situation == AdministrativeNote.unknown;
-      if (!fact.confirmed) {
-        add(
-          Category.request,
-          'Transcription à vérifier · $reason',
-          'Relis la mention et sa date sur le rapport avant de les confirmer.',
-        );
-      } else if (day == null || missing) {
+      if (day == null || missing) {
         add(
           Category.request,
           reason,
