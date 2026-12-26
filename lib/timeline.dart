@@ -75,7 +75,7 @@ class Observation {
   // Deux faits même jour ne suffisent pas à identifier un doublon.
   Record? get duplicateKey => day == null
       ? null
-      : (date, source, title, confirmed, consulted, reading, unit);
+      : (date, source, title, confirmed, consulted, reading, unit, announced);
 }
 
 class Timeline {
@@ -85,6 +85,7 @@ class Timeline {
     required this.services,
     required String model,
     required int? announcedKm,
+    String declarationDate = '',
     required bool fromSeller,
   }) {
     if (model.trim().isNotEmpty || announcedKm != null) {
@@ -92,7 +93,11 @@ class Timeline {
         Observation(
           title: model.trim().isEmpty ? 'Version à confirmer' : model.trim(),
           source: fromSeller ? 'Vendeur' : 'Annonce',
-          date: '',
+          // Le champ reste modifiable dans le dossier. Seule une date
+          // valide peut rejoindre les questions et le rapport imprimable.
+          date: validateEventDate(declarationDate) == null
+              ? declarationDate.trim()
+              : '',
           confirmed: false,
           reading: announcedKm,
           unit: ReadingUnit.km,

@@ -33,6 +33,7 @@ class PurchaseSummary {
     required List<ServiceRecord> services,
     required bool fromSeller,
     int? announcedKm,
+    String declarationDate = '',
     Car? candidate,
   }) {
     // Les dates d’entretien peuvent être partielles. Ne jamais recopier un
@@ -40,6 +41,7 @@ class PurchaseSummary {
     final data = Timeline(
       model: '',
       announcedKm: announcedKm,
+      declarationDate: declarationDate,
       fromSeller: fromSeller,
       inspections: inspections,
       history: history,

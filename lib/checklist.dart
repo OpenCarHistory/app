@@ -50,7 +50,9 @@ class Checklist {
       add(
         Category.request,
         '$reason · ${evidence(item)}',
-        'Pouvez-vous confirmer la date, la lecture et l’unité avec une pièce lisible ?',
+        item.announced && item.day != null
+            ? 'Pouvez-vous fournir un justificatif du kilométrage annoncé avec la date de lecture du compteur ?'
+            : 'Pouvez-vous confirmer la date, la lecture et l’unité avec une pièce lisible ?',
       );
     }
     inspect(data.inspections);
