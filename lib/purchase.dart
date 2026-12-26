@@ -75,6 +75,35 @@ class PurchasePage extends StatefulWidget {
   State<PurchasePage> createState() => _PurchasePageState();
 }
 
+/// Repères du catalogue réservés au dossier, hors de la synthèse imprimable.
+class _CandidateDetails extends StatelessWidget {
+  const _CandidateDetails(this.car);
+  final Car car;
+
+  @override
+  Widget build(BuildContext context) {
+    final characteristics = [
+      if (car.fuel.isNotEmpty) 'Énergie ${car.fuel}',
+      if (car.kw != null) '${numberOrDecimal(car.kw!)} kW',
+      if (car.gearbox.isNotEmpty) 'Boîte ${car.gearbox}',
+    ];
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('${car.make} ${car.name}', style: text.titleMedium),
+        if (characteristics.isNotEmpty) Text(characteristics.join(' · ')),
+        Text('CNIT ${car.cnit}'),
+        if (car.tvv.isNotEmpty) Text('Variante ${car.tvv}'),
+        Text(
+          '${car.edition.label} · ligne ${car.rowNumber}',
+          style: text.bodySmall,
+        ),
+      ],
+    );
+  }
+}
+
 class _PurchasePageState extends State<PurchasePage> {
   PurchaseSession get session => widget.session;
 
@@ -82,26 +111,32 @@ class _PurchasePageState extends State<PurchasePage> {
     final chosen = await showDialog<Car>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text('Associer à ${file.alias}'),
+        insetPadding: const EdgeInsets.all(16),
         children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: Semantics(
+              header: true,
+              child: Text(
+                'Associer à ${file.alias}',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+          ),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
             child: Text(
               'Choisis une fiche cochée dans le catalogue. La version restera à confirmer.',
             ),
           ),
-          for (final car in widget.candidates)
+          for (final car in widget.candidates) ...[
+            const Divider(),
             SimpleDialogOption(
               onPressed: () => Navigator.pop(context, car),
-              child: Text(
-                [
-                  '${car.make} ${car.name}',
-                  if (car.tvv.isNotEmpty) 'Variante ${car.tvv}',
-                  if (car.kw != null) '${numberOrDecimal(car.kw!)} kW',
-                  car.edition.label,
-                ].join(' · '),
-              ),
+              child: _CandidateDetails(car),
             ),
+          ],
+          const Divider(),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Annuler'),
@@ -210,9 +245,8 @@ class _PurchasePageState extends State<PurchasePage> {
                   ),
                   const SizedBox(height: 16),
                   if (file.candidate case final car?) ...[
-                    Text(
-                      'Fiche candidate · ${car.make} ${car.name} · ${car.edition.label}',
-                    ),
+                    const Text('Fiche candidate · Version à confirmer'),
+                    _CandidateDetails(car),
                     TextButton(
                       onPressed: () => setState(() => file.candidate = null),
                       child: const Text('Retirer la fiche'),
