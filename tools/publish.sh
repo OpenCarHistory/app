@@ -35,6 +35,10 @@ if gh api "repos/$target" --silent 2>/dev/null; then
   echo "$url existe déjà. Aucun changement." >&2
   exit 1
 fi
+for f in lib/identifiers.dart test/identifiers_test.dart tools/check_identifiers.py docs/IDENTIFIANTS.md; do
+  check_source "$f"
+  files+=("$f")
+done
 echo "Création du dépôt public $target et activation de GitHub Pages."
 id=$(gh api user --jq .id)
 git init -q -b main
