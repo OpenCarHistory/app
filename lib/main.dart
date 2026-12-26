@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:opencarhistory/public_link.dart';
+import 'package:opencarhistory/recalls.dart';
 import 'package:opencarhistory/filters.dart';
 
 import 'car.dart';
@@ -298,7 +299,9 @@ class _CatalogState extends State<Catalog> {
                                 ),
                             ],
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 16),
+                          const RecallButton(),
+                          const SizedBox(height: 12),
                           const Text(
                             'Coche une fiche, puis cherche une seconde voiture. La sélection reste en mémoire jusqu’au rechargement de la page.',
                           ),
@@ -470,6 +473,8 @@ class _TechnicalSheetState extends State<TechnicalSheet> {
           'Calculs · ch = kW × 1,3596216173. Le rapport ch/t utilise la masse minimale en ordre de marche (ch × 1 000 / kg).\n\nValeurs du type homologué. L’édition ne donne ni la date de fabrication, ni l’année d’immatriculation, ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',
         ),
         const SizedBox(height: 12),
+        RecallButton(cars: cars),
+        const SizedBox(height: 8),
         OutlinedButton(
           onPressed: () => Navigator.pop(context),
           child: const Text('Fermer'),
