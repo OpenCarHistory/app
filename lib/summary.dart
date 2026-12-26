@@ -39,7 +39,7 @@ class PurchaseSummary {
     // champ non conforme, y compris dans les justifications des questions.
     final data = Timeline(
       model: '',
-      mileage: '',
+      announcedKm: announcedKm,
       fromSeller: fromSeller,
       inspections: inspections,
       history: history,
@@ -69,8 +69,12 @@ class PurchaseSummary {
     SummaryLine describe(Observation e) => (
       title: '${e.when} · ${e.source}',
       detail: [
-        e.title,
-        if (e.reading != null) '${number(e.reading!)} ${e.unit.label}',
+        if (e.announced && e.reading != null)
+          '${number(e.reading!)} km annoncés · hors calcul'
+        else ...[
+          e.title,
+          if (e.reading != null) '${number(e.reading!)} ${e.unit.label}',
+        ],
         if (e.consulted != null) 'Consulté le ${formatDay(e.consulted!)}',
         if (!e.confirmed) 'À vérifier',
       ].join(' · '),
@@ -127,13 +131,8 @@ class PurchaseSummary {
           ...facts.map(describe),
         ]),
         SummarySection('Déclarations et mentions à vérifier', [
-          if (announcedKm != null)
-            (
-              title: fromSeller ? 'Vendeur' : 'Annonce',
-              detail: '${number(announcedKm)} km annoncés · hors calcul',
-            ),
           ...declarations.map(describe),
-          if (announcedKm == null && declarations.isEmpty)
+          if (declarations.isEmpty)
             (
               title: 'Aucune valeur à présenter',
               detail: 'Les textes libres sont exclus.',

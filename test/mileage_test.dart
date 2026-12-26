@@ -26,6 +26,38 @@ void main() {
     );
   }
 
+  test('Même lecture des séparateurs, plafond propre à chaque formulaire', () {
+    for (final field in ReadingInput.values) {
+      for (final input in [
+        '144000',
+        '144 000',
+        '144\u00a0000',
+        '144\u202f000',
+      ]) {
+        expect(field.parse(input), 144000);
+        expect(field.validate(input), isNull);
+      }
+      expect(field.validate(''), isNull);
+      expect(field.parse(''), isNull);
+      expect(field.parse('0'), 0);
+      expect(field.parse('9 999 999'), 9999999);
+      for (final input in [
+        '12 34',
+        '144,5',
+        '-10',
+        '1.5',
+        '12 km',
+        '1000000000',
+      ]) {
+        expect(field.validate(input), isNotNull);
+        expect(field.parse(input), isNull);
+      }
+    }
+    expect(ReadingInput.inspection.parse('123 456 789'), 123456789);
+    expect(ReadingInput.announcement.parse('12 345 678'), isNull);
+    expect(ReadingInput.service.parse('12 345 678'), isNull);
+  });
+
   test('Exemple acheteur, correction et égalité', () {
     file.mileage = '144000';
     add(2024, 147200);

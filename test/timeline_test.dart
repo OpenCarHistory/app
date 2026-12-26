@@ -104,4 +104,34 @@ void main() {
       expect(file.services, hasLength(1));
     },
   );
+
+  testWidgets(
+    'Entretien · refuser un groupe incomplet puis accepter une espace fine',
+    (tester) async {
+      final file = PurchaseFile('A');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: VisitPage(alias: file.alias, read: file.timeline),
+        ),
+      );
+      Future<void> tap(String label) async {
+        final target = find.text(label);
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      await tap('Ajouter un entretien');
+      final reading = find.byType(TextFormField).last;
+      await tester.enterText(reading, '12 34');
+      await tap('Enregistrer le relevé');
+      expect(file.services, isEmpty);
+      expect(find.textContaining('1 à 7 chiffres'), findsOneWidget);
+      await tester.enterText(reading, '147\u202f200');
+      await tap('Enregistrer le relevé');
+      expect(file.services.single.reading, 147200);
+      expect(file.services.single.confirmed, isFalse);
+    },
+  );
 }
