@@ -1,3 +1,6 @@
+import 'history.dart';
+import 'history_ui.dart';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +11,7 @@ class PurchaseFile {
   String model = '';
   String mileage = '';
   bool fromSeller = false;
+  final history = <HistoryFact>[];
 }
 
 /// Appartient à la page du catalogue, sans stockage ni singleton.
@@ -93,6 +97,19 @@ class _PurchasePageState extends State<PurchasePage> {
                     onSelectionChanged: (choice) {
                       FocusScope.of(context).unfocus();
                       setState(() => session.active = choice.single);
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.history),
+                    label: Text('Relevés HistoVec (${file.history.length})'),
+                    onPressed: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => HistoryPage(facts: file.history),
+                        ),
+                      );
+                      if (mounted) setState(() {});
                     },
                   ),
                   const SizedBox(height: 22),
