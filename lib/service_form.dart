@@ -123,17 +123,13 @@ class _ServiceFormState extends State<ServiceForm> {
                       initialValue: widget.original?.reading?.toString() ?? '',
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
+                        errorMaxLines: 4,
                         labelText: 'Compteur relevé',
                       ),
                       onChanged: (_) => change(() {}),
-                      validator: (v) =>
-                          v!.trim().isEmpty ||
-                              RegExp(r'^\d{1,7}$')
-                                  .hasMatch(v.replaceAll(' ', ''))
-                          ? null
-                          : 'Saisis un entier de 1 à 7 chiffres',
-                      onSaved: (v) =>
-                          reading = int.tryParse(v!.replaceAll(' ', '')),
+                      validator: ReadingInput.service.validate,
+                      onSaved: (value) =>
+                          reading = ReadingInput.service.parse(value),
                     ),
                     DropdownButtonFormField<ReadingUnit>(
                       initialValue: unit,

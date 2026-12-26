@@ -234,24 +234,16 @@ class _InspectionFormState extends State<_InspectionForm> {
                     enableIMEPersonalizedLearning: false,
                     initialValue: initial.reading?.toString() ?? '',
                     decoration: const InputDecoration(
+                      errorMaxLines: 4,
                       labelText: 'Relevé du compteur',
                       border: OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.number,
                     autocorrect: false,
                     enableSuggestions: false,
-                    validator: (value) {
-                      final input = value!.trim();
-                      if (input.isEmpty) return null;
-                      return RegExp(
-                            r'^([0-9]{1,9}|[0-9]{1,3}([ \u00a0\u202f][0-9]{3}){1,2})$',
-                          ).hasMatch(input)
-                          ? null
-                          : 'Saisis un nombre entier positif ou nul.';
-                    },
-                    onSaved: (value) => reading = int.tryParse(
-                      value!.replaceAll(RegExp(r'\s'), ''),
-                    ),
+                    validator: ReadingInput.inspection.validate,
+                    onSaved: (value) =>
+                        reading = ReadingInput.inspection.parse(value),
                   ),
                   const SizedBox(height: 16),
                   choice(
