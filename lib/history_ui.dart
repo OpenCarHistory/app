@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'confirmation.dart';
 import 'history.dart';
 import 'observation_date.dart';
+import 'record_validation.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key, required this.facts});
@@ -142,7 +143,7 @@ class _HistoryFormState extends State<_HistoryForm> {
   }
 
   void save() {
-    if (!form.currentState!.validate()) return;
+    if (!validateRecord(form.currentState!)) return;
     Navigator.pop(
       context,
       HistoryFact(
@@ -167,6 +168,7 @@ class _HistoryFormState extends State<_HistoryForm> {
         controller: controller,
         decoration: InputDecoration(
           labelText: label,
+          errorMaxLines: 6,
           hintText: 'JJ/MM/AAAA',
           border: const OutlineInputBorder(),
         ),
@@ -213,6 +215,7 @@ class _HistoryFormState extends State<_HistoryForm> {
                       border: OutlineInputBorder(),
                     ),
                     isExpanded: true,
+                    isDense: false,
                     initialValue: kind,
                     items: [
                       for (final item in HistoryKind.values)
@@ -242,6 +245,7 @@ class _HistoryFormState extends State<_HistoryForm> {
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
                         labelText: 'Nombre indiqué',
+                        errorMaxLines: 6,
                         border: OutlineInputBorder(),
                       ),
                       onChanged: (_) => changed(),
@@ -257,6 +261,7 @@ class _HistoryFormState extends State<_HistoryForm> {
                     DropdownButtonFormField<AdministrativeNote>(
                       initialValue: situation,
                       isExpanded: true,
+                      isDense: false,
                       decoration: const InputDecoration(
                         labelText: 'Situation constatée',
                         border: OutlineInputBorder(),
