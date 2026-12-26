@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:opencarhistory/public_link.dart';
 import 'package:opencarhistory/filters.dart';
 
+import 'offline.dart';
 import 'purchase.dart';
 import 'car.dart';
 import 'seller_request.dart';
@@ -110,15 +111,32 @@ class _CatalogState extends State<Catalog> {
   Widget build(BuildContext context) => Scaffold(
     bottomNavigationBar: SafeArea(
       top: false,
-      child: TextButton.icon(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) =>
-                PurchasePage(session: purchases, candidates: selected.toList()),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => PurchasePage(
+                    session: purchases,
+                    candidates: selected.toList(),
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.folder_open_outlined),
+              label: const Text('Mes dossiers'),
+            ),
           ),
-        ),
-        icon: const Icon(Icons.folder_open_outlined),
-        label: const Text('Mes dossiers'),
+          Expanded(
+            child: TextButton.icon(
+              icon: const Icon(Icons.offline_pin_outlined),
+              label: const Text('Hors ligne'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const OfflinePage()),
+              ),
+            ),
+          ),
+        ],
       ),
     ),
     body: SafeArea(
