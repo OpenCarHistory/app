@@ -6,6 +6,12 @@ Depuis « Mes dossiers », consulter la chronologie de la voiture sélectionnée
 
 Deux mentions identiques datées peuvent être regroupées après confirmation pour alléger la lecture. Le regroupement est visuel et réversible. Les originaux restent séparés. Une correction, une suppression ou la fermeture de la page réinitialise ce choix.
 
+## Saisir un kilométrage
+
+Utiliser des chiffres seuls ou des groupes de trois séparés par des espaces. Par exemple, saisir `144000` ou `144 000`. Les espaces insécables et fines insécables conviennent aussi. Laisser le champ vide si la valeur est inconnue. Zéro est une lecture distincte. L’annonce et l’entretien acceptent jusqu’à sept chiffres, le contrôle technique jusqu’à neuf.
+
+**Essai fictif** — dans « Mes dossiers », coller `144 000,5` dans « Kilométrage annoncé ». Vérifier que la saisie reste visible avec une erreur et qu’aucune valeur n’apparaît dans la synthèse. Corriger en `144 000` après vérification. Dans « Préparer ma visite » puis « Questions », retrouver la demande de confirmation de la date et de la lecture. La synthèse et son aperçu imprimable reprennent cette demande et indiquent la valeur déclarée hors calcul. Effacer le champ retire la demande correspondante.
+
 ## Lire les écarts
 
 « Compteur » compare deux jours distincts avec lectures documentées de même unité. Aucun calcul entre kilomètres et miles. Un désaccord le même jour interrompt la série concernée. Les valeurs identiques sur un jour comptent une seule fois. Une déclaration seule, un compteur sans unité ou une date partielle ne contribue pas au calcul.

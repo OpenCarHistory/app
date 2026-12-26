@@ -5,7 +5,6 @@ import 'summary_ui.dart';
 import 'history.dart';
 import 'history_ui.dart';
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opencarhistory/identifiers.dart';
 
@@ -33,9 +32,7 @@ class PurchaseFile {
     history: history,
     inspections: inspections,
     services: services,
-    announcedKm: RegExp(r'^\d{1,7}$').hasMatch(mileage)
-        ? int.parse(mileage)
-        : null,
+    announcedKm: ReadingInput.announcement.parse(mileage),
     fromSeller: fromSeller,
   );
 
@@ -44,7 +41,7 @@ class PurchaseFile {
     history: history,
     services: services,
     model: model,
-    mileage: mileage,
+    announcedKm: ReadingInput.announcement.parse(mileage),
     fromSeller: fromSeller,
   );
 }
@@ -309,13 +306,14 @@ class _PurchasePageState extends State<PurchasePage> {
                           decoration: const InputDecoration(
                             labelText: 'Kilométrage annoncé',
                             suffixText: 'km',
+                            errorMaxLines: 4,
                             border: OutlineInputBorder(),
                           ),
                           keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          maxLength: 7,
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          autovalidateMode: AutovalidateMode.always,
+                          validator: ReadingInput.announcement.validate,
                           onChanged: (value) => file.mileage = value,
                         ),
                       ],

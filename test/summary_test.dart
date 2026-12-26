@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opencarhistory/car.dart';
+import 'package:opencarhistory/checklist.dart';
 import 'package:opencarhistory/inspection.dart';
+import 'package:opencarhistory/mileage.dart';
 import 'package:opencarhistory/purchase.dart';
 import 'package:opencarhistory/summary.dart';
 import 'package:opencarhistory/summary_ui.dart';
@@ -232,5 +234,69 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(PurchaseSummary.warning).hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  test('La synthèse conserve les questions de la visite sans reprendre le texte de l’annonce', () {
+    final file = PurchaseFile('A')..model = 'TEXTEPRIVE';
+    for (final seller in [true, false]) {
+      file.fromSeller = seller;
+      for (final input in [
+        '144000',
+        '144 000',
+        '144\u00a0000',
+        '144\u202f000',
+        '0',
+      ]) {
+        file.mileage = input;
+        final data = file.timeline();
+        final report = MileageReport(data);
+        final visit = Checklist(data, report).groups[Category.request]!;
+        final summary = file.summary(today);
+        final questions = summary.sections.singleWhere(
+          (s) => s.heading == Category.request.label,
+        );
+        expect(
+          questions.lines.map((e) => (e.title, e.detail)),
+          visit.map((e) => (e.reason, e.action)),
+        );
+        final text = read(summary);
+        final source = seller ? 'Vendeur' : 'Annonce';
+        final km = input == '0' ? '0' : '144 000';
+        expect(text, contains('Date inconnue · $source · $km km'));
+        expect(text, contains('$km km annoncés · hors calcul'));
+        expect(text, contains('${visit.length} demandes'));
+        expect(text, isNot(contains('TEXTEPRIVE')));
+        expect(report.changes, isEmpty);
+        expect(report.excluded.single.$1.confirmed, isFalse);
+        expect(
+          summary.sections
+              .singleWhere((s) => s.heading.startsWith('Déclarations'))
+              .lines,
+          hasLength(1),
+        );
+      }
+    }
+    file.mileage = '';
+    expect(read(file.summary(today)), isNot(contains('Date à préciser')));
+  });
+
+  test('Une saisie ambiguë ne produit ni lecture ni demande chiffrée', () {
+    final file = PurchaseFile('A');
+    for (final input in [
+      '-42000',
+      '+123',
+      '12 34',
+      '144000,5',
+      '144.000',
+      '12450000',
+      '0xFF',
+      '132000 km',
+    ]) {
+      file.mileage = input;
+      expect(file.timeline().events, isEmpty, reason: input);
+      final text = read(file.summary(today));
+      expect(text, isNot(contains(input)));
+      expect(text, isNot(contains('km annoncés')));
+    }
   });
 }
