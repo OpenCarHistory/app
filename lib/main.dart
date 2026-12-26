@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'purchase.dart';
 import 'car.dart';
 
 const ink = Color(0xff112f35);
@@ -29,6 +30,7 @@ class Catalog extends StatefulWidget {
 }
 
 class _CatalogState extends State<Catalog> {
+  final purchases = PurchaseSession();
   final query = TextEditingController();
   List<Car>? cars;
   List<Car> results = [];
@@ -141,6 +143,18 @@ class _CatalogState extends State<Catalog> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: SafeArea(
+      top: false,
+      child: TextButton.icon(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => PurchasePage(session: purchases),
+          ),
+        ),
+        icon: const Icon(Icons.folder_open_outlined),
+        label: const Text('Mes dossiers'),
+      ),
+    ),
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(
