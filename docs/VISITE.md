@@ -6,6 +6,19 @@ Depuis « Mes dossiers », consulter la chronologie de la voiture sélectionnée
 
 Deux mentions identiques datées peuvent être regroupées après confirmation pour alléger la lecture. Le regroupement est visuel et réversible. Les originaux restent séparés. Une correction, une suppression ou la fermeture de la page réinitialise ce choix.
 
+## Distinguer les opérations d’entretien
+
+Dans « Ajouter un entretien », ouvre « Opérations » et coche les travaux indiqués sur la même pièce. Si deux pièces distinctes mentionnent des travaux différents, crée deux relevés. Laisse la liste vide en cas de doute. Les huit catégories sont facultatives. Elles ne précisent ni la pièce remplacée ni un intervalle de révision. Le remplacement du compteur garde son propre interrupteur.
+
+La chronologie et la synthèse imprimable reprennent les catégories choisies. Aucun champ libre pour le garage, la référence ou le contenu de la facture. Une mention du vendeur reste à vérifier. Une modification demande de confirmer à nouveau la transcription sur la pièce. Une opération cochée ne suffit pas à confirmer le kilométrage.
+
+### Essai avec deux factures fictives
+
+1. Dans A, ouvre « Préparer ma visite ». Ajoute une facture au `15/03/2024` à `65 000` km. Coche « Vidange » et « Filtres », confirme puis enregistre.
+2. Ajoute une deuxième facture à la même date et au même kilométrage avec « Freins » uniquement. Confirme et enregistre. Vérifie que les deux lignes restent distinctes, sans proposition de regroupement ni conflit de compteur.
+3. Modifie la deuxième ligne. Remplace « Freins » par « Filtres » et « Vidange » puis confirme à nouveau. Les mentions deviennent regroupables, quel que soit l’ordre des coches. Annule le regroupement.
+4. Passe la seconde ligne à la source « Vendeur ». Dans « Questions », retrouve la demande de justificatif. Relis la synthèse et vérifie que cette ligne reste à vérifier et que B reste vide.
+
 ## Saisir un kilométrage
 
 Utiliser des chiffres seuls ou des groupes de trois séparés par des espaces. Par exemple, saisir `144000` ou `144 000`. Les espaces insécables et fines insécables conviennent aussi. Laisser le champ vide si la valeur est inconnue. Zéro est une lecture distincte. L’annonce et l’entretien acceptent jusqu’à sept chiffres, le contrôle technique jusqu’à neuf.

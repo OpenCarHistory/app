@@ -53,6 +53,7 @@ class PurchaseSummary {
             reading: item.reading,
             unit: item.unit,
             replacement: item.replacement,
+            operations: item.operations,
           ),
       ],
     );

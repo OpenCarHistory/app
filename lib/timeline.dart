@@ -21,6 +21,25 @@ String? validateEventDate(String? input) {
   return validatePastDay(date);
 }
 
+/// Choix fermés pour ne pas recueillir de texte provenant d’une facture.
+enum ServiceOperation {
+  maintenance('Révision'),
+  oil('Vidange'),
+  filters('Filtres'),
+  timing('Distribution'),
+  brakes('Freins'),
+  tires('Pneus'),
+  clutch('Embrayage'),
+  battery('Batterie');
+
+  const ServiceOperation(this.label);
+  final String label;
+
+  // L’ordre des coches ne doit pas modifier le titre ni le regroupement.
+  static String describe(Set<ServiceOperation> selected) =>
+      values.where(selected.contains).map((item) => item.label).join(', ');
+}
+
 class ServiceRecord {
   ServiceRecord({
     required this.source,
@@ -30,7 +49,8 @@ class ServiceRecord {
     this.reading,
     this.unit = ReadingUnit.unknown,
     this.replacement = false,
-  });
+    Set<ServiceOperation> operations = const {},
+  }) : operations = Set.unmodifiable(operations);
 
   final ServiceSource source;
   final String date;
@@ -39,6 +59,14 @@ class ServiceRecord {
   final ReadingUnit unit;
   final bool confirmed;
   final bool replacement;
+  final Set<ServiceOperation> operations;
+
+  String get title {
+    final kind = replacement ? 'Remplacement du compteur' : 'Entretien';
+    return operations.isEmpty
+        ? kind
+        : '$kind · ${ServiceOperation.describe(operations)}';
+  }
 }
 
 /// Projection des pièces du dossier. Les sources restent modifiables séparément.
@@ -128,7 +156,7 @@ class Timeline {
       events.add(
         Observation(
           source: item.source.label,
-          title: item.replacement ? 'Remplacement du compteur' : 'Entretien',
+          title: item.title,
           date: item.date,
           consulted: item.consulted,
           confirmed: item.confirmed && item.source != ServiceSource.seller,
