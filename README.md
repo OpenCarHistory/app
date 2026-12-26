@@ -8,6 +8,9 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 2. Cocher une version pour ouvrir sa fiche. Conserver cette sélection et effectuer une deuxième recherche pour comparer deux voitures.
 3. Vérifier la puissance en kW, la masse en ordre de marche et les données d’homologation. Le rapport ch/t utilise la masse minimale. Les valeurs d’homologation ne prédisent pas la consommation réelle.
 4. Ouvrir « Mes dossiers » pour noter séparément la version et le kilométrage annoncés des voitures A et B. Indiquer l’origine de la déclaration. La consultation du catalogue reste indépendante et les données de l’annonce ne remplacent jamais une fiche technique.
+5. Dans chaque dossier, choisir « Ajouter un contrôle ». Pour une simple mention « CT passé », conserver « Déclaration » et « Non renseigné ». Choisir « PV consulté » seulement après lecture du procès-verbal. Relever le résultat indiqué, la contre-visite éventuelle, la date du contrôle et le compteur avec son unité. Les valeurs inconnues peuvent rester vides.
+
+**Critère facultatif « CT favorable documenté avant déplacement ».** Seul un résultat favorable sur le dernier PV daté peut satisfaire ce critère personnel. Une contre-visite à effectuer ou un résultat manquant reste en attente. Un PV sans date, des résultats contradictoires le même jour ou une déclaration de contrôle plus récente demandent une clarification. L’ordre de saisie ne décide pas du dernier contrôle. Modifier ou supprimer un relevé recalcule ce statut. Le kilométrage est indépendant de ce critère. Aucune conclusion sur la validité juridique du CT.
 
 Changer de dossier ou revenir au catalogue conserve la saisie en mémoire. Un rechargement complet réinitialise les dossiers. Les commandes d’effacement demandent confirmation et laissent les sélections publiques intactes. N’indiquer ni coordonnées, ni plaque, ni VIN, ni lien de partage.
 

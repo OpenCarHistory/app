@@ -27,7 +27,7 @@ files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.j
 for f in "${files[@]}"; do
   check_source "$f"
 done
-for f in lib/purchase.dart test/purchase_test.dart; do
+for f in lib/purchase.dart test/purchase_test.dart lib/observation_date.dart lib/inspection.dart lib/inspection_ui.dart test/inspection_test.dart; do
   check_source "$f"
   files+=("$f")
 done
