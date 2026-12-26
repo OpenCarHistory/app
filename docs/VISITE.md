@@ -38,3 +38,16 @@ Si le dernier constat daté, confirmé et renseigné indique un gage ou une oppo
 2. Ouvrir « Préparer ma visite » puis « Questions ». Vérifier que les deux mentions et leurs dates figurent dans un seul écart. Revenir au dossier et retrouver cet écart dans « Relire la synthèse ».
 3. Corriger la date du second constat au 04/04/2024, confirmer à nouveau et rouvrir la synthèse. L’écart disparaît. Le dernier constat mentionne une opposition, la demande d’actualisation apparaît.
 4. Vérifier que le dossier B est resté vide. Ne saisir aucun lien ni identifiant.
+
+## Comparer les nombres de propriétaires
+
+Dans « Mes dossiers », ouvre les relevés HistoVec de A et choisis « Nombre de propriétaires indiqué ». Recopie uniquement le chiffre explicite du rapport. Les changements de titulaire restent des événements séparés. L’application ne les additionne pas.
+
+Deux nombres confirmés différents pour le même jour de constat appellent une vérification. La date de consultation ne remplace jamais celle du constat. Si le nombre ou la date manque, la demande de précision reste séparée des écarts. Les constats de jours différents ne permettent pas de déduire le nombre actuel.
+
+### Essai avec deux relevés fictifs
+
+1. Ajoute un relevé indiquant 2 propriétaires au 05/04/2024, consulté le 08/04/2024. Confirme la transcription. Ajoute et confirme un second relevé indiquant 3 propriétaires pour le même constat, consulté le 06/04/2024.
+2. Ouvre « Préparer ma visite » puis « Questions ». Vérifie qu’un seul écart cite les deux nombres et les dates. Dans « Relire la synthèse », retrouve le même écart et la demande du dernier PV si celui-ci manque.
+3. Remplace 3 par 2 et enregistre sans confirmer. L’écart disparaît et une demande de relecture apparaît. Confirme ensuite la correction. Seule cette demande disparaît.
+4. Vérifie que B reste vide. Utilise uniquement les valeurs fictives de cet essai, sans rapport réel ni lien personnel.
