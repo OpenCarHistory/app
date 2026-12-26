@@ -114,7 +114,7 @@ class Checklist {
         add(
           Category.conflict,
           log.entries.map(describe).join('\n'),
-          'Quel est le dernier contrôle ? Pouvez-vous préciser les dates et les résultats ?',
+          'Quel est le dernier contrôle ? Pouvez-vous préciser les dates, les résultats et les éventuelles contre-visites ?',
         );
       case InspectionStatus.incomplete:
         add(
@@ -122,11 +122,22 @@ class Checklist {
           reason,
           'Pouvez-vous fournir la date et le résultat lisible du dernier PV ?',
         );
-      case InspectionStatus.pending:
       case InspectionStatus.negative:
         add(
           Category.request,
           reason,
+          'Quelles suites ont été données à ce contrôle ? Pouvez-vous fournir les justificatifs et tout PV plus récent ?',
+        );
+      case InspectionStatus.pending:
+        final declarations = log.entries.where(
+          (item) =>
+              item.source == InspectionSource.declaration &&
+              item.day == last.first.day &&
+              item.followUp == FollowUp.required,
+        );
+        add(
+          Category.request,
+          [reason, ...declarations.map(describe)].join('\n'),
           'Pouvez-vous fournir le PV après contre-visite et les justificatifs de réparation ?',
         );
       case InspectionStatus.satisfied:

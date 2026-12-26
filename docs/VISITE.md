@@ -12,6 +12,15 @@ Deux mentions identiques datées peuvent être regroupées après confirmation p
 
 Un remplacement, même déclaré, sépare les séries et neutralise sa période. Sans date, toutes les comparaisons sont suspendues. Pour les écarts positifs ou nuls, le rythme indicatif est arrondi à partir de la différence multipliée par 365,25 et divisée par le nombre de jours écoulés. Une baisse demande de relire les pièces.
 
+## Vérifier le dernier contrôle
+
+Le critère « CT favorable documenté avant déplacement » est facultatif. Quand il est désactivé, la synthèse rapporte le résultat du PV sans évaluer ce choix personnel. La validité réglementaire reste à vérifier.
+
+1. Dans un dossier fictif, activer le critère et ajouter un « PV consulté » favorable du 12/04/2024. Laisser la contre-visite non précisée.
+2. Ajouter une « Déclaration » sans date avec une contre-visite « À effectuer ». Vérifier que le dernier PV reste visible et que le critère passe à « À clarifier ». Dans « Questions » puis dans la synthèse, relire les deux sources. Un résultat défavorable déclaré sans date appelle la même clarification.
+3. Dater la déclaration du 12/04/2024. La demande du PV après contre-visite doit citer les deux sources. Dater ensuite la déclaration du 10/04/2024. Le PV favorable est plus récent et le critère est satisfait. La demande HistoVec reste présente si le rapport manque.
+4. Retirer la déclaration. Désactiver le critère et corriger le résultat du PV en « Défavorable ». La synthèse indique le résultat et propose de demander les suites du contrôle. Elle ne présume aucune contre-visite.
+
 ## Préparer les questions
 
 L’onglet « Questions » présente les écarts à clarifier, les pièces à demander puis les faits documentés. Les lignes évoluent avec les données. Le message au vendeur reste un brouillon générique à personnaliser. Aucune question ni donnée de dossier n’est envoyée. La version exacte reste à vérifier tant que le dossier n’est pas lié à une variante confirmée.
