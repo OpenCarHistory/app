@@ -125,6 +125,17 @@ class InspectionLog {
     if (followUps.contains(FollowUp.required)) return InspectionStatus.pending;
     if (reports.first.verdict != Verdict.favorable)
       return InspectionStatus.negative;
+    // Sans date, rien ne permet de placer cette déclaration avant le PV.
+    // Une simple mention « CT passé » sans résultat ne suffit pas à le contredire.
+    if (entries.any(
+      (e) =>
+          e.source == InspectionSource.declaration &&
+          e.day == null &&
+          (e.followUp == FollowUp.required ||
+              (e.verdict != Verdict.unknown && e.verdict != Verdict.favorable)),
+    )) {
+      return InspectionStatus.uncertain;
+    }
     return InspectionStatus.satisfied;
   }
 }
