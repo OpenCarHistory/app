@@ -30,6 +30,111 @@ void main() {
     );
   }
 
+  HistoryFact situation(
+    AdministrativeNote note, {
+    int? day = 5,
+    int consulted = 8,
+    bool confirmed = true,
+  }) => HistoryFact(
+    kind: HistoryKind.situation,
+    confirmed: confirmed,
+    situation: note,
+    day: day == null ? null : DateTime.utc(2024, 4, day),
+    consulted: DateTime.utc(2024, 4, consulted),
+  );
+
+  test('Constats différents le même jour, puis correction et retrait', () {
+    final opposition = situation(AdministrativeNote.opposition);
+    final clear = situation(AdministrativeNote.clear, consulted: 6);
+    for (final pair in [
+      [opposition, clear],
+      [clear, opposition],
+    ]) {
+      file.history
+        ..clear()
+        ..addAll(pair);
+      final conflict = lines(Category.conflict);
+      expect(conflict, contains('Mentions différentes le même jour'));
+      expect(conflict, contains('Opposition mentionnée'));
+      expect(conflict, contains('Aucun gage ni opposition signalé'));
+      expect(conflict, contains('Date du constat · 05/04/2024'));
+      expect(conflict, contains('Consultation · 06/04/2024'));
+      expect(conflict, contains('Consultation · 08/04/2024'));
+      expect(lines(Category.request), isNot(contains('situation actualisée')));
+    }
+    file.history.last = clear;
+    expect(lines(Category.conflict), isEmpty);
+    expect(lines(Category.documented), contains('05/04/2024'));
+    file.history.clear();
+    expect(lines(Category.request), contains('partager le rapport'));
+  });
+
+  test(
+    'Dernier constat connu, sans déduire de levée ni compter les doublons',
+    () {
+      for (final note in [
+        AdministrativeNote.pledge,
+        AdministrativeNote.opposition,
+        AdministrativeNote.both,
+      ]) {
+        final fact = situation(note);
+        file.history
+          ..clear()
+          ..addAll([fact, fact, situation(AdministrativeNote.clear, day: 4)]);
+        final requests = lines(Category.request);
+        expect(requests, contains(note.label));
+        expect('situation actualisée'.allMatches(requests), hasLength(1));
+        expect(lines(Category.conflict), isEmpty);
+        file.history.insert(0, situation(AdministrativeNote.clear, day: 6));
+        expect(
+          lines(Category.request),
+          isNot(contains('situation actualisée')),
+        );
+        expect(lines(Category.documented), contains(note.label));
+        expect(lines(Category.conflict), isEmpty);
+      }
+    },
+  );
+
+  test('Consultation, saisie à vérifier et information manquante restent distinctes', () {
+    file.history.addAll([
+      situation(AdministrativeNote.clear),
+      situation(AdministrativeNote.pledge, confirmed: false),
+      situation(AdministrativeNote.opposition, day: null),
+      situation(AdministrativeNote.unknown),
+    ]);
+    expect(lines(Category.conflict), isEmpty);
+    final requests = lines(Category.request);
+    expect(requests, contains('Transcription à vérifier'));
+    expect(requests, contains('Date du constat · inconnue'));
+    expect(requests, contains('Non renseignée'));
+    expect(lines(Category.documented), isNot(contains('Gage mentionné')));
+  });
+
+  testWidgets('320 px · retrouver les deux constats dans les questions', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    file.history.addAll([
+      situation(AdministrativeNote.clear),
+      situation(AdministrativeNote.pledge),
+    ]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VisitPage(alias: file.alias, read: file.timeline),
+      ),
+    );
+    await tester.tap(find.text('Questions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Écart à clarifier'), findsOneWidget);
+    final card = find.textContaining('Mentions différentes le même jour');
+    expect(card, findsOneWidget);
+    expect(tester.widget<Text>(card).data, contains('Gage mentionné'));
+    expect(tester.widget<Text>(card).data, contains('Aucun gage'));
+    expect(tester.takeException(), isNull);
+  });
+
   test('Dossier vide puis déclaration et HistoVec partiel', () {
     expect(lines(Category.documented), isEmpty);
     expect(lines(Category.request), contains('dernier PV'));

@@ -28,7 +28,7 @@ files+=(tools/test_catalog.py)
 for f in "${files[@]}"; do
   check_source "$f"
 done
-for f in lib/purchase.dart test/purchase_test.dart lib/observation_date.dart lib/inspection.dart lib/inspection_ui.dart test/inspection_test.dart; do
+for f in lib/confirmation.dart lib/purchase.dart test/purchase_test.dart lib/observation_date.dart lib/inspection.dart lib/inspection_ui.dart test/inspection_test.dart; do
   check_source "$f"
   files+=("$f")
 done
@@ -36,7 +36,7 @@ for f in web/manifest.webmanifest web/icons/icon-180.png web/icons/icon-192.png 
   check_source "$f"
   files+=("$f")
 done
-for f in web/offline.js tools/worker.js tools/offline.py tools/check_offline.py lib/offline.dart lib/offline_web.dart lib/offline_stub.dart test/offline_test.dart docs/HORS_LIGNE.md; do
+for f in docs/LIVRAISON.md tools/retire_worker.js tools/notices.py tools/test_notices.py web/offline.js tools/worker.js tools/offline.py tools/check_offline.py lib/offline.dart lib/offline_web.dart lib/offline_stub.dart test/offline_test.dart docs/HORS_LIGNE.md; do
   check_source "$f"
   files+=("$f")
 done
@@ -53,6 +53,10 @@ for f in docs/RAPPELS.md lib/recalls.dart test/recalls_test.dart docs/RECHERCHE.
   files+=("$f")
 done
 for f in docs/LECTURE_PDF.md tools/pdf/bench.py tools/pdf/probe.mjs; do
+  [[ -f "$f" && ! -L "$f" ]] || exit 1
+  files+=("$f")
+done
+for f in lib/registration_guide.dart test/registration_guide_test.dart; do
   [[ -f "$f" && ! -L "$f" ]] || exit 1
   files+=("$f")
 done

@@ -54,6 +54,7 @@ class Checklist {
       );
     }
     inspect(data.inspections);
+    _checkSituations(data.history);
     if (!data.history.any((e) => e.confirmed)) {
       add(
         Category.request,
@@ -66,13 +67,13 @@ class Checklist {
     for (final item in data.history.where((e) => e.confirmed)) {
       add(
         Category.documented,
-        'HistoVec · ${item.title}\n${item.dates}',
-        'Le rapport peut être partiel. Vérifie les justificatifs disponibles.',
+        _historyEvidence(item),
+        item.kind == HistoryKind.situation ? HistoryFact.situationWarning : 'Le rapport peut être partiel. Vérifie les justificatifs disponibles.',
       );
       if (item.kind == HistoryKind.damage) {
         add(
           Category.request,
-          'HistoVec · ${item.title}\n${item.dates}',
+          _historyEvidence(item),
           'Quels justificatifs de réparation pouvez-vous présenter ?',
         );
       }
@@ -91,6 +92,53 @@ class Checklist {
       'Version exacte non vérifiée dans ce dossier',
       'Pouvez-vous confirmer le code D.2.1 et la motorisation ?',
     );
+  }
+
+  String _historyEvidence(HistoryFact fact) =>
+      'HistoVec · ${fact.title}\n${fact.dates}';
+
+  // La consultation peut être postérieure au constat. Seul le jour du
+  // constat permet de rapprocher des mentions, sans présumer leur ordre.
+  void _checkSituations(List<HistoryFact> history) {
+    final byDay = <DateTime, List<HistoryFact>>{};
+    for (final fact in history.where((e) => e.kind == HistoryKind.situation)) {
+      final day = fact.day;
+      final reason = _historyEvidence(fact);
+      if (!fact.confirmed) {
+        add(
+          Category.request,
+          'Transcription à vérifier · $reason',
+          'Relis la mention et sa date sur le rapport avant de les confirmer.',
+        );
+      } else if (day == null || fact.situation == AdministrativeNote.unknown) {
+        add(
+          Category.request,
+          reason,
+          'Pouvez-vous préciser la mention et la date du constat sur le rapport HistoVec ?',
+        );
+      } else {
+        (byDay[day] ??= []).add(fact);
+      }
+    }
+    final days = byDay.keys.toList()..sort();
+    for (final day in days.reversed) {
+      final facts = byDay[day]!;
+      final notes = facts.map((e) => e.situation).toSet();
+      final evidence = facts.map(_historyEvidence).toSet().join('\n');
+      if (notes.length > 1) {
+        add(
+          Category.conflict,
+          'Mentions différentes le même jour\n$evidence',
+          'Pouvez-vous vérifier les mentions sur chaque rapport et fournir un constat à jour ?',
+        );
+      } else if (day == days.last && notes.single != AdministrativeNote.clear) {
+        add(
+          Category.request,
+          evidence,
+          'Pouvez-vous partager la situation actualisée et les justificatifs disponibles ?',
+        );
+      }
+    }
   }
 
   void inspect(InspectionLog log) {

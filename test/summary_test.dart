@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opencarhistory/car.dart';
+import 'package:opencarhistory/history.dart';
 import 'package:opencarhistory/inspection.dart';
 import 'package:opencarhistory/purchase.dart';
 import 'package:opencarhistory/summary.dart';
@@ -24,6 +25,34 @@ String read(PurchaseSummary summary) => [
 ].join('\n');
 
 void main() {
+  test('La synthèse signale les mentions HistoVec divergentes et suit la correction', () {
+    final file = PurchaseFile('A');
+    HistoryFact fact(AdministrativeNote note) => HistoryFact(
+      kind: HistoryKind.situation,
+      confirmed: true,
+      situation: note,
+      day: DateTime.utc(2024, 4, 5),
+    );
+    file.history.addAll([
+      fact(AdministrativeNote.clear),
+      fact(AdministrativeNote.opposition),
+    ]);
+    final before = file.summary(today);
+    expect(read(before), contains('1 écart à clarifier'));
+    expect(read(before), contains(HistoryFact.situationWarning));
+    expect(read(before), contains('Mentions différentes le même jour'));
+    file.history.removeAt(0);
+    final after = read(file.summary(today));
+    expect(after, contains('0 écart à clarifier'));
+    expect(after, contains('situation actualisée'));
+    expect(after, isNot(contains('Aucun gage')));
+    expect(read(before), contains('Aucun gage'));
+    expect(
+      read(PurchaseFile('B').summary(today)),
+      isNot(contains('Opposition')),
+    );
+  });
+
   test(
     'Dossier vide, source et projection sans texte libre ni codes de type',
     () {
@@ -51,6 +80,7 @@ void main() {
         'DATEPRIVEE',
         'TYPEEXCLU',
         'VARIANTEEXCLUE',
+        'ligne 1',
       ]) {
         expect(text, isNot(contains(excluded)));
       }
@@ -134,6 +164,76 @@ void main() {
       expect(session.current.candidate, isNull);
     },
   );
+
+  for (final width in [320.0, 360.0, 390.0]) {
+    testWidgets('Deux lignes du même type à ${width.toInt()} px et 200 %', (
+      tester,
+    ) async {
+      final size = Size(width, width * 2);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final cars = march2015.decode(
+        '[["Fictive","Étoile","TYPEEXCLU","ES/GP","90","1100","","","","M 5","VARIANTEEXCLUE"],'
+        '["Fictive","Étoile","TYPEEXCLU","GP/ES","90","1100","","","","M 5","VARIANTEEXCLUE"]]',
+      );
+      final session = PurchaseSession();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PurchasePage(session: session, candidates: cars),
+        ),
+      );
+      Future<void> tap(Finder target) async {
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        expect(target.hitTestable(), findsOneWidget);
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      await tap(find.text('Associer une fiche'));
+      final options = find.byType(SimpleDialogOption);
+      expect(options, findsNWidgets(2));
+      for (final (index, item) in cars.indexed) {
+        final line = find.textContaining('ligne ${item.rowNumber}');
+        await tester.ensureVisible(line);
+        await tester.pumpAndSettle();
+        final label = tester
+            .getSemantics(options.at(index))
+            .getSemanticsData()
+            .label;
+        expect(label, contains(item.energyCode));
+        expect(label, contains('CNIT TYPEEXCLU'));
+        expect(label, contains('ligne ${item.rowNumber}'));
+      }
+      await tap(find.textContaining('ligne 2'));
+      expect(session.current.candidate, same(cars.last));
+      expect(find.textContaining('Énergie GP/ES'), findsOneWidget);
+      expect(find.textContaining('ligne 1'), findsNothing);
+      expect(find.textContaining('Version à confirmer'), findsOneWidget);
+      final summary = read(session.current.summary(today));
+      expect(summary, contains('GP/ES'));
+      for (final hidden in ['TYPEEXCLU', 'VARIANTEEXCLUE', 'ligne 2']) {
+        expect(summary, isNot(contains(hidden)));
+      }
+
+      await tap(find.text('Changer de fiche'));
+      await tester.binding.setSurfaceSize(size.flipped);
+      await tester.pumpAndSettle();
+      await tap(find.text('Annuler'));
+      expect(session.current.candidate, same(cars.last));
+      await tap(find.text('Changer de fiche'));
+      await tap(find.textContaining('ligne 1').last);
+      expect(session.current.candidate, same(cars.first));
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpAndSettle();
+      await tap(find.text('Voiture B'));
+      expect(session.current.candidate, isNull);
+      expect(find.textContaining('TYPEEXCLU'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('320 px · le rappel reste visible après une longue chronologie', (
     tester,
