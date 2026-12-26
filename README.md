@@ -1,6 +1,6 @@
 # OpenCarHistory
 
-Comparer des versions de voitures d’occasion depuis un téléphone ou un ordinateur. La première version cherche dans une archive publique française, sans compte, sans publicité et sans service payant.
+Préparer une visite et comparer deux voitures d’occasion depuis un téléphone ou un ordinateur, sans compte, publicité ni service payant. Le catalogue français de mars 2015 reste facultatif. La saisie manuelle fonctionne aussi pour une voiture absente du catalogue.
 
 ## Essayer
 
@@ -10,6 +10,8 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 4. Ouvrir « Mes dossiers » pour noter séparément la version et le kilométrage annoncés des voitures A et B. Indiquer l’origine de la déclaration. La consultation du catalogue reste indépendante et les données de l’annonce ne remplacent jamais une fiche technique.
 5. Dans chaque dossier, choisir « Ajouter un contrôle ». Pour une simple mention « CT passé », conserver « Déclaration » et « Non renseigné ». Choisir « PV consulté » seulement après lecture du procès-verbal. Relever le résultat indiqué, la contre-visite éventuelle, la date du contrôle et le compteur avec son unité. Les valeurs inconnues peuvent rester vides.
 6. Dans « Préparer ma visite », ouvrir la [chronologie, les écarts de compteur et les questions au vendeur](docs/VISITE.md).
+7. Associer une fiche si la variante paraît plausible, puis [relire la synthèse et préparer une impression locale](docs/SYNTHESE.md). La version reste à confirmer sur les pièces.
+8. Avant une visite sans réseau, [préparer la copie publique](docs/HORS_LIGNE.md) et essayer une réouverture avant toute saisie. [Ajouter une icône à l’écran d’accueil](docs/INSTALLATION_WEB.md) reste facultatif.
 
 **Critère facultatif « CT favorable documenté avant déplacement ».** Seul un résultat favorable sur le dernier PV daté peut satisfaire ce critère personnel. Une contre-visite à effectuer ou un résultat manquant reste en attente. Un PV sans date, des résultats contradictoires le même jour ou une déclaration de contrôle plus récente demandent une clarification. L’ordre de saisie ne décide pas du dernier contrôle. Modifier ou supprimer un relevé recalcule ce statut. Le kilométrage est indépendant de ce critère. Aucune conclusion sur la validité juridique du CT.
 
@@ -46,9 +48,11 @@ Avec Flutter déjà installé sur macOS ou Linux, exécuter `flutter pub get` pu
 
 [Configuration de GitHub et de Codex](docs/SETUP.md) · [Instructions pour les contributions](AGENTS.md)
 
-Prochaines étapes proposées, par ordre de priorité
+Les [notes de version et la procédure de retour arrière](docs/LIVRAISON.md) décrivent le périmètre en revue. La cible v1.0 reste à valider. La licence des données ne s’applique pas au code.
+
+Pistes à évaluer selon les droits et la fiabilité des sources
 
 - Ajouter les autres millésimes ouverts en indiquant la date de chaque source et les ambiguïtés de correspondance.
 - Analyser localement les documents fournis par le vendeur, avec validation des champs et distinction entre données absentes et faits établis.
 - Croiser les relevés kilométriques et afficher les rappels potentiels avec un lien vers la vérification constructeur.
-- Ajouter des essais d’installation et de fonctionnement hors ligne sur iPhone et Android.
+- Compléter les essais sur iPhone et Android physiques, y compris au lecteur d’écran.
