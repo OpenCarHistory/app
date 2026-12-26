@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'car.dart';
+import 'confirmation.dart';
 import 'offline_stub.dart' if (dart.library.js_interop) 'offline_web.dart';
 
 class OfflinePage extends StatefulWidget {
@@ -78,27 +79,13 @@ class _OfflinePageState extends State<OfflinePage> with WidgetsBindingObserver {
   }
 
   Future<void> purge() async {
-    final consent = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: const Text('Supprimer la copie publique ?'),
-        content: const Text(
-          'La prochaine ouverture nécessitera une connexion. Les dossiers en mémoire et les PDF déjà enregistrés restent inchangés.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Supprimer'),
-          ),
-        ],
-      ),
+    final consent = await confirmChange(
+      context,
+      title: 'Supprimer la copie publique ?',
+      message: 'La prochaine ouverture nécessitera une connexion. Les dossiers en mémoire et les PDF déjà enregistrés restent inchangés.',
+      action: 'Supprimer',
     );
-    if (mounted && consent == true) await refresh('purge');
+    if (mounted && consent) await refresh('purge');
   }
 
   String get description => switch (status) {
