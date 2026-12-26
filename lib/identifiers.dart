@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'confirmation.dart';
+
 enum MatchResult {
   same('Concordance des deux saisies'),
   different('Écart · relire les deux pièces'),
@@ -115,9 +117,8 @@ class _CompareDialogState extends State<_CompareDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    scrollable: true,
-    title: Text(widget.type.label),
+  Widget build(BuildContext context) => ConfirmationDialog(
+    title: widget.type.label,
     content: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -141,12 +142,7 @@ class _CompareDialogState extends State<_CompareDialog> {
         ],
       ],
     ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('Annuler'),
-      ),
-      FilledButton(onPressed: submit, child: const Text('Comparer')),
-    ],
+    action: 'Comparer',
+    onConfirm: submit,
   );
 }
