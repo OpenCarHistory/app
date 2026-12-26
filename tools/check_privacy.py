@@ -72,12 +72,19 @@ def run(browser):
     ready()
     state()
     field = page.get_by_role("textbox").filter(visible=True).first
+
+    def search():
+        # Une insertion en bloc peut viser un ancien champ pendant que
+        # Flutter rétablit la saisie après effacement. Rejouer les frappes.
+        field.click()
+        field.press_sequentially(MARKER, delay=45)
+        require(field.input_value() == MARKER, "saisie complète")
+        page.get_by_text("Aucune version trouvée", exact=True).wait_for()
+
     for offline in (False, True):
         context.set_offline(offline)
         before = len(requests)
-        field.click()
-        page.keyboard.insert_text(MARKER)
-        page.get_by_text("Aucune version trouvée", exact=True).wait_for()
+        search()
         state()
         page.get_by_role("button", name="Effacer").click()
         page.get_by_text("Comparer deux versions", exact=True).wait_for()
@@ -85,9 +92,7 @@ def run(browser):
         require(len(requests) == before, "requête pendant la saisie ou l’effacement")
 
     context.set_offline(False)
-    field.click()
-    page.keyboard.insert_text(MARKER)
-    page.get_by_text("Aucune version trouvée", exact=True).wait_for()
+    search()
     page.reload()
     ready()
     state()

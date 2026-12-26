@@ -27,7 +27,15 @@ files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.j
 for f in "${files[@]}"; do
   check_source "$f"
 done
-for f in lib/purchase.dart test/purchase_test.dart; do
+for f in lib/purchase.dart test/purchase_test.dart lib/observation_date.dart lib/inspection.dart lib/inspection_ui.dart test/inspection_test.dart; do
+  check_source "$f"
+  files+=("$f")
+done
+for f in lib/checklist.dart lib/checklist_ui.dart test/checklist_test.dart lib/mileage.dart lib/mileage_ui.dart test/mileage_test.dart lib/timeline.dart lib/timeline_ui.dart lib/service_form.dart test/timeline_test.dart docs/VISITE.md; do
+  check_source "$f"
+  files+=("$f")
+done
+for f in lib/history.dart lib/history_ui.dart lib/observation_date.dart test/history_test.dart; do
   check_source "$f"
   files+=("$f")
 done
@@ -35,6 +43,10 @@ if gh api "repos/$target" --silent 2>/dev/null; then
   echo "$url existe déjà. Aucun changement." >&2
   exit 1
 fi
+for f in lib/identifiers.dart test/identifiers_test.dart tools/check_identifiers.py docs/IDENTIFIANTS.md; do
+  check_source "$f"
+  files+=("$f")
+done
 echo "Création du dépôt public $target et activation de GitHub Pages."
 id=$(gh api user --jq .id)
 git init -q -b main
