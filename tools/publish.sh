@@ -35,7 +35,7 @@ for f in web/manifest.webmanifest web/icons/icon-180.png web/icons/icon-192.png 
   check_source "$f"
   files+=("$f")
 done
-for f in web/offline.js tools/worker.js tools/offline.py tools/check_offline.py lib/offline.dart lib/offline_web.dart lib/offline_stub.dart test/offline_test.dart docs/HORS_LIGNE.md; do
+for f in docs/LIVRAISON.md tools/retire_worker.js tools/notices.py tools/test_notices.py web/offline.js tools/worker.js tools/offline.py tools/check_offline.py lib/offline.dart lib/offline_web.dart lib/offline_stub.dart test/offline_test.dart docs/HORS_LIGNE.md; do
   check_source "$f"
   files+=("$f")
 done

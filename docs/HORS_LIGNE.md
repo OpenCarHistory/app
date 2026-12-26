@@ -12,7 +12,7 @@ La préparation est volontaire. Ensuite le navigateur peut rechercher une nouvel
 
 ## Contrat du build Web
 
-La dernière étape de `bash tools/check.sh` utilise [une liste fermée](../tools/offline.py) pour calculer les empreintes SHA-256 des fichiers publics du build et générer `och-worker.js`. Un build Flutter seul ne prépare pas le service worker. Toute modification des ressources après compilation impose de régénérer le fichier et de rejouer la recette. Le périmètre suit la balise de base de l’application, soit `/app/` sur le dépôt actuel.
+Après vérification des mentions et ajout des crédits des polices, la dernière étape de `bash tools/check.sh` utilise [une liste fermée](../tools/offline.py) pour calculer les empreintes SHA-256 des fichiers publics du build et générer `och-worker.js`. Un build Flutter seul ne prépare pas le service worker. Toute modification des ressources après compilation impose de régénérer le fichier et de rejouer la recette. Le périmètre suit la balise de base de l’application, soit `/app/` sur le dépôt actuel.
 
 - La version combine les empreintes des ressources et le code du worker. Seuls les fichiers de l’interface, le catalogue, les polices, les mentions de licence, les shaders et les deux variantes CanvasKit nécessaires sont éligibles. Aucun cache de requêtes arbitraires, URL paramétrée, saisie, rapport ou pièce.
 - [Le worker](../tools/worker.js) télécharge les ressources sans identifiants de connexion ni référent. Il refuse les redirections, les réponses autres que 200 et les contenus dont l’empreinte diffère. L’empreinte vérifie la cohérence de la livraison. L’origine HTTPS reste responsable de son authenticité.
@@ -29,3 +29,6 @@ python3 -B tools/check_offline.py
 ```
 
 Le test démarre un serveur temporaire limité à la boucle locale et un profil Chromium vierge. Il utilise un vrai service worker, un marqueur fictif et un cache voisin de contrôle. Il couvre le départ à froid sans réseau, la préparation volontaire, une réouverture hors ligne sans dossier, la consultation d’une fiche, une page incohérente, une indisponibilité HTTP pendant la mise à jour, la reprise, l’activation différée, une éviction, la réparation et la purge. Aucune nouvelle édition de données n’est téléchargée. Le changement de version est simulé sur la page publique.
+
+
+Le test revient aussi de la version B à la version A, ouvre une fiche sans réseau puis simule le [retrait du mode hors ligne](LIVRAISON.md) avec deux onglets. Un cache témoin de même origine, sous un autre chemin, doit survivre aux transitions. Cet essai ne modifie aucun site public.
