@@ -15,13 +15,15 @@ SEARCH, DRAFT, FIRST, CORRECTED, SECOND = (
 )
 PRIVATE = [SEARCH, DRAFT, FIRST, CORRECTED, SECOND,
            *(v for _, one, two, _ in CASES for v in (one, two))]
+MISMATCH = "VIN · les deux saisies diffèrent"
 MILEAGE = "156789"
 READING = "148321"
 OTHER_MILEAGE = "165432"
 INVALID = "31/02/2024"
+DECLARATION = "23/06/2025"
 DAY = "18/04/2024"
 REPORT = "15/06/2025"
-ALL_MARKERS = PRIVATE + [DAY, INVALID, REPORT, MILEAGE, READING, OTHER_MILEAGE]
+ALL_MARKERS = PRIVATE + [DECLARATION, DAY, INVALID, REPORT, MILEAGE, READING, OTHER_MILEAGE]
 
 # Les sorties explicites sont observées en mémoire, sans toucher au système.
 MOCKS = """
@@ -55,9 +57,12 @@ class Visit:
     def field(self, label):
         return self.page.get_by_label(label).first
 
-    def fill(self, label, text):
+    def fill(self, label, text, *, tab=False):
         field = self.field(label)
-        field.click()
+        if tab:
+            self.page.keyboard.press("Tab")
+        else:
+            field.click()
         # Flutter rattache l’éditeur après le focus DOM, parfois sur un nouvel élément.
         expect(field).to_be_focused()
         if field.get_attribute("type") == "password":
@@ -108,18 +113,27 @@ class Visit:
         self.wait("Fiche candidate")
         self.fill("Version annoncée", FIRST)
         self.fill("Version annoncée", CORRECTED)
-        self.fill("Kilométrage annoncé", MILEAGE)
+        self.fill("Date de déclaration", DECLARATION)
+        # Hors écran, le défilement DOM de Playwright peut décaler les cibles
+        # par rapport au canevas Flutter et cliquer sur « Retirer la fiche ».
+        self.fill("Kilométrage annoncé", MILEAGE, tab=True)
+        self.wait("Fiche candidate")
         self.click("Voiture B")
+        self.model("")
         self.fill("Version annoncée", SECOND)
         self.fill("Kilométrage annoncé", OTHER_MILEAGE)
         self.click("Voiture A")
         self.model(CORRECTED)
+        self.wait("Fiche candidate")
 
     def model(self, value):
         field = self.field("Version annoncée")
         field.click()
         expect(field).to_have_value(value)
         if not value:
+            date = self.field("Date de déclaration")
+            date.click()
+            expect(date).to_have_value("")
             mileage = self.field("Kilométrage annoncé")
             mileage.click()
             expect(mileage).to_have_value("")
@@ -159,6 +173,13 @@ class Visit:
         self.page.get_by_role("group", name="Transcription confirmée").first.wait_for()
         self.click("Back")
 
+    def questions(self):
+        self.click("Préparer ma visite")
+        self.click("Questions", "tab")
+        self.wait(MISMATCH)
+        self.absent(PRIVATE + ["Plaque ·", "Concordance"])
+        self.click("Back")
+
     def export(self):
         self.click("Relire la synthèse")
         self.page.get_by_role("button", name="Enregistrer en PDF").first.wait_for()
@@ -174,10 +195,12 @@ class Visit:
         html = self.page.locator("#och-report").text_content()
         pdf = PdfReader(BytesIO(self.page.pdf(format="A4", display_header_footer=False)))
         text = normalized(" ".join(p.extract_text() for p in pdf.pages))
-        require(all(normalized(v) in text for v in (DAY, REPORT, READING, MILEAGE, "ADEME")),
+        require(all(normalized(v) in text for v in (DECLARATION, DAY, REPORT, READING, MILEAGE, "ADEME")),
                 "synthèse incomplète")
         require(not any(normalized(v) in normalized((text, html, pdf.metadata))
                         for v in PRIVATE + [INVALID, OTHER_MILEAGE, "M10REN", "BZ0R02"]), "export non expurgé")
+        require(normalized(MISMATCH) in text and normalized("Plaque ·") not in text
+                and "CONCORDANCE" not in text, "comparaison des pièces")
         require(pdf.metadata.title == "OpenCarHistory" and not pdf.metadata.author
                 and not pdf.attachments and not any(p.get("/Annots") for p in pdf.pages),
                 "propriétés ou pièces jointes")
@@ -239,6 +262,7 @@ def run(browser, server):
     visit.click("Mes dossiers")
     visit.model(CORRECTED)
     visit.history()
+    visit.questions()
     visit.export()
     visit.clear()
     require(page.evaluate("calls.copies.length === 2 && calls.links.length === 1 "

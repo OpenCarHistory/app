@@ -23,17 +23,20 @@ class PurchaseFile {
   String model = '';
   final matches = <Identifier, MatchResult>{};
   String mileage = '';
+  String declarationDate = '';
   bool fromSeller = false;
   final history = <HistoryFact>[];
   final services = <ServiceRecord>[];
 
   PurchaseSummary summary(DateTime today) => PurchaseSummary.prepare(
     today: today,
+    matches: matches,
     candidate: candidate,
     history: history,
     inspections: inspections,
     services: services,
     announcedKm: ReadingInput.announcement.parse(mileage),
+    declarationDate: declarationDate,
     fromSeller: fromSeller,
   );
 
@@ -43,6 +46,7 @@ class PurchaseFile {
     services: services,
     model: model,
     announcedKm: ReadingInput.announcement.parse(mileage),
+    declarationDate: declarationDate,
     fromSeller: fromSeller,
   );
 }
@@ -211,8 +215,11 @@ class _PurchasePageState extends State<PurchasePage> {
                     label: const Text('Préparer ma visite'),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) =>
-                            VisitPage(alias: file.alias, read: file.timeline),
+                        builder: (_) => VisitPage(
+                          alias: file.alias,
+                          read: file.timeline,
+                          matches: file.matches,
+                        ),
                       ),
                     ),
                   ),
@@ -300,6 +307,26 @@ class _PurchasePageState extends State<PurchasePage> {
                           onChanged: (value) => file.model = value,
                         ),
                         const SizedBox(height: 8),
+                        TextFormField(
+                          autofillHints: null,
+                          enableIMEPersonalizedLearning: false,
+                          initialValue: file.declarationDate,
+                          decoration: const InputDecoration(
+                            labelText: 'Date de déclaration',
+                            helperText: 'Annonce ou échange · JJ/MM/AAAA, MM/AAAA ou AAAA',
+                            helperMaxLines: 6,
+                            errorMaxLines: 6,
+                            border: OutlineInputBorder(),
+                          ),
+                          keyboardType: TextInputType.datetime,
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          autovalidateMode: AutovalidateMode.always,
+                          validator: (value) =>
+                              validateEventDate(value) == null ? null : 'Date invalide ou future. Corrige-la ou laisse ce champ vide.',
+                          onChanged: (value) => file.declarationDate = value,
+                        ),
+                        const SizedBox(height: 16),
                         TextFormField(
                           autofillHints: null,
                           enableIMEPersonalizedLearning: false,

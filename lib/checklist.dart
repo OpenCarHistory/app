@@ -1,4 +1,5 @@
 import 'history.dart';
+import 'identifier_match.dart';
 import 'inspection.dart';
 import 'mileage.dart';
 import 'timeline.dart';
@@ -21,7 +22,32 @@ class Checklist {
   void add(Category group, String reason, String action) =>
       groups[group]!.add((reason: reason, action: action));
 
-  Checklist(Timeline data, MileageReport report) {
+  Checklist(
+    Timeline data,
+    MileageReport report, {
+    Map<Identifier, MatchResult> matches = const {},
+  }) {
+    // Une concordance ne prouve pas l’identité du véhicule. Ne transmettre
+    // aux questions que le type de comparaison et ce qui reste à vérifier.
+    for (final type in Identifier.values) {
+      switch (matches[type]) {
+        case MatchResult.different:
+          add(
+            Category.conflict,
+            '${type.label} · les deux saisies diffèrent',
+            'Relis les deux pièces pour écarter une erreur de saisie. Si l’écart persiste, demande au vendeur de le clarifier.',
+          );
+        case MatchResult.unknown:
+          add(
+            Category.request,
+            '${type.label} · comparaison impossible',
+            'Vérifie le format et les caractères sur chaque pièce. Si une mention est illisible, demande à voir l’original.',
+          );
+        case MatchResult.same:
+        case null:
+          break;
+      }
+    }
     for (final change in report.changes.reversed) {
       if (change.difference < 0) {
         add(
@@ -41,31 +67,45 @@ class Checklist {
     for (final item in report.replacements) {
       add(
         Category.request,
-        'Remplacement du compteur · ${evidence(item)}',
+        '${item.title} · ${evidence(item)}',
         'Quels étaient la date et les relevés avant et après l’intervention ?',
       );
     }
     for (final (item, reason) in report.excluded) {
       if (item.replacement || reason.startsWith('Période')) continue;
+      // Demander en une fois la preuve des travaux et du relevé associé.
+      if (!item.confirmed && item.service?.operations.isNotEmpty == true)
+        continue;
       add(
         Category.request,
         '$reason · ${evidence(item)}',
-        'Pouvez-vous confirmer la date, la lecture et l’unité avec une pièce lisible ?',
+        item.announced && item.day != null
+            ? 'Pouvez-vous fournir un justificatif du kilométrage annoncé avec la date de lecture du compteur ?'
+            : 'Pouvez-vous confirmer la date, la lecture et l’unité avec une pièce lisible ?',
       );
     }
     inspect(data.inspections);
-    _checkDatedMentions(data.history, HistoryKind.situation);
-    _checkDatedMentions(data.history, HistoryKind.owners);
-    if (!data.history.any((e) => e.confirmed)) {
+    // Une confirmation ne vaut que pour la transcription relue.
+    final confirmed = data.history.where((item) => item.confirmed).toList();
+    for (final item in data.history.where((item) => !item.confirmed)) {
+      add(
+        Category.request,
+        'Transcription à vérifier · ${_historyEvidence(item)}',
+        'Relis cette mention dans le rapport et vérifie sa date si elle est indiquée.',
+      );
+    }
+    _checkDatedMentions(confirmed, HistoryKind.situation);
+    _checkDatedMentions(confirmed, HistoryKind.owners);
+    if (confirmed.isEmpty) {
       add(
         Category.request,
         data.history.isEmpty
             ? 'HistoVec · aucun relevé'
-            : 'HistoVec · transcription à vérifier',
+            : 'HistoVec · aucune transcription confirmée',
         'Pouvez-vous partager le rapport HistoVec pour vérifier l’historique ?',
       );
     }
-    for (final item in data.history.where((e) => e.confirmed)) {
+    for (final item in confirmed) {
       add(
         Category.documented,
         _historyEvidence(item),
@@ -79,14 +119,25 @@ class Checklist {
         );
       }
     }
-    for (final item in data.events.where(
-      (e) => e.service != null && e.confirmed,
-    )) {
-      add(
-        Category.documented,
-        '${item.title} · ${evidence(item)}',
-        'Conserve la référence de la pièce pour la visite.',
-      );
+    for (final item in data.events) {
+      final service = item.service;
+      if (service == null) continue;
+      final reason = '${item.title} · ${evidence(item)}';
+      if (item.confirmed) {
+        add(
+          Category.documented,
+          reason,
+          'Conserve la référence de la pièce pour la visite.',
+        );
+      } else if (service.operations.isNotEmpty && !item.replacement) {
+        add(
+          Category.request,
+          reason,
+          item.reading == null
+              ? 'Pouvez-vous présenter le justificatif de ces travaux pour vérifier les opérations et leur date ?'
+              : 'Pouvez-vous présenter le justificatif de ces travaux pour vérifier les opérations, la date, la lecture et l’unité du compteur ?',
+        );
+      }
     }
     add(
       Category.request,
@@ -100,22 +151,16 @@ class Checklist {
 
   // La consultation peut être postérieure au constat. Seul le jour du
   // constat permet de rapprocher des mentions, sans présumer leur ordre.
-  void _checkDatedMentions(List<HistoryFact> history, HistoryKind kind) {
+  void _checkDatedMentions(List<HistoryFact> confirmed, HistoryKind kind) {
     final owners = kind == HistoryKind.owners;
     final byDay = <DateTime, List<HistoryFact>>{};
-    for (final fact in history.where((e) => e.kind == kind)) {
+    for (final fact in confirmed.where((e) => e.kind == kind)) {
       final day = fact.day;
       final reason = _historyEvidence(fact);
       final missing = owners
           ? fact.owners == null
           : fact.situation == AdministrativeNote.unknown;
-      if (!fact.confirmed) {
-        add(
-          Category.request,
-          'Transcription à vérifier · $reason',
-          'Relis la mention et sa date sur le rapport avant de les confirmer.',
-        );
-      } else if (day == null || missing) {
+      if (day == null || missing) {
         add(
           Category.request,
           reason,
