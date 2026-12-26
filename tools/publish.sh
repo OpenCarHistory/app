@@ -24,6 +24,7 @@ check_source() {
 }
 # Refuse to publish new local files, including untracked documents.
 files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart test/seller_request_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
+files+=(tools/test_catalog.py)
 for f in "${files[@]}"; do
   check_source "$f"
 done
@@ -31,12 +32,20 @@ for f in lib/purchase.dart test/purchase_test.dart lib/observation_date.dart lib
   check_source "$f"
   files+=("$f")
 done
-for f in lib/checklist.dart lib/checklist_ui.dart test/checklist_test.dart lib/mileage.dart lib/mileage_ui.dart test/mileage_test.dart lib/timeline.dart lib/timeline_ui.dart lib/service_form.dart test/timeline_test.dart docs/VISITE.md; do
+for f in web/print.js lib/print_button.dart lib/print_web.dart lib/print_stub.dart test/print_test.dart tools/check_print.py lib/summary.dart lib/summary_ui.dart test/summary_test.dart docs/SYNTHESE.md lib/checklist.dart lib/checklist_ui.dart test/checklist_test.dart lib/mileage.dart lib/mileage_ui.dart test/mileage_test.dart lib/timeline.dart lib/timeline_ui.dart lib/service_form.dart test/timeline_test.dart docs/VISITE.md; do
   check_source "$f"
   files+=("$f")
 done
 for f in lib/history.dart lib/history_ui.dart lib/observation_date.dart test/history_test.dart; do
   check_source "$f"
+  files+=("$f")
+done
+for f in docs/RAPPELS.md lib/recalls.dart test/recalls_test.dart docs/RECHERCHE.md lib/filters.dart test/filters_test.dart lib/public_page.dart lib/public_link.dart lib/public_link_web.dart lib/public_link_stub.dart test/public_link_test.dart; do
+  [[ -f "$f" && ! -L "$f" ]] || exit 1
+  files+=("$f")
+done
+for f in docs/LECTURE_PDF.md tools/pdf/bench.py tools/pdf/probe.mjs; do
+  [[ -f "$f" && ! -L "$f" ]] || exit 1
   files+=("$f")
 done
 if gh api "repos/$target" --silent 2>/dev/null; then

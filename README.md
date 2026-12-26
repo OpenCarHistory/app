@@ -8,7 +8,7 @@ Comparer des versions de voitures d’occasion depuis un téléphone ou un ordin
 
 [Confidentialité, effacement et signalement privé](docs/CONFIDENTIALITE.md)
 
-1. Rechercher une marque, une motorisation ou un CNIT (case D.2.1). Essayer `Mégane dCi` ou `M10ALFVP000G340`.
+1. [Rechercher](docs/RECHERCHE.md) une marque, une motorisation ou un CNIT (case D.2.1). Essayer `Mégane dCi` ou `M10ALFVP000G340`.
 2. Cocher une version pour ouvrir sa fiche. Conserver cette sélection et effectuer une deuxième recherche pour comparer deux voitures.
 3. Vérifier la puissance en kW, la masse en ordre de marche et les données d’homologation. Le rapport ch/t utilise la masse minimale. Les valeurs d’homologation ne prédisent pas la consommation réelle.
 4. Ouvrir « Mes dossiers » pour noter séparément la version et le kilométrage annoncés des voitures A et B. Indiquer l’origine de la déclaration. La consultation du catalogue reste indépendante et les données de l’annonce ne remplacent jamais une fiche technique.
@@ -57,6 +57,6 @@ Avec Flutter déjà installé sur macOS ou Linux, exécuter `flutter pub get` pu
 Prochaines étapes proposées, par ordre de priorité
 
 - Ajouter les autres millésimes ouverts en indiquant la date de chaque source et les ambiguïtés de correspondance.
-- Analyser localement les documents fournis par le vendeur, avec validation des champs et distinction entre données absentes et faits établis.
+- Privilégier la transcription guidée des justificatifs. La [lecture locale de PDF](docs/LECTURE_PDF.md) reste expérimentale et désactivée.
 - Croiser les relevés kilométriques et afficher les rappels potentiels avec un lien vers la vérification constructeur.
 - Ajouter des essais d’installation et de fonctionnement hors ligne sur iPhone et Android.
