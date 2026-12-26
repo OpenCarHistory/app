@@ -12,6 +12,18 @@ Utiliser des chiffres seuls ou des groupes de trois séparés par des espaces. P
 
 **Essai fictif** — dans « Mes dossiers », coller `144 000,5` dans « Kilométrage annoncé ». Vérifier que la saisie reste visible avec une erreur et qu’aucune valeur n’apparaît dans la synthèse. Corriger en `144 000` après vérification. Dans « Préparer ma visite » puis « Questions », retrouver la demande de confirmation de la date et de la lecture. La synthèse et son aperçu imprimable reprennent cette demande et indiquent la valeur déclarée hors calcul. Effacer le champ retire la demande correspondante.
 
+## Dater une déclaration
+
+Dans « Mes dossiers », indique la date de l’annonce ou de l’échange avec le vendeur si tu la connais. Laisse le champ vide sinon. Une date complète classe la déclaration au jour indiqué. Un mois ou une année reste dans « Sans date précise ». La date seule ne crée aucun événement.
+
+Cette date indique quand le kilométrage a été annoncé. La date de lecture du compteur peut être différente. Même daté, le kilométrage déclaré reste hors calcul. La synthèse et le PDF reprennent sa date valide et sa source, sans le texte libre de la version. Une date invalide ou future reste à corriger dans le champ et apparaît comme inconnue ailleurs.
+
+### Essai avec une annonce fictive
+
+1. Dans A, saisis `144 000` km et `31/02/2024`. Vérifie le message d’erreur. Dans « Préparer ma visite », la date reste inconnue.
+2. Remplace la date par `02/2024`, puis par `29/02/2024`. Vérifie que seule la deuxième saisie rejoint les faits du jour. Dans « Compteur », la lecture reste hors calcul. Dans « Questions », retrouve la demande de justificatif.
+3. Choisis « Vendeur » comme origine et relis la synthèse. Vérifie la date et l’origine. Efface ensuite la date. La demande de précision revient, le kilométrage est conservé et B reste indépendant.
+
 ## Lire les écarts
 
 « Compteur » compare deux jours distincts avec lectures documentées de même unité. Aucun calcul entre kilomètres et miles. Un désaccord le même jour interrompt la série concernée. Les valeurs identiques sur un jour comptent une seule fois. Une déclaration seule, un compteur sans unité ou une date partielle ne contribue pas au calcul.

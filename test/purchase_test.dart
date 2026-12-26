@@ -40,7 +40,7 @@ void main() {
 
     void check(String model, String mileage) {
       final inputs = tester.widgetList<EditableText>(find.byType(EditableText));
-      expect(inputs.map((e) => e.controller.text), [model, mileage]);
+      expect(inputs.map((e) => e.controller.text), [model, '', mileage]);
       expect(session.current.model, model);
       expect(session.current.mileage, mileage);
     }

@@ -19,9 +19,10 @@ MILEAGE = "156789"
 READING = "148321"
 OTHER_MILEAGE = "165432"
 INVALID = "31/02/2024"
+DECLARATION = "23/06/2025"
 DAY = "18/04/2024"
 REPORT = "15/06/2025"
-ALL_MARKERS = PRIVATE + [DAY, INVALID, REPORT, MILEAGE, READING, OTHER_MILEAGE]
+ALL_MARKERS = PRIVATE + [DECLARATION, DAY, INVALID, REPORT, MILEAGE, READING, OTHER_MILEAGE]
 
 # Les sorties explicites sont observées en mémoire, sans toucher au système.
 MOCKS = """
@@ -108,8 +109,10 @@ class Visit:
         self.wait("Fiche candidate")
         self.fill("Version annoncée", FIRST)
         self.fill("Version annoncée", CORRECTED)
+        self.fill("Date de déclaration", DECLARATION)
         self.fill("Kilométrage annoncé", MILEAGE)
         self.click("Voiture B")
+        self.model("")
         self.fill("Version annoncée", SECOND)
         self.fill("Kilométrage annoncé", OTHER_MILEAGE)
         self.click("Voiture A")
@@ -120,6 +123,9 @@ class Visit:
         field.click()
         expect(field).to_have_value(value)
         if not value:
+            date = self.field("Date de déclaration")
+            date.click()
+            expect(date).to_have_value("")
             mileage = self.field("Kilométrage annoncé")
             mileage.click()
             expect(mileage).to_have_value("")
@@ -174,7 +180,7 @@ class Visit:
         html = self.page.locator("#och-report").text_content()
         pdf = PdfReader(BytesIO(self.page.pdf(format="A4", display_header_footer=False)))
         text = normalized(" ".join(p.extract_text() for p in pdf.pages))
-        require(all(normalized(v) in text for v in (DAY, REPORT, READING, MILEAGE, "ADEME")),
+        require(all(normalized(v) in text for v in (DECLARATION, DAY, REPORT, READING, MILEAGE, "ADEME")),
                 "synthèse incomplète")
         require(not any(normalized(v) in normalized((text, html, pdf.metadata))
                         for v in PRIVATE + [INVALID, OTHER_MILEAGE, "M10REN", "BZ0R02"]), "export non expurgé")
