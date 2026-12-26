@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'car.dart';
+import 'seller_request.dart';
 
 const ink = Color(0xff112f35);
 const teal = Color(0xff006857);
@@ -208,10 +209,13 @@ class _CatalogState extends State<Catalog> {
               ),
               Expanded(
                 child: failed
-                    ? const Center(
-                        child: Text(
-                          'Catalogue indisponible. Recharge la page.',
-                        ),
+                    ? ListView(
+                        padding: const EdgeInsets.all(22),
+                        children: const [
+                          Text('Catalogue indisponible. Recharge la page.'),
+                          SizedBox(height: 16),
+                          SellerRequestButton(),
+                        ],
                       )
                     : cars == null
                     ? const Center(child: CircularProgressIndicator())
@@ -252,6 +256,8 @@ class _CatalogState extends State<Catalog> {
                           const Text(
                             'Coche une fiche, puis cherche une seconde voiture. La sélection reste en mémoire jusqu’au rechargement de la page.',
                           ),
+                          const SizedBox(height: 20),
+                          const SellerRequestButton(),
                         ],
                       )
                     : ListView.builder(
@@ -262,8 +268,17 @@ class _CatalogState extends State<Catalog> {
                           if (index == 0)
                             return Padding(
                               padding: const EdgeInsets.all(8),
-                              child: Text(
-                                '${results.length} résultat(s) · choisis jusqu’à 2 versions',
+                              child: Wrap(
+                                alignment: WrapAlignment.spaceBetween,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  Text(
+                                    '${results.length} résultat(s) · choisis jusqu’à 2 versions',
+                                  ),
+                                  const SellerRequestButton(),
+                                ],
                               ),
                             );
                           final c = results[index - 1];
