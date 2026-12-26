@@ -56,9 +56,12 @@ class Visit:
     def field(self, label):
         return self.page.get_by_label(label).first
 
-    def fill(self, label, text):
+    def fill(self, label, text, *, tab=False):
         field = self.field(label)
-        field.click()
+        if tab:
+            self.page.keyboard.press("Tab")
+        else:
+            field.click()
         # Flutter rattache l’éditeur après le focus DOM, parfois sur un nouvel élément.
         expect(field).to_be_focused()
         if field.get_attribute("type") == "password":
@@ -110,13 +113,17 @@ class Visit:
         self.fill("Version annoncée", FIRST)
         self.fill("Version annoncée", CORRECTED)
         self.fill("Date de déclaration", DECLARATION)
-        self.fill("Kilométrage annoncé", MILEAGE)
+        # Hors écran, le défilement DOM de Playwright peut décaler les cibles
+        # par rapport au canevas Flutter et cliquer sur « Retirer la fiche ».
+        self.fill("Kilométrage annoncé", MILEAGE, tab=True)
+        self.wait("Fiche candidate")
         self.click("Voiture B")
         self.model("")
         self.fill("Version annoncée", SECOND)
         self.fill("Kilométrage annoncé", OTHER_MILEAGE)
         self.click("Voiture A")
         self.model(CORRECTED)
+        self.wait("Fiche candidate")
 
     def model(self, value):
         field = self.field("Version annoncée")
