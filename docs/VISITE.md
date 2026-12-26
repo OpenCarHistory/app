@@ -23,3 +23,18 @@ L’onglet « Questions » présente les écarts à clarifier, les pièces à de
 3. Vérifier le dernier résultat favorable et une baisse de 3 400 km avec ses deux sources. Le relevé de l’annonce reste hors calcul. Sans HistoVec, la demande du rapport est visible.
 4. Corriger le dernier compteur à 148 300 km. L’écart passe à +1 100 km et la question sur la baisse disparaît. La demande HistoVec subsiste.
 5. Ajouter un entretien confirmé sur facture le 09/03/2026 avec 148 500 km. Les deux lectures du jour restent visibles sans ordre supposé. Retirer cet entretien pour retrouver le calcul précédent.
+
+## Relire la situation administrative
+
+Dans « Relevés HistoVec », choisir « Situation administrative ». La date du constat correspond à la mention lue. La date de consultation indique quand tu as lu le rapport. Laisse vide toute date inconnue. Coche la confirmation après relecture uniquement.
+
+« Questions » et la synthèse rapprochent les mentions confirmées du même jour de constat. Si elles diffèrent, relis les rapports avec le vendeur. Chaque jour reste distinct, même si les consultations ont eu lieu ensemble. Une mention incomplète ou à confirmer appelle une vérification séparée.
+
+Si le dernier constat daté, confirmé et renseigné indique un gage ou une opposition, demande une situation actualisée. Un constat ultérieur différent laisse les précédents visibles. L’application ne déduit ni levée de mesure ni possibilité de vente.
+
+### Essai avec deux mentions fictives
+
+1. Dans A, ajouter « Opposition mentionnée » puis « Aucun gage ni opposition signalé » pour le 05/04/2024. Utiliser le 08/04/2024 et le 06/04/2024 comme dates de consultation. Confirmer chaque transcription.
+2. Ouvrir « Préparer ma visite » puis « Questions ». Vérifier que les deux mentions et leurs dates figurent dans un seul écart. Revenir au dossier et retrouver cet écart dans « Relire la synthèse ».
+3. Corriger la date du second constat au 04/04/2024, confirmer à nouveau et rouvrir la synthèse. L’écart disparaît. Le dernier constat mentionne une opposition, la demande d’actualisation apparaît.
+4. Vérifier que le dossier B est resté vide. Ne saisir aucun lien ni identifiant.

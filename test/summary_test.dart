@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opencarhistory/car.dart';
+import 'package:opencarhistory/history.dart';
 import 'package:opencarhistory/inspection.dart';
 import 'package:opencarhistory/purchase.dart';
 import 'package:opencarhistory/summary.dart';
@@ -24,6 +25,34 @@ String read(PurchaseSummary summary) => [
 ].join('\n');
 
 void main() {
+  test('La synthèse signale les mentions HistoVec divergentes et suit la correction', () {
+    final file = PurchaseFile('A');
+    HistoryFact fact(AdministrativeNote note) => HistoryFact(
+      kind: HistoryKind.situation,
+      confirmed: true,
+      situation: note,
+      day: DateTime.utc(2024, 4, 5),
+    );
+    file.history.addAll([
+      fact(AdministrativeNote.clear),
+      fact(AdministrativeNote.opposition),
+    ]);
+    final before = file.summary(today);
+    expect(read(before), contains('1 écart à clarifier'));
+    expect(read(before), contains(HistoryFact.situationWarning));
+    expect(read(before), contains('Mentions différentes le même jour'));
+    file.history.removeAt(0);
+    final after = read(file.summary(today));
+    expect(after, contains('0 écart à clarifier'));
+    expect(after, contains('situation actualisée'));
+    expect(after, isNot(contains('Aucun gage')));
+    expect(read(before), contains('Aucun gage'));
+    expect(
+      read(PurchaseFile('B').summary(today)),
+      isNot(contains('Opposition')),
+    );
+  });
+
   test(
     'Dossier vide, source et projection sans texte libre ni codes de type',
     () {
