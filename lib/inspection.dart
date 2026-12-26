@@ -38,6 +38,34 @@ enum ReadingUnit {
   final String label;
 }
 
+/// Conserver les plafonds propres à chaque saisie. Un collage ambigu doit
+/// rester corrigeable sans devenir une autre lecture du compteur.
+enum ReadingInput {
+  announcement(7),
+  service(7),
+  inspection(9);
+
+  const ReadingInput(this.maxDigits);
+  final int maxDigits;
+  static final _format = RegExp(
+    r'^([0-9]{1,9}|[0-9]{1,3}([ \u00a0\u202f][0-9]{3}){1,2})$',
+  );
+
+  int? parse(String? value) {
+    final text = value?.trim() ?? '';
+    if (!_format.hasMatch(text)) return null;
+    final digits = text.replaceAll(RegExp(r'\s'), '');
+    return digits.length <= maxDigits ? int.parse(digits) : null;
+  }
+
+  String? validate(String? value) {
+    if (value == null || value.trim().isEmpty || parse(value) != null) {
+      return null;
+    }
+    return 'Saisis un nombre entier de 1 à $maxDigits chiffres.';
+  }
+}
+
 class Inspection {
   const Inspection({
     required this.source,
@@ -125,6 +153,17 @@ class InspectionLog {
     if (followUps.contains(FollowUp.required)) return InspectionStatus.pending;
     if (reports.first.verdict != Verdict.favorable)
       return InspectionStatus.negative;
+    // Sans date, rien ne permet de placer cette déclaration avant le PV.
+    // Une simple mention « CT passé » sans résultat ne suffit pas à le contredire.
+    if (entries.any(
+      (e) =>
+          e.source == InspectionSource.declaration &&
+          e.day == null &&
+          (e.followUp == FollowUp.required ||
+              (e.verdict != Verdict.unknown && e.verdict != Verdict.favorable)),
+    )) {
+      return InspectionStatus.uncertain;
+    }
     return InspectionStatus.satisfied;
   }
 }

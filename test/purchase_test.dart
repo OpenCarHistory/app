@@ -77,4 +77,36 @@ void main() {
     await tap('Voiture B');
     check('', '');
   });
+
+  testWidgets(
+    'Un collage invalide reste à corriger sans changer le kilométrage',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 740));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final session = PurchaseSession();
+      await tester.pumpWidget(
+        MaterialApp(home: PurchasePage(session: session)),
+      );
+      final field = find.byType(TextFormField).last;
+      Future<void> input(String text) async {
+        await tester.ensureVisible(field);
+        await tester.enterText(field, text);
+        await tester.pumpAndSettle();
+        expect(session.current.mileage, text);
+      }
+
+      for (final raw in ['144 000,5', '12500000', '-300', '12 34']) {
+        await input(raw);
+        expect(find.textContaining('1 à 7 chiffres'), findsOneWidget);
+        expect(session.current.timeline().events, isEmpty);
+      }
+      await input('144 000');
+      expect(find.textContaining('1 à 7 chiffres'), findsNothing);
+      expect(session.current.timeline().events.single.reading, 144000);
+      await input('');
+      expect(find.textContaining('1 à 7 chiffres'), findsNothing);
+      expect(session.current.timeline().events, isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

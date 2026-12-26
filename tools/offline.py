@@ -18,21 +18,31 @@ PUBLIC = (
 )
 
 
-def generate(root):
+def read_resource(root, name):
+    path = root / name
+    if (root.is_symlink() or not path.is_file() or path.resolve() != root.resolve() / name):
+        raise ValueError(f"Ressource publique indisponible · {name}")
+    data = path.read_bytes()
+    if not data:
+        raise ValueError(f"Ressource vide · {name}")
+    return data
+
+
+def render_worker(read):
     template = Path(__file__).with_name("worker.js").read_bytes()
-    records = {}
-    for name in PUBLIC:
-        path = root / name
-        if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
-            raise ValueError(f"Ressource publique indisponible · {name}")
-        data = path.read_bytes()
-        if not data:
-            raise ValueError(f"Ressource vide · {name}")
-        records[name] = hashlib.sha256(data).hexdigest()
+    records = {name: hashlib.sha256(read(name)).hexdigest() for name in PUBLIC}
     assets = json.dumps(records, sort_keys=True, indent=2).encode()
     version = hashlib.sha256(template + assets).hexdigest()
     prefix = f'const VERSION = "{version}";\nconst PUBLIC = '.encode()
-    (root / "och-worker.js").write_bytes(prefix + assets + b";\n" + template)
+    return version, prefix + assets + b";\n" + template
+
+
+def generate(root):
+    version, worker = render_worker(lambda name: read_resource(root, name))
+    output = root / "och-worker.js"
+    if output.is_symlink():
+        raise ValueError("Lien interdit pour le service worker")
+    output.write_bytes(worker)
     return version
 
 

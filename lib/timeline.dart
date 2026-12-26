@@ -52,6 +52,7 @@ class Observation {
     this.reading,
     this.unit = ReadingUnit.unknown,
     this.service,
+    this.announced = false,
   });
 
   final String source;
@@ -62,6 +63,7 @@ class Observation {
   final int? reading;
   final ReadingUnit unit;
   final ServiceRecord? service;
+  final bool announced;
 
   DateTime? get day => parseDay(date);
   bool get replacement => service?.replacement ?? false;
@@ -82,18 +84,19 @@ class Timeline {
     required this.history,
     required this.services,
     required String model,
-    required String mileage,
+    required int? announcedKm,
     required bool fromSeller,
   }) {
-    if (model.trim().isNotEmpty || mileage.isNotEmpty) {
+    if (model.trim().isNotEmpty || announcedKm != null) {
       events.add(
         Observation(
           title: model.trim().isEmpty ? 'Version à confirmer' : model.trim(),
           source: fromSeller ? 'Vendeur' : 'Annonce',
           date: '',
           confirmed: false,
-          reading: int.tryParse(mileage),
+          reading: announcedKm,
           unit: ReadingUnit.km,
+          announced: true,
         ),
       );
     }
