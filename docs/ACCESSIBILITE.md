@@ -34,6 +34,17 @@ Rapports de luminance relative sRGB calculés sur les couleurs opaques du catalo
 
 Ce relevé couvre les couleurs indiquées. Les thèmes système, états désactivés et contours de focus nécessitent une vérification distincte.
 
+## Corriger un relevé sur petit écran
+
+Dans « Mes dossiers », choisir A et utiliser uniquement les exemples fictifs ci-dessous. Agrandir le texte à 200 % si le système le permet. À chaque enregistrement refusé, vérifier que le formulaire montre le champ à corriger et son message. Après correction, vérifier la valeur enregistrée.
+
+1. Choisir « Ajouter un contrôle » puis « PV consulté ». Sélectionner « Défavorable · critique ». Saisir le 31/02/2024 puis enregistrer. Vérifier le format demandé et corriger au 29/02/2024. Le résultat doit rester lisible et inchangé.
+2. Dans les relevés HistoVec, ajouter une « Situation administrative » et sélectionner « Aucun gage ni opposition signalé ». Dater le constat du 05/04/2024 et la consultation du 03/04/2024. Enregistrer, lire l’erreur, corriger la consultation au 08/04/2024 puis confirmer la transcription et enregistrer.
+3. Dans « Préparer ma visite », ajouter un entretien. Choisir « Carnet d’entretien », laisser « unité inconnue » et vérifier que les deux libellés sont lisibles. Saisir 03/2024 pour le fait et 01/01/2024 pour la consultation. Enregistrer, puis pivoter en paysage. Corriger la consultation au 03/04/2024 et enregistrer. Le mois du fait doit rester inchangé.
+4. Revenir au dossier et vérifier que B reste vide.
+
+Les neuf tests de `flutter --no-version-check test --no-pub test/record_accessibility_test.dart` simulent 320, 360 et 390 px avec texte à 200 %. Ils vérifient la hauteur nécessaire aux valeurs, les messages sans troncature et leur position après validation. Pour l’entretien, ils simulent aussi la rotation avec 150 px de clavier. Les mesures de la police de test ne prédisent pas la hauteur des caractères sur un appareil réel.
+
 ## À contrôler sur téléphone
 
 Les tests de widgets simulent la fenêtre, le clavier et la taille du texte. Ils ne reproduisent pas un téléphone physique. La lecture de l’arbre d’accessibilité Web ne valide pas la restitution par un lecteur d’écran.

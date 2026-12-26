@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'confirmation.dart';
 import 'inspection.dart';
 import 'observation_date.dart';
+import 'record_validation.dart';
 
 class InspectionSection extends StatefulWidget {
   const InspectionSection({super.key, required this.log});
@@ -133,7 +134,7 @@ class _InspectionFormState extends State<_InspectionForm> {
   int? reading;
 
   void save() {
-    if (!form.currentState!.validate()) return;
+    if (!validateRecord(form.currentState!)) return;
     form.currentState!.save();
     Navigator.pop(
       context,
@@ -163,6 +164,7 @@ class _InspectionFormState extends State<_InspectionForm> {
       ),
       initialValue: value,
       isExpanded: true,
+      isDense: false,
       items: [
         for (final item in options)
           DropdownMenuItem(value: item, child: Text(name(item))),
@@ -205,6 +207,7 @@ class _InspectionFormState extends State<_InspectionForm> {
                     initialValue: initial.day == null ? '' : initial.dateLabel,
                     decoration: const InputDecoration(
                       labelText: 'Date du contrôle',
+                      errorMaxLines: 6,
                       hintText: 'JJ/MM/AAAA',
                       border: OutlineInputBorder(),
                     ),
@@ -234,7 +237,7 @@ class _InspectionFormState extends State<_InspectionForm> {
                     enableIMEPersonalizedLearning: false,
                     initialValue: initial.reading?.toString() ?? '',
                     decoration: const InputDecoration(
-                      errorMaxLines: 4,
+                      errorMaxLines: 6,
                       labelText: 'Relevé du compteur',
                       border: OutlineInputBorder(),
                     ),

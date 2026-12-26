@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'inspection.dart';
 import 'observation_date.dart';
+import 'record_validation.dart';
 import 'timeline.dart';
 
 class ServiceForm extends StatefulWidget {
@@ -28,7 +29,7 @@ class _ServiceFormState extends State<ServiceForm> {
   });
 
   void save() {
-    if (!form.currentState!.validate()) return;
+    if (!validateRecord(form.currentState!)) return;
     form.currentState!.save();
     Navigator.pop(
       context,
@@ -80,6 +81,8 @@ class _ServiceFormState extends State<ServiceForm> {
                     ),
                     const SizedBox(height: 18),
                     DropdownButtonFormField<ServiceSource>(
+                      isExpanded: true,
+                      isDense: false,
                       initialValue: source,
                       decoration: const InputDecoration(labelText: 'Source'),
                       items: [
@@ -101,6 +104,8 @@ class _ServiceFormState extends State<ServiceForm> {
                       decoration: const InputDecoration(
                         labelText: 'Date du fait',
                         helperText: 'JJ/MM/AAAA, MM/AAAA ou AAAA',
+                        helperMaxLines: 4,
+                        errorMaxLines: 6,
                       ),
                       validator: validateEventDate,
                       onChanged: (v) => change(() => date = v.trim()),
@@ -111,6 +116,7 @@ class _ServiceFormState extends State<ServiceForm> {
                       initialValue: previous == null ? '' : formatDay(previous),
                       decoration: const InputDecoration(
                         labelText: 'Date de consultation',
+                        errorMaxLines: 6,
                         hintText: 'JJ/MM/AAAA',
                       ),
                       validator: checkConsultation,
@@ -123,7 +129,7 @@ class _ServiceFormState extends State<ServiceForm> {
                       initialValue: widget.original?.reading?.toString() ?? '',
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
-                        errorMaxLines: 4,
+                        errorMaxLines: 6,
                         labelText: 'Compteur relevé',
                       ),
                       onChanged: (_) => change(() {}),
@@ -132,6 +138,8 @@ class _ServiceFormState extends State<ServiceForm> {
                           reading = ReadingInput.service.parse(value),
                     ),
                     DropdownButtonFormField<ReadingUnit>(
+                      isExpanded: true,
+                      isDense: false,
                       initialValue: unit,
                       decoration: const InputDecoration(labelText: 'Unité'),
                       items: [
