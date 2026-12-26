@@ -4,6 +4,7 @@ import 'package:opencarhistory/public_link.dart';
 import 'package:opencarhistory/recalls.dart';
 import 'package:opencarhistory/filters.dart';
 
+import 'offline.dart';
 import 'purchase.dart';
 import 'car.dart';
 import 'seller_request.dart';
@@ -107,19 +108,54 @@ class _CatalogState extends State<Catalog> {
     );
   }
 
+  bool get compactSearch {
+    final height =
+        MediaQuery.sizeOf(context).height -
+        MediaQuery.viewInsetsOf(context).bottom;
+    return height < 400 || MediaQuery.textScalerOf(context).scale(16) >= 24;
+  }
+
+  Widget modeMenu() => PopupMenuButton<SearchMode>(
+    tooltip: 'Mode de recherche',
+    icon: const Icon(Icons.manage_search),
+    initialValue: mode,
+    onSelected: (value) => changeMode({value}),
+    itemBuilder: (_) => const [
+      PopupMenuItem(value: SearchMode.model, child: Text('Marque et modèle')),
+      PopupMenuItem(value: SearchMode.cnit, child: Text('CNIT (D.2.1)')),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) => Scaffold(
     bottomNavigationBar: SafeArea(
       top: false,
-      child: TextButton.icon(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) =>
-                PurchasePage(session: purchases, candidates: selected.toList()),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => PurchasePage(
+                    session: purchases,
+                    candidates: selected.toList(),
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.folder_open_outlined),
+              label: const Text('Mes dossiers'),
+            ),
           ),
-        ),
-        icon: const Icon(Icons.folder_open_outlined),
-        label: const Text('Mes dossiers'),
+          Expanded(
+            child: TextButton.icon(
+              icon: const Icon(Icons.offline_pin_outlined),
+              label: const Text('Hors ligne'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const OfflinePage()),
+              ),
+            ),
+          ),
+        ],
       ),
     ),
     body: SafeArea(
@@ -131,11 +167,14 @@ class _CatalogState extends State<Catalog> {
               Container(
                 width: double.infinity,
                 color: ink,
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+                padding: compactSearch
+                    ? const EdgeInsets.symmetric(horizontal: 12, vertical: 6)
+                    : const EdgeInsets.fromLTRB(20, 18, 20, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (MediaQuery.viewInsetsOf(context).bottom == 0 &&
+                    if (!compactSearch &&
+                        MediaQuery.viewInsetsOf(context).bottom == 0 &&
                         MediaQuery.sizeOf(context).height >= 540) ...[
                       const Row(
                         children: [
@@ -162,10 +201,8 @@ class _CatalogState extends State<Catalog> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 8),
-                    if (MediaQuery.sizeOf(context).height -
-                            MediaQuery.viewInsetsOf(context).bottom >=
-                        400)
+                    if (!compactSearch) ...[
+                      const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,
                         child: SegmentedButton<SearchMode>(
@@ -197,8 +234,11 @@ class _CatalogState extends State<Catalog> {
                           onSelectionChanged: changeMode,
                         ),
                       ),
-                    const SizedBox(height: 8),
+                      const SizedBox(height: 8),
+                    ],
                     TextField(
+                      autofillHints: null,
+                      enableIMEPersonalizedLearning: false,
                       controller: query,
                       onChanged: search,
                       autocorrect: false,
@@ -209,7 +249,9 @@ class _CatalogState extends State<Catalog> {
                             : 'Code D.2.1',
                         filled: true,
                         fillColor: Colors.white,
-                        prefixIcon: const Icon(Icons.search),
+                        prefixIcon: compactSearch
+                            ? modeMenu()
+                            : const Icon(Icons.search),
                         suffixIcon: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -266,10 +308,15 @@ class _CatalogState extends State<Catalog> {
                 child: failed
                     ? ListView(
                         padding: const EdgeInsets.all(22),
-                        children: const [
-                          Text('Catalogue indisponible. Recharge la page.'),
-                          SizedBox(height: 16),
-                          SellerRequestButton(),
+                        children: [
+                          Semantics(
+                            liveRegion: true,
+                            child: const Text(
+                              'Catalogue indisponible. Recharge la page.',
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          const SellerRequestButton(),
                         ],
                       )
                     : cars == null
@@ -471,19 +518,35 @@ class _TechnicalSheetState extends State<TechnicalSheet> {
               display(c.consumption, 'L/100 km'),
           'Émissions de CO2': (c) => display(c.co2, 'g/km'),
         }.entries) ...[
-          Text(row.key, style: const TextStyle(color: teal, fontSize: 13)),
+          ExcludeSemantics(
+            child: Text(
+              row.key,
+              style: const TextStyle(color: teal, fontSize: 13),
+            ),
+          ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final car in cars)
+              for (final (index, car) in cars.indexed)
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(right: 8, top: 4),
-                    child: SelectableText(
-                      row.value(car),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: ink,
+                    child: Semantics(
+                      container: true,
+                      child: SelectionArea(
+                        child: Text(
+                          row.value(car),
+                          semanticsLabel: [
+                            row.key,
+                            if (cars.length == 2)
+                              index == 0 ? 'gauche' : 'droite',
+                            row.value(car),
+                          ].join(' · '),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: ink,
+                          ),
+                        ),
                       ),
                     ),
                   ),

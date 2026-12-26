@@ -105,6 +105,8 @@ class _SellerRequestState extends State<SellerRequest> {
                   ),
                   const SizedBox(height: 16),
                   TextField(
+                    autofillHints: null,
+                    enableIMEPersonalizedLearning: false,
                     controller: message,
                     minLines: 5,
                     maxLines: null,

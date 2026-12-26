@@ -70,7 +70,13 @@ def run(browser):
     for kind, first, second, expected in CASES:
         click("Comparer · " + kind)
         for i, value in enumerate((first, second), 1):
-            page.get_by_label("Document " + str(i), exact=True).first.click()
+            field = page.get_by_label("Document " + str(i), exact=True).first
+            field.click()
+            # Le focus DOM précède parfois le raccordement du champ à Flutter.
+            # Attendre la configuration du clavier avant de simuler un collage.
+            page.wait_for_function("""el => el === document.activeElement
+                && el.type === 'password' && el.getAttribute('autocapitalize') === 'off'""",
+                arg=field.element_handle())
             page.keyboard.insert_text(value)
             check()
         click("Comparer")

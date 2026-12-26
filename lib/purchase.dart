@@ -268,6 +268,8 @@ class _PurchasePageState extends State<PurchasePage> {
                         ),
                         const SizedBox(height: 16),
                         TextFormField(
+                          autofillHints: null,
+                          enableIMEPersonalizedLearning: false,
                           initialValue: file.model,
                           decoration: const InputDecoration(
                             labelText: 'Version annoncée',
@@ -280,6 +282,8 @@ class _PurchasePageState extends State<PurchasePage> {
                         ),
                         const SizedBox(height: 8),
                         TextFormField(
+                          autofillHints: null,
+                          enableIMEPersonalizedLearning: false,
                           initialValue: file.mileage,
                           decoration: const InputDecoration(
                             labelText: 'Kilométrage annoncé',

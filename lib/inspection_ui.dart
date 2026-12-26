@@ -211,6 +211,8 @@ class _InspectionFormState extends State<_InspectionForm> {
                     (v) => source = v,
                   ),
                   TextFormField(
+                    autofillHints: null,
+                    enableIMEPersonalizedLearning: false,
                     initialValue: initial.day == null ? '' : initial.dateLabel,
                     decoration: const InputDecoration(
                       labelText: 'Date du contrôle',
@@ -239,6 +241,8 @@ class _InspectionFormState extends State<_InspectionForm> {
                     (v) => followUp = v,
                   ),
                   TextFormField(
+                    autofillHints: null,
+                    enableIMEPersonalizedLearning: false,
                     initialValue: initial.reading?.toString() ?? '',
                     decoration: const InputDecoration(
                       labelText: 'Relevé du compteur',

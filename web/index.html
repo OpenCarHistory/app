@@ -4,14 +4,21 @@
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:; font-src 'self' data:; img-src 'self' blob: data:; object-src 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#112F35">
   <meta name="description" content="Comparez des types de véhicules de l’archive ADEME de mars 2015, directement dans votre navigateur.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OpenCarHistory">
   <title>OpenCarHistory</title>
 </head>
 <body>
   <noscript>Activez JavaScript pour consulter le catalogue local.</noscript>
   <script src="print.js"></script>
+  <script src="offline.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
