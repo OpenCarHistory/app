@@ -93,6 +93,11 @@ class PurchaseSummary {
         title: 'Contrôle technique · $inspectionLabel',
         detail: 'Selon les relevés du dossier. La validité réglementaire reste à vérifier.',
       ),
+      if (history.any((item) => item.kind == HistoryKind.situation))
+        (
+          title: 'HistoVec · Situation administrative',
+          detail: HistoryFact.situationWarning,
+        ),
       if (candidate != null)
         (
           title: 'Fiche candidate · ${candidate.edition.label}',

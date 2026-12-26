@@ -30,6 +30,9 @@ enum AdministrativeNote {
 
 /// Transcription manuelle. Aucune adresse de partage ni identité.
 class HistoryFact {
+  static const situationWarning =
+      'Les mentions du rapport ne garantissent pas la situation administrative actuelle.';
+
   const HistoryFact({
     required this.kind,
     required this.confirmed,
