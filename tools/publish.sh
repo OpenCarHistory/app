@@ -31,7 +31,7 @@ for f in lib/purchase.dart test/purchase_test.dart lib/observation_date.dart lib
   check_source "$f"
   files+=("$f")
 done
-for f in lib/checklist.dart lib/checklist_ui.dart test/checklist_test.dart lib/mileage.dart lib/mileage_ui.dart test/mileage_test.dart lib/timeline.dart lib/timeline_ui.dart lib/service_form.dart test/timeline_test.dart docs/VISITE.md; do
+for f in web/print.js lib/print_button.dart lib/print_web.dart lib/print_stub.dart test/print_test.dart tools/check_print.py lib/summary.dart lib/summary_ui.dart test/summary_test.dart docs/SYNTHESE.md lib/checklist.dart lib/checklist_ui.dart test/checklist_test.dart lib/mileage.dart lib/mileage_ui.dart test/mileage_test.dart lib/timeline.dart lib/timeline_ui.dart lib/service_form.dart test/timeline_test.dart docs/VISITE.md; do
   check_source "$f"
   files+=("$f")
 done

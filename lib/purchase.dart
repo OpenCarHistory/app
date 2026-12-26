@@ -1,3 +1,6 @@
+import 'car.dart';
+import 'summary.dart';
+import 'summary_ui.dart';
 import 'history.dart';
 import 'history_ui.dart';
 
@@ -14,11 +17,24 @@ class PurchaseFile {
   PurchaseFile(this.alias);
   final String alias;
   final inspections = InspectionLog();
+  Car? candidate;
   String model = '';
   String mileage = '';
   bool fromSeller = false;
   final history = <HistoryFact>[];
   final services = <ServiceRecord>[];
+
+  PurchaseSummary summary(DateTime today) => PurchaseSummary.prepare(
+    today: today,
+    candidate: candidate,
+    history: history,
+    inspections: inspections,
+    services: services,
+    announcedKm: RegExp(r'^\d{1,7}$').hasMatch(mileage)
+        ? int.parse(mileage)
+        : null,
+    fromSeller: fromSeller,
+  );
 
   Timeline timeline() => Timeline(
     inspections: inspections,
@@ -45,7 +61,12 @@ class PurchaseSession {
 }
 
 class PurchasePage extends StatefulWidget {
-  const PurchasePage({super.key, required this.session});
+  const PurchasePage({
+    super.key,
+    required this.session,
+    this.candidates = const [],
+  });
+  final List<Car> candidates;
   final PurchaseSession session;
 
   @override
@@ -54,6 +75,40 @@ class PurchasePage extends StatefulWidget {
 
 class _PurchasePageState extends State<PurchasePage> {
   PurchaseSession get session => widget.session;
+
+  Future<void> chooseCandidate(PurchaseFile file) async {
+    final chosen = await showDialog<Car>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text('Associer à ${file.alias}'),
+        children: [
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: Text(
+              'Choisis une fiche cochée dans le catalogue. La version restera à confirmer.',
+            ),
+          ),
+          for (final car in widget.candidates)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, car),
+              child: Text(
+                [
+                  '${car.make} ${car.name}',
+                  if (car.tvv.isNotEmpty) 'Variante ${car.tvv}',
+                  if (car.kw != null) '${numberOrDecimal(car.kw!)} kW',
+                  car.edition.label,
+                ].join(' · '),
+              ),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Annuler'),
+          ),
+        ],
+      ),
+    );
+    if (mounted && chosen != null) setState(() => file.candidate = chosen);
+  }
 
   Future<void> confirmClear({required bool all}) async {
     final target = all
@@ -138,6 +193,41 @@ class _PurchasePageState extends State<PurchasePage> {
                       ),
                     ),
                   ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.description_outlined),
+                    label: const Text('Relire la synthèse'),
+                    onPressed: () {
+                      FocusScope.of(context).unfocus();
+                      final summary = file.summary(DateTime.now());
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SummaryPage(summary),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  if (file.candidate case final car?) ...[
+                    Text(
+                      'Fiche candidate · ${car.make} ${car.name} · ${car.edition.label}',
+                    ),
+                    TextButton(
+                      onPressed: () => setState(() => file.candidate = null),
+                      child: const Text('Retirer la fiche'),
+                    ),
+                  ] else if (widget.candidates.isEmpty)
+                    const Text(
+                      'Version à confirmer. Pour associer une fiche, coche-la dans le catalogue puis reviens ici.',
+                    ),
+                  if (widget.candidates.isNotEmpty)
+                    OutlinedButton(
+                      onPressed: () => chooseCandidate(file),
+                      child: Text(
+                        file.candidate == null
+                            ? 'Associer une fiche'
+                            : 'Changer de fiche',
+                      ),
+                    ),
                   const SizedBox(height: 22),
                   Text(
                     'Déclaration à vérifier',
