@@ -14,6 +14,7 @@ base="/$slug/"
 if [[ "$slug" == *.github.io ]]; then base="/"; fi
 flutter --no-version-check build web --no-pub --release --base-href "$base" --no-web-resources-cdn --no-wasm-dry-run
 python3 -B tools/test_notices.py
+python3 -B tools/test_sample_sources.py
 python3 -B tools/test_candidate.py
 python3 -B tools/notices.py
 python3 -B tools/offline.py

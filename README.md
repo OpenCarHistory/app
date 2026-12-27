@@ -33,7 +33,7 @@ The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur)
 
 ## Coverage
 
-Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), March 2015 edition, [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence). 11 fields extracted and leading and trailing spaces removed, without deduplication. 20,880 rows, 20,819 distinct CNIT codes. A CNIT can correspond to several rows. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
+Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), March 2015 edition, [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). 11 fields extracted and leading and trailing spaces removed, without deduplication. 20,880 rows, 20,819 distinct CNIT codes. A CNIT can correspond to several rows. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
 
 No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Requests to access the site go through its host. No API key or AI service is needed.
 
@@ -72,7 +72,7 @@ Options to assess, depending on the rights and reliability of the sources
 | Part | Licence |
 |---|---|
 | Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`) |
-| ADEME data in `assets/ademe.json` | [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), with credit to ADEME. Not covered by the AGPL. |
+| ADEME data in `assets/ademe.json` | [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), with credit to ADEME. Not covered by the AGPL. |
 | Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
 
 Copyright (C) 2026 OpenCarHistory contributors. Anyone may use, change and redistribute the code under the AGPL, including commercially. Anyone who distributes it, modified or not, or lets people use a modified version over a network, must give them access to its source code under the same licence. The software comes without any warranty.

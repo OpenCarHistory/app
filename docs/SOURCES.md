@@ -1,22 +1,129 @@
 # Sources for preparing a purchase in France
 
-**Status on 24 December 2026 · partial study, issue [#1](https://github.com/OpenCarHistory/app/issues/1).**
-To compare types, the ADEME dataset of March 2015 is available. To check a specific car, you have to go back to the documents the seller agrees to show. No row in the catalogue can be used to find a registered keeper, certify a mileage or rule out an accident.
+**Checked on 27 December 2026, issue [#1](https://github.com/OpenCarHistory/app/issues/1).** To compare types, the ADEME dataset of March 2015 is available and may be redistributed with credit. To check a specific car, you have to go back to the documents the seller agrees to show. No open dataset gives the history of an individual car, and no row in the catalogue can be used to find a registered keeper, certify a mileage or rule out an accident.
 
-## What was checked
+In short:
 
-Offline check of the repository at revision `57a71cd` on 24 December 2026. The setup network did not allow the official portals to be viewed. The links are starting points for the review, not proof of access. The date the repository was checked does not apply to any remote page.
+- **Integrate** the ADEME archives only: March 2015 today, March 2014 next (#4).
+- **Only link** to HistoVec, RappelConso, Safety Gate and the manufacturers.
+- **Exclude** the SIV (the French vehicle registration system) and accident or registration statistics.
+- **Defer** ADEME Car Labelling and the European CO₂ data to #6, and any recall import to #20.
 
-| Criterion | ADEME · vehicles sold in France |
+## Licence of the ADEME archives
+
+The [dataset page](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) declares "Licence Ouverte / Open Licence" for the whole dataset, so for the March 2015 archive and for the editions from 2001 to 2014. Its link leads to [this PDF](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), dated October 2011, which describes itself as version 1.0. The [platform's API](https://www.data.gouv.fr/api/1/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/) confirms it with the code `fr-lo`. Version 2.0 has a separate code, `lov2`. **The applicable text is therefore Licence Ouverte 1.0, not 2.0.**
+
+| Question | What version 1.0 says |
 |---|---|
-| References | [data.gouv.fr dataset page](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) · [ZIP of edition 40](https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/20151015-121340/fic_etiq_edition_40-mars-2015.zip) · [converter](../tools/catalog.py) |
-| Scope and period | French catalogue of March 2015. A row describes an approved type. Neither a manufacturing range nor a registration date can be inferred from this edition. |
-| Access, frequency, cost | ZIP during explicit preparation, Windows-1252 CSV separated by semicolons according to the converter. Frozen snapshot, no synchronisation. Free local reading, with no key or application quota. Upstream frequency, availability and download quotas to be confirmed. |
-| Provenance | SHA-256 of the ZIP expected by the converter `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. ZIP not downloaded again. SHA-256 measured on [the JSON](../assets/ademe.json) `f390fb0b4ee60872915341a000a532ac32b6232c38476f72ab54b3343214043d`. |
-| Reuse | [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence) declared in the [README](../README.md). Keep the ADEME credit, edition, link and description of the transformations. On the dataset page, record the exact version, the conditions for transformation and redistribution and the required notices before any extension. No code licence follows from it. |
-| Decision | Keep the existing local dataset. Eleven strings per row, leading and trailing spaces removed. Keep every CNIT match and also compare TVV, fuel, power and gearbox. Never aggregate by commercial name. |
+| Transformation | Allowed: adapt, modify, extract and transform, including to create derived information |
+| Redistribution | Allowed: reproduce, publish, transmit and redistribute, including in a product or for commercial use, worldwide, free of charge and without a time limit |
+| Required notice | The source, with at least the producer's name, and the date of the last update. A link to the data can satisfy this if it really credits the source |
+| Prohibited | Suggesting that ADEME or another public body endorses the app, or misleading people about the content, source or date |
+| Guarantees | The producer guarantees that the data contains no third-party intellectual property. It does not guarantee the absence of errors or continued supply |
 
-### Risk measured on the full dataset
+Credit to keep with every copy of the data:
+
+> Source: ADEME, "Emissions de CO2 et de polluants des véhicules commercialisés en France", edition 40, March 2015, Licence Ouverte 1.0. Eleven fields extracted, leading and trailing spaces removed.
+
+Keep the link to the dataset page with it. Each record in the app already shows "ADEME · Mars 2015", "Licence Ouverte" and a link to that page. The file inside the archive is dated 31 March 2015 and was published on 15 October 2015. The page now shows an update on 15 December 2025, but the archive downloaded on 27 December 2026 still has the SHA-256 expected by the [converter](../tools/catalog.py), `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. The data has not changed, so the date to credit remains March 2015.
+
+This is a reading of the published terms, not legal advice. It gives no licence for the code.
+
+## Matrix by source
+
+"Checked" gives what was opened on 27 December 2026. Everything else is listed under [What could not be checked](#what-could-not-be-checked).
+
+### Coverage and matching key
+
+| Source | Territory and period | One row is | Matching key | Checked |
+|---|---|---|---|---|
+| ADEME · [March 2015 archive](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | France, cars on sale in March 2015 | An approved type | CNIT, TVV | Page, licence, file |
+| ADEME · [archives 2001 to 2014](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | France, one edition per year | An approved type | CNIT, TVV (2014) | Page, licence, 2014 file and dictionary |
+| ADEME · [Car Labelling](https://www.data.gouv.fr/datasets/ademe-car-labelling) | France, new cars currently on sale | A commercial version, 3,604 rows of which 2,309 are distinct | None. No CNIT, TVV or type-approval number | Page, file of 15 December 2026 |
+| European Environment Agency · [new-car CO₂ monitoring](https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b) | EU reporting countries, 2010 to 2025 (2025 provisional) | A new registration | Type-approval number, type, variant, version. No CNIT mentioned | Page only |
+| DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | France, declared from April 2021. Car notices dated from January 2018 | A recall notice, 1,870 for cars and motorcycles out of 19,571 | Make and model as free text, often an EU type-approval number. No CNIT | Page, dictionary, car notices |
+| European Commission · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | European single market | An alert | To be examined in #20 | Home page only |
+| Ministry of the Interior · [HistoVec](https://histovec.interieur.gouv.fr/histovec/acheteur) | France, cars in the SIV | One car | None for the app: only the holder of the registration certificate can create a report | Public pages, help and legal notice. No report opened |
+| Ministry of the Interior · SIV | France | One car and its keeper | Plate, VIN | Not opened |
+| UTAC-OTC · roadworthiness inspections | France | One inspection | Plate, VIN | Not opened. No individual dataset found on data.gouv.fr |
+| DGCCRF · [inspection prices](https://www.data.gouv.fr/datasets/prix-des-controles-techniques) | France, since August 2020 | A price at a centre | None: no car | Page |
+| ONISR · [injury accidents](https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025) | France, 2005 to 2025 (list of vehicles from 2009) | An accident, a place, a vehicle or a person | CNIT in a separate list, deliberately not linked to the accident tables | Page, description, 2025 list of vehicles |
+| SDES · [registrations](https://www.data.gouv.fr/datasets/immatriculations-de-vehicules-routiers) and [fleet](https://www.data.gouv.fr/datasets/parc-de-vehicules-routiers) | France, 2010 to 2025 and 2011 to 2026 | A total by municipality | None | Pages |
+| Manufacturers · recall pages | Depends on the make | One car | VIN, entered on their site | Not opened |
+
+### Rights, cost and updates
+
+| Source | Licence | Redistribution | Cost and quota | Declared update frequency |
+|---|---|---|---|---|
+| ADEME archives, 2001 to 2015 | Licence Ouverte 1.0 | Yes, with credit and date | Free download, no key | Yearly, but no edition after 2015 |
+| ADEME Car Labelling | Licence Ouverte 2.0 | Yes, with credit and date | Free download, no key | Quarterly according to the description, twice a year according to the metadata |
+| European Environment Agency | [CC BY](https://www.eea.europa.eu/en/legal-notice) unless stated otherwise | Yes, with credit, without distorting the meaning. Third-party content excluded | Free of charge. Quota not found | Yearly, provisional then final |
+| RappelConso V2 | Licence Ouverte 2.0 | Yes, with credit and date | Free, no key. The API announced 50,000 calls a day | Continuous |
+| Safety Gate | Terms for the alerts not confirmed | Not established | Free viewing | Alerts sent daily by the authorities |
+| HistoVec | Site protected by copyright, no open licence for the reports | No. Links allowed, but do not embed its pages in another site | Free | A few days' delay according to the help pages |
+| SIV | No open data. Reuse under a licence from the ministry | No | Fee, according to [the ministry's guide](https://interieur.gouv.fr/content/download/131721/1046651/file/Guide-reutilisation-donnees-siv-MAJ-30.05-2022.pdf) of 2022, found by search and not opened | Not applicable |
+| UTAC-OTC inspections | Unknown | Not established | Unknown | Unknown |
+| Inspection prices | Licence Ouverte 2.0 | Yes, with credit and date | Free | Continuous |
+| ONISR injury accidents | Licence Ouverte 1.0 | Yes, with credit and date | Free download, no key | Yearly |
+| SDES statistics | Licence Ouverte 1.0 | Yes, with credit and date | Free download, no key | Yearly |
+| Manufacturers | Site by site | Not established | Not checked | Unknown |
+
+## Decision for each source
+
+| Source | Decision | Reason |
+|---|---|---|
+| ADEME March 2015 | **Integrated**, keep | Rights confirmed, frozen file, CNIT and TVV. Keep every CNIT match |
+| ADEME March 2014 | **Integrate** in #4, as a separate edition | Same licence and same keys. See [the notes below](#march-2014-archive-for-4) |
+| ADEME 2001 to 2013 | **Defer** | Same licence, but the files were not examined. Decide after #4 |
+| ADEME Car Labelling | **Defer** to #6, never merge with the archives | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
+| European Environment Agency | **Defer** to #6 | Rights are clear. Rows are registrations, so size and grouping must be measured, and the columns checked. A European type-approval number is not a CNIT |
+| RappelConso V2 | **Only link** for now, import decided in #20 | Rights are clear, but a name match is wrong most of the time (see below) and many notices contain VIN ranges, which must not enter the repository |
+| Safety Gate | **Only link** | Terms not confirmed. It overlaps RappelConso: every car notice there has an address ending in `/rapex` |
+| HistoVec | **Only link**, voluntary entry of the facts seen | Individual data shared by the seller. Never query, scrape or save a sharing link |
+| SIV | **Exclude** | Restricted, paid and personal data. No search for a person or a plate |
+| UTAC-OTC inspections | **Only link**, voluntary entry of the report | No open individual data found. HistoVec shows inspection results and mileage |
+| Inspection prices | **Exclude** | Says nothing about a car |
+| ONISR injury accidents | **Exclude** | Published apart from the accident tables to prevent identification. A match would describe a type, never the car being sold |
+| SDES statistics | **Exclude** | Totals by municipality. No link to a version or a car |
+| Manufacturers | **Only link**, after checking each address | The check needs the VIN, which the user enters on the make's site |
+
+## What is available for each type of data
+
+| Information | Open data | Provided by the seller | Restricted access | Unknown |
+|---|---|---|---|---|
+| Technical record | ADEME archives and Car Labelling, by type or version. Torque absent from both | Registration certificate, certificate of conformity, manufacturer's sheet | None needed | Exact options and trim. Torque and engine speeds without a document |
+| Licence plate | None | Registration certificate | SIV | Not needed by the app |
+| VIN | None for looking up a car. Some recall notices contain VIN ranges | Certificate and marking on the car, compared on site | SIV, manufacturers | Whether both match, until seen |
+| Roadworthiness inspection | Prices and centres only | Inspection report. HistoVec report | Inspection records behind HistoVec | Condition since the last inspection |
+| Mileage | None | Odometer, invoices, inspection reports, HistoVec report | Inspection records behind HistoVec | Mileage between two readings |
+| Changes of owner | Totals by municipality only | HistoVec report | SIV | Number of real owners. HistoVec distinguishes the owner from the certificate holder |
+| Accidents | Injury accident statistics, not attributable to a car | HistoVec report, expert assessment, repair invoices | SIV, insurers | Any accident without a supervised repair. A missing entry is never proof that no accident occurred |
+| Recalls | RappelConso notices, by model | Dated evidence of the work. HistoVec report, for campaigns with a serious risk only | Manufacturer, by VIN | Whether the campaign applies and whether the work was done |
+
+## Test on public samples
+
+Files downloaded on 27 December 2026 and compared with the bundled March 2015 catalogue. The tool downloads nothing and prints only totals.
+
+| Comparison | Result | Conclusion |
+|---|---|---|
+| CNIT, March 2014 with March 2015 | 3,914 shared codes. The name differs for 443, power for 17, CO₂ for 14 and consumption for 5. TVV, fuel and masses are identical | The code is stable enough to group candidates, but each edition must keep its own values |
+| CNIT, vehicles in 2025 injury accidents with March 2015 | 705 shared codes for 1,913 vehicles. 310 codes cover several vehicles, up to 30 | Every match would be **false** if presented as the history of a car. A CNIT describes a type |
+| Make and first word of the name, RappelConso car notices with March 2015 | 1,098 matches out of 1,870 notices. For 932 of them (85%), the production years written in the notice do not include 2015. 13 give no year | A name alone mostly finds other generations. The remaining 153 are only leads |
+| Personal identifiers in RappelConso | 156 car notices contain a string with the shape of a VIN, most often two, as the bounds of a range | Remove them before any import, test or log |
+
+The catalogue year does not date the manufacture of a car. These figures measure how ambiguous a key is, not the share of cars recalled or involved in accidents.
+
+To reproduce, download the three files, then run the tool from the root:
+
+- [March 2014 archive](https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/da84abee-6038-43ea-b316-cdaea2514f66/20140707-092807/carlab-mars-2014-complete.zip), SHA-256 `fe1c117af6816c49312970ded63d4351d768eaab2e1e114cd3105d6b1f0d4402`
+- [vehicles in 2025 injury accidents](https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/20261201-155531/2025.csv), SHA-256 `78d8731da12898cd27c6552669153e110f1684f1a0a0aec668b2d7aa2ca20ec0`
+- [RappelConso car notices](https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/exports/json?where=sous_categorie_produit%3D%22automobiles%2C%20motos%2C%20scooters%22). They change daily, so the totals will too. Keep this file out of the repository, because of the VIN ranges.
+
+```bash
+python3 -B tools/sample_sources.py --ademe-2014 carlab-mars-2014-complete.zip --accidents 2025.csv --recalls recalls.json
+```
+
+### Ambiguity inside March 2015
 
 Out of 20,880 rows, 20,819 distinct CNIT codes. **61 CNIT codes each have two rows**. For 57 pairs the fuel code changes, for 4 the TVV changes. The commercial name is identical in each of the 61 pairs. Even adding this name to the CNIT, 61 rows would be lost by keeping only one result per key. The fact that CNIT, TVV and fuel distinguish the rows here guarantees nothing about another dataset.
 
@@ -48,28 +155,12 @@ print(sum(not (r[4] or r[7] or r[8]) for r in rows))
 PY
 ```
 
-## Register of options to check at the source
+## March 2014 archive, for #4
 
-For **every row** below, the remote viewing date, exact period, update frequency, licence, rights to download, transform and redistribute, price and quotas remain **unverified**. No import, automatic call or right to republish is assumed. Territories, formats and keys are targets to check. For each dataset, complete these fields on the exact resource, including any exceptions and withdrawal dates. For a manual journey, record the viewing conditions and keep no document.
-
-| Provider or service to examine | Target territory, period and granularity | Access, format and keys to check | Proposed decision and risk |
-|---|---|---|---|
-| ADEME · [archives](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | France, 2014 edition to be identified, type | Record the dataset URL, edition date, file, encoding, CNIT and TVV columns, units and cycle | Check before #4. The 2015 checksum and licence do not validate 2014. |
-| ADEME · [Car Labelling](https://carlabelling.ademe.fr/) and [data portal](https://data.ademe.fr/) | France, more recent catalogues, version | Distinguish viewing from a documented export. Look for a dictionary, stable identifier, CNIT, TVV, fuel, gearbox, hybrid power and cycle | Defer to #6. Check whether torque and engine speeds are really available. Do not compare NEDC and WLTP directly. |
-| European Environment Agency · [catalogue](https://www.eea.europa.eu/en/datahub) | Europe, CO₂ monitoring of new cars by year and country, look for France | Find the final dataset and format, type, variant, version, country and cycle. Discard any individual data | Study for #6. A statistical registration demonstrates neither trim level nor history. Do not assume that a European identifier is equivalent to the CNIT. |
-| Ministry of the Interior · [HistoVec for buyers](https://histovec.interieur.gouv.fr/histovec/acheteur) · [Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/R68264) | France, individual car, events visible when viewed | Voluntary sharing by the seller. Check the sections, dates, scope of accidents and limits of the history in the public notice | Link, then voluntary entry of only the facts observed. Never scrape or save a sharing link. A registered-keeper event does not give a count of owners. |
-| Ministry of the Interior · [France Titres, registration](https://immatriculation.ants.gouv.fr/) · [CNIL](https://www.cnil.fr/) | France, SIV (vehicle registration system), individual administrative record | Look for the processing notice, authorised recipients and access conditions. Exclude plate and VIN from requests | Exclude SIV queries. Ask the seller only for the technical fields needed. No search for a person. |
-| [Service Public, roadworthiness inspection](https://www.service-public.gouv.fr/particuliers/vosdroits/F2878) · [UTAC-OTC](https://www.utac-otc.com/) | France, passenger car, dated inspection | Distinguish regulatory information, statistics and the report shown by the seller. Check the result, unit, date and re-inspection | Information link and voluntary entry of the report. "CT passé" (inspection passed) remains to be verified. No diagnosis from a statistic. |
-| DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | France, notices and revisions, automotive category to be isolated | Examine the formats offered, campaign reference, make, model, batches, manufacturing and sale dates | Defer the import to #20. A model with the same name or a sales period is not enough. |
-| European Commission · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | Europe, alerts by product and country | Check the export, alert identifier, manufacturer references, countries concerned, production dates, corrections and withdrawals | Study the overlap with RappelConso. Two notices may describe a single campaign. Do not count two repairs. |
-| Manufacturers · [Renault France](https://www.renault.fr/) and [Peugeot France](https://www.peugeot.fr/) | French market, model and campaign, specific vehicle to be confirmed | Look for the "campagnes de rappel" (recall campaigns) page by make and its scope, or the dealer network procedure. Check the data required and how to interpret the result | Simple link after validating the domain and procedure. The user makes the check outside the app. No prefilled VIN. Ask for evidence of the work. |
-| Manufacturer · technical sheet or certificate of conformity shown by the seller | Exact market, variant and period | Check the document version, TVV, engine code, gearbox, unit and engine speed. Record the page viewed | Voluntary entry. No copy of a commercial catalogue. A brochure may cover several engines. |
-
-### Accident statistics, outside individual history
-
-| Provider to consult | Scope and access to check | Decision |
-|---|---|---|
-| ONISR · [national road safety observatory](https://www.onisr.securite-routiere.gouv.fr/) · look for the BAAC files | France, yearly series, accidents involving injury, files and definitions to be checked. Same pending documentary and legal status as above. | Exclude from the file. A statistical accident key, place, model or date allows no attribution to an individual car. No cross-referencing with the seller's documents. |
+- **File** · `mars-2014-complete.csv`, dated 19 June 2014, published on 7 July 2014. Windows-1252, semicolons, decimal commas. 55,044 rows, 54,982 distinct CNIT codes, 62 of them on two rows, and 7 exact repeats.
+- **Columns** · The [dictionary](https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/e4ed13fe-a8c3-41fb-b9a6-73f73da6dc2b/20140707-092807/carlab-annuaire-variable.xlsx) describes the 2014 names, which differ from 2015. `lib_mrq` replaces `lib_mrq_doss`, `cod_cbr` replaces `energ` and `co2` replaces `co2_mixte`. The other eight fields keep their names. The last four columns are empty and unnamed.
+- **Error in the dictionary** · The descriptions of `conso_exurb` and `conso_mixte` are swapped. In the data, `conso_mixte` lies between the urban and extra-urban values in 54,959 of the 55,001 complete rows. Trust the column names.
+- **Values** · Decimals carry rounding noise, such as `11,30000019` for 11.3. Combined consumption and CO₂ are missing on the same 34 electric rows. Makes are not spelled as in 2015 (`ALFA-ROMEO`, `ALFA ROMEO`). A few accented characters are damaged in the source, and `date_maj` is empty on 51,797 rows.
 
 ## Which evidence should you ask for?
 
@@ -103,8 +194,17 @@ For **every row** below, the remote viewing date, exact period, update frequency
 4. For recalls, take the first ten automotive notices by sorted reference from each authorised dataset. Manually check the reference, version, country and manufacturing window. Include synthetic counter-examples of a model with the same name, manufacture outside the period, an unknown date, a translated duplicate and a withdrawn notice. A result remains a lead to check with the make.
 5. For individual procedures, use only public notices and fictional offline records. Test a missing document, an ambiguous result and two contradictory readings. Never submit a plate, VIN or document to a portal for testing. Publish only aggregated findings and limits.
 
-## Three recommended integrations
+## What could not be checked
 
-1. **HistoVec request and latest inspection report** — Helps the buyer immediately without exact identification. Local text and official link after checking, high feasibility, no application cost. Whether documents are shared and legible remains uncertain.
-2. **Dated manual inspection readings** — Compare odometer readings and prepare the questions. Medium feasibility, free local calculation, with handling of corrections, units and uncertain dates. No PDF extraction needed.
-3. **Second ADEME edition** — Broadens the searchable variants. Feasibility depends on the review of the 2014 dataset, its rights and its mobile size. Static import with no paid service, only if these checks succeed. Preserve ambiguities between editions.
+- **Légifrance and EUR-Lex** refused automated reading. The conditions of access to the SIV and the Commission's reuse decision were not read at the source.
+- **Safety Gate** · The home page opens, but its legal notice is on a site blocked by the network settings. The Commission's [general notice](https://commission.europa.eu/legal-notice_en) announces CC BY 4.0 according to search results. Its application to the alerts, their history and their corrections remain for #20.
+- **RappelConso website** · It refuses automated reading. The open dataset was read instead. No field reports a withdrawal or correction, and the version number is 0 on every car notice.
+- **European Environment Agency** · The table definition is on another site that was not opened. Columns, size, engine power and the share of French rows remain for #6.
+- **UTAC-OTC, Service Public, CNIL, France Titres and the manufacturers** · Not opened. No address has been validated for a new link in the app.
+- **ADEME editions from 2001 to 2013** · Only their page and licence were checked.
+
+## Recommended next steps
+
+1. **March 2014 edition (#4)** · Rights, file and columns are now documented. Static import, separate from March 2015.
+2. **Recalls (#20)** · Start from RappelConso alone, since the `/rapex` addresses suggest that its car notices come from the European system. Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
+3. **Recent catalogues (#6)** · Compare Car Labelling with the European data. Neither can be joined to the archives by CNIT.
