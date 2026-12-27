@@ -102,10 +102,10 @@ This table lists the options selected and the validations still needed. Before i
 
 | Resource | Intended use | Initial decision |
 |---|---|---|
-| [ADEME, vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | Versions, specifications, emissions | March 2015 integrated under the [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence). Check every other edition separately |
+| [ADEME, vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | Versions, specifications, emissions | March 2015 integrated under the [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). Check every other edition separately |
 | [HistoVec](https://histovec.interieur.gouv.fr/histovec/acheteur) and [Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/R68264) | Voluntary sharing and reading of administrative information | Official link and entry by the buyer. Accidents subject to supervised repair do not cover all accidents |
-| [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | Potential French recall campaigns | Assess the automotive data, its identifiers and the reuse conditions before import |
-| [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | Candidate European alerts | Assess overlap, manufacturing dates and redistribution rights |
+| [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | Potential French recall campaigns | Licence Ouverte 2.0. Link only until #20: a name match is mostly wrong and notices contain VIN ranges |
+| [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | Candidate European alerts | Link only. It overlaps RappelConso, and its redistribution terms are not confirmed |
 | Manufacturer's official portal | Individual campaign check | Verified, explicit link with no prefilled identifier |
 
 If the licence of a dataset or the quality of a match remains uncertain, suspend its integration. A publicly viewable portal does not imply that its data may be redistributed. Citing a source does not validate its coverage.
