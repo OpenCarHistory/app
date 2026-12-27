@@ -1,0 +1,48 @@
+name: Bug
+description: Something in the app, the scripts or the documentation does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Write it in English and use made-up examples only.
+        For a security problem or a possible leak of personal data, stop here and follow the [security policy](https://github.com/OpenCarHistory/app/blob/main/SECURITY.md).
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a freshly loaded page. Quote French labels as they appear on screen.
+      placeholder: |
+        1. Open "Mes dossiers".
+        2. Enter a made-up mileage of 123456 km.
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the exact error message, without any personal data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      description: Add the screen size if the problem is visual, and the commit if you built the app yourself.
+      placeholder: Android 16, Chrome 156, 360 x 800
+    validations:
+      required: true
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: No personal data
+      options:
+        - label: This issue contains no real VIN, licence plate, sharing link, invoice, inspection report or other personal document, in the text or in a screenshot.
+          required: true

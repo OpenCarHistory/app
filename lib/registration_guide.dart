@@ -12,7 +12,7 @@ String versionQuestion(Car left, Car right) {
   final a = normalize(left.tvv).replaceAll(' ', '');
   final b = normalize(right.tvv).replaceAll(' ', '');
   if (distinct(a, b)) {
-    return 'Demande au vendeur le type, la variante et la version. Relis les caractères qui diffèrent entre les deux fiches.';
+    return 'Demande au vendeur le type, la variante et la version, case D.2. Relis les caractères qui diffèrent entre les deux fiches.';
   }
   final fuels = [
     for (final car in [left, right])
@@ -30,10 +30,10 @@ String versionQuestion(Car left, Car right) {
         : '$caution Cet ordre ne suffit pas pour choisir une version.';
   }
   if (differentPower) {
-    return 'Demande la puissance en kW et compare-la aux deux fiches. Attention aux hybrides, la valeur peut concerner un seul moteur.';
+    return 'Demande la puissance en kW, case P.2, et compare-la aux deux fiches. Attention aux hybrides, la valeur peut concerner un seul moteur.';
   }
   if (bothKnown && !sameCodes) {
-    return 'Demande quelle énergie utilise le véhicule. Vérifie les codes inconnus avec le constructeur.';
+    return 'Demande quelle énergie utilise le véhicule, case P.3. Vérifie les codes inconnus avec le constructeur.';
   }
   if (distinct(left.tvv, right.tvv) && a == b) {
     return 'Une différence de présentation du type, de la variante ou de la version ne prouve pas une différence mécanique.';
@@ -59,6 +59,79 @@ class RegistrationGuideButton extends StatelessWidget {
       );
     },
   );
+}
+
+/// The certificate fields that match a catalogue column, worded as in annex III
+/// of the order of 9 February 2009 (see docs/RECHERCHE.md). The values are
+/// fictional and the layout is simplified on purpose.
+const registrationFields = [
+  (code: 'D.1', label: 'Marque', example: 'MARQUE-EXEMPLE'),
+  (
+    code: 'D.2',
+    label: 'Type, variante et version',
+    example: 'TYPE/VARIANTE/VERSION',
+  ),
+  (
+    code: 'D.2.1',
+    label: 'Code national d’identification du type (CNIT)',
+    example: 'CNIT-EXEMPLE',
+  ),
+  (code: 'D.3', label: 'Dénomination commerciale', example: 'MODELE-EXEMPLE'),
+  (code: 'P.2', label: 'Puissance nette maximale en kW', example: '00'),
+  (code: 'P.3', label: 'Type de carburant ou source d’énergie', example: 'XX'),
+];
+
+class RegistrationDiagram extends StatelessWidget {
+  const RegistrationDiagram({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    const bold = TextStyle(fontWeight: FontWeight.bold);
+    // Each box carries its own legend, so nothing depends on colour, position
+    // or a separate list, and a screen reader announces it in one go.
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.secondaryContainer,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: colors.onSecondaryContainer),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Exemple fictif et simplifié', style: bold),
+            for (final field in registrationFields)
+              MergeSemantics(
+                child: Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: colors.onSecondaryContainer,
+                      width: field.code == 'D.2.1' ? 3 : 1,
+                    ),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${field.code} · ${field.label}'),
+                      Text(field.example, style: bold),
+                      if (field.code == 'D.2.1')
+                        const Text('À demander en premier'),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _RegistrationGuide extends StatelessWidget {
@@ -88,31 +161,10 @@ class _RegistrationGuide extends StatelessWidget {
             'Demande seulement le code D.2.1 au vendeur. Pas besoin de photo du certificat, de nom, d’adresse ou de VIN.',
           ),
           const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.secondaryContainer,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: DefaultTextStyle.merge(
-              style: TextStyle(color: theme.colorScheme.onSecondaryContainer),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Exemple fictif',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  Divider(),
-                  Text('D.2.1 · CNIT'),
-                  Text(
-                    'TYPE-EXEMPLE',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
+          const RegistrationDiagram(),
+          const SizedBox(height: 12),
+          const Text(
+            'Les autres cases servent seulement si le comparatif te les demande. Si une case est vide ou absente, garde la version à confirmer.',
           ),
           const SizedBox(height: 12),
           const Text(

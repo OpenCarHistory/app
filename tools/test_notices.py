@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from notices import MARKER, SEPARATOR, runtime_packages, supplement, verify_packages
+from notices import MARKER, SEPARATOR, check_notices, runtime_packages, supplement, verify_packages
 
 
 class NoticeTests(unittest.TestCase):
@@ -23,6 +23,15 @@ class NoticeTests(unittest.TestCase):
             verify_packages("moteur\nautre\n\ntexte A\ntiers\n\ntexte B", paths, paths)
             with self.assertRaises(ValueError):
                 verify_packages("texte A", paths, paths)
+
+    def test_project(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "LICENSE").write_text("Licence du projet")
+            graph = {"roots": ["app"], "packages": [{"name": "app", "dependencies": []}]}
+            check_notices("app\n\nLicence du projet", graph, {"app": root})
+            with self.assertRaises(ValueError):
+                check_notices("Mentions des composants", graph, {"app": root})
 
     def test_fonts(self):
         with TemporaryDirectory() as folder:

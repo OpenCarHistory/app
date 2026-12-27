@@ -15,9 +15,9 @@ void main() {
         versionQuestion(car, readCar([...sample]..[index] = value));
 
     expect(question(2, 'XYZ'), contains('D.2.1'));
-    expect(question(10, 'VarianteY'), contains('la variante'));
-    expect(question(4, '110'), contains('kW'));
-    expect(question(3, 'ES'), contains('quelle énergie'));
+    expect(question(10, 'VarianteY'), contains('case D.2.'));
+    expect(question(4, '110'), contains('en kW, case P.2'));
+    expect(question(3, 'ES'), contains('case P.3'));
     for (final (field, value) in [
       (2, 'A BC'),
       (10, ''),
@@ -90,10 +90,31 @@ void main() {
         ),
         findsNothing,
       );
-      await tester.ensureVisible(find.text('D.2.1 · CNIT'));
-      await tester.pumpAndSettle();
-      expect(find.bySemanticsLabel('D.2.1 · CNIT'), findsOneWidget);
-      expect(find.text('TYPE-EXEMPLE'), findsOneWidget);
+      expect(registrationFields.map((field) => field.code), [
+        'D.1',
+        'D.2',
+        'D.2.1',
+        'D.3',
+        'P.2',
+        'P.3',
+      ]);
+      for (final field in registrationFields) {
+        final legend = find.text('${field.code} · ${field.label}');
+        await tester.ensureVisible(legend);
+        await tester.pumpAndSettle();
+        final box = tester.getRect(legend);
+        expect(box.left, greaterThanOrEqualTo(0));
+        expect(box.right, lessThanOrEqualTo(320));
+        // Code, meaning and example are announced together.
+        expect(
+          tester.getSemantics(legend).label,
+          [
+            '${field.code} · ${field.label}',
+            field.example,
+            if (field.code == 'D.2.1') 'À demander en premier',
+          ].join('\n'),
+        );
+      }
       final close = find.text('Fermer le guide');
       await tester.ensureVisible(close);
       await tester.pumpAndSettle();
