@@ -29,11 +29,11 @@ Switching files or returning to the catalogue keeps the input in memory. A full 
 
 "Demander les documents" (ask for the documents) opens an editable draft, even without an identified model. The text asks for HistoVec, the latest roadworthiness inspection and service documents. Copying requires a deliberate action. If it fails, select the text and copy it manually. Closing the page deletes the draft from the app. A copy already made stays in the device's clipboard.
 
-The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur) opens on request without carrying over the values entered. Do not paste a sharing link into the app. A missing report leaves the history to be verified, and a report you have viewed may be incomplete.
+The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur) opens on request without carrying over the values entered. Do not paste a sharing link into the app. Only the holder of the registration certificate can create the report, and some vehicles are not covered, so a missing report proves nothing. A report you have viewed may be incomplete. HistoVec lists accidents that went through the supervised repair procedure, without the repair details. Other accidents may not appear. Address and wording checked against the official [buyer page](https://histovec.interieur.gouv.fr/histovec/acheteur) and [help pages](https://histovec.interieur.gouv.fr/histovec/faq) on 27 December 2026.
 
 ## Coverage
 
-Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), March 2015 edition, [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence). 11 fields extracted and leading and trailing spaces removed, without deduplication. 20,880 rows, 20,819 distinct CNIT codes. A CNIT can correspond to several rows. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
+Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), March 2015 edition, [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). 11 fields extracted and leading and trailing spaces removed, without deduplication. 20,880 rows, 20,819 distinct CNIT codes. A CNIT can correspond to several rows. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
 
 No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Requests to access the site go through its host. No API key or AI service is needed.
 
@@ -72,7 +72,7 @@ Options to assess, depending on the rights and reliability of the sources
 | Part | Licence |
 |---|---|
 | Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`) |
-| ADEME data in `assets/ademe.json` | [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), with credit to ADEME. Not covered by the AGPL. |
+| ADEME data in `assets/ademe.json` | [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), with credit to ADEME. Not covered by the AGPL. |
 | Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
 
 In the app, "Licence et code source" (licence and source code), at the bottom of the home screen, names the licence, states that there is no warranty and links to this repository. The full licence text and the notices of the components are read from the build, so they stay available offline.

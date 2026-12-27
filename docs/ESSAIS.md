@@ -31,6 +31,6 @@ Close the private session and stop the server if it is still running. A PDF you 
 
 ## Sources and limits
 
-ADEME France catalogue, March 2015 edition, eleven fields extracted and leading and trailing spaces removed. [Dataset page](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) and [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence) as stated by the repository. This dataset provides no individual history. Transcriptions are manual. No conclusion about mechanical condition or the legal validity of the inspection.
+ADEME France catalogue, March 2015 edition, eleven fields extracted and leading and trailing spaces removed. [Dataset page](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) and [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence), confirmed on the dataset page on 27 December 2026. This dataset provides no individual history. Transcriptions are manual. No conclusion about mechanical condition or the legal validity of the inspection.
 
 Third-party component notices are in `app/assets/NOTICES`. The code licence is still to be decided separately. This copy is intended for private acceptance testing.

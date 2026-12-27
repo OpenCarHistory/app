@@ -15,6 +15,8 @@ Provisional desk assessment for issues #20 to #22, following on from the [source
 | DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | Confirm the rights applying to the data and texts, the editions available, the update frequency and the handling of corrected or withdrawn notices. Measure the presence of cars, manufacturer references, variants and manufacturing dates distinct from sale dates. | [Manual viewing in France](https://rappel.conso.gouv.fr/) only. Import suspended. |
 | European Commission · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | Check the conditions for the export and translations, the history, frequency, corrections and withdrawals. Record the country, alert reference, manufacturer reference, vehicle, production period and any French duplicates. | Manual viewing only. Coverage of the French market to be established for each notice. Import suspended. |
 
+**Update of 27 December 2026.** RappelConso V2 is published under Licence Ouverte 2.0 and updated continuously. Its car notices give production dates as free text, no sale dates, and often VIN ranges. The [measurements](SOURCES.md#test-on-public-samples) show that a name match is mostly wrong. The decision above stays in force until #20.
+
 ## Conditions for future matching
 
 1. First check the provenance and currency of the dataset. A withdrawn publication, an unknown update date or a missed update cycle requires referring the user to the up-to-date source. Never present an outdated dataset as the current state.
