@@ -45,7 +45,7 @@ python3 -B tools/check_install.py
 python3 -B tools/check_offline.py
 ```
 
-The [Pages workflow](../.github/workflows/pages.yml) checks PRs. An update to `main` or a manual run on `main` can publish after the checks. Authorisation must therefore come before integration on that branch. Do not use the repository initialisation script for a release.
+The [Pages workflow](../.github/workflows/pages.yml) checks PRs and every update to `main` without publishing. Only a [manual run on `main`](SETUP.md#publishing) publishes, once the checks pass. It publishes the head of `main`, so check that this is the approved commit and get the authorisation before starting it. Do not use the repository initialisation script for a release.
 
 ## Preparing a private acceptance copy
 
@@ -67,7 +67,7 @@ On Linux, compare the result of `sha256sum path/to/archive.zip` with the checksu
 1. Start from the head of `main` on a dedicated fix branch. In a PR, revert the faulty changes in reverse order, preserve independent fixes and compare the result with the last valid commit. Restore compatible resources, catalogue and lock file together. No forced branch move and no reuse of an old build directory.
 2. **If the target has offline mode**, rebuild and regenerate the worker with the restored resources. Keep the same path and scope. Check that the checksums match the restored contents. A device without a network keeps its edition until the next successful update.
 3. **If the target predates offline mode**, simply removing the script may leave an active copy. In the rescue PR, include [the retirement script](../tools/retire_worker.js) as `web/och-worker.js` in place of the generator. After compilation, check that `build/web/och-worker.js` is identical to it and served as JavaScript without a redirect at the old address. Keep this response for devices that come back online late. The script waits for clients to close, deletes only the caches in this scope and unregisters itself. It stays outside the normal build.
-4. Check the rescue PR and replay the scenarios that apply to the target. Get the maintainer's approval before any integration. After an authorised deployment, repeat the server and browser checks, including with a profile that has the withdrawn edition. Without offline mode, wait for the worker to disappear, then for an online opening.
+4. Check the rescue PR and replay the scenarios that apply to the target. Get the maintainer's approval before any integration. Merging does not change the site: once `main` is ready, [start the workflow by hand](SETUP.md#publishing). After this authorised deployment, repeat the server and browser checks, including with a profile that has the withdrawn edition. Without offline mode, wait for the worker to disappear, then for an online opening.
 5. If an old copy persists, finish the visit, then use "Hors ligne" (offline) → "Supprimer la copie publique" (delete the public copy), confirm, close every window and reopen online. Check the installed icon separately. Avoid clearing all of the origin's data, which may affect other applications.
 
 [The local simulation](../tools/check_offline.py) uses two public pages distinguished by a marker and their checksums. It exercises A → B → A, then retirement with two tabs. It reproduces neither the Pages network nor a real deployment of an old version.
