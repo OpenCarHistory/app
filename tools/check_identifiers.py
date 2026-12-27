@@ -1,4 +1,4 @@
-"""Recette Chromium sur le build local avec deux paires fictives, sans trace."""
+"""Chromium acceptance test on the local build with two fictional pairs, without traces."""
 import os
 import shutil
 from pathlib import Path
@@ -30,34 +30,34 @@ def run(browser):
 
     def serve(route):
         req = route.request
-        inspect([req.url, req.headers, req.post_data], "requête")
+        inspect([req.url, req.headers, req.post_data], "request")
         url = urlsplit(req.url)
         path = (ROOT / (unquote(url.path[5:]) or "index.html")).resolve()
         if (loaded or req.method != "GET" or not req.url.startswith(HOME)
                 or url.query or not path.is_relative_to(ROOT) or not path.is_file()):
-            violations.add("requête inattendue")
+            violations.add("unexpected request")
             route.abort()
             return
         route.fulfill(path=path)
 
     context.route("**/*", serve)
     context.on("console", lambda m: inspect(m.text, "console"))
-    context.on("weberror", lambda _: violations.add("erreur JavaScript"))
+    context.on("weberror", lambda _: violations.add("JavaScript error"))
     page.on("websocket", lambda _: violations.add("WebSocket"))
-    page.on("download", lambda _: violations.add("téléchargement"))
-    page.on("popup", lambda _: violations.add("fenêtre externe"))
+    page.on("download", lambda _: violations.add("download"))
+    page.on("popup", lambda _: violations.add("external window"))
     page.on("framenavigated", lambda frame: inspect(frame.url, "navigation"))
     session = context.new_cdp_session(page)
 
     def check():
-        inspect(session.send("Page.getNavigationHistory"), "historique")
+        inspect(session.send("Page.getNavigationHistory"), "history")
         inspect(page.evaluate("[location.href, history.state, document.title]"), "URL")
         stored = page.evaluate("""async () => localStorage.length || sessionStorage.length
             || (await indexedDB.databases()).length || (await caches.keys()).length""")
         if stored or context.cookies():
-            violations.add("stockage")
+            violations.add("storage")
         if violations:
-            raise RuntimeError("Échec · " + ", ".join(sorted(violations)))
+            raise RuntimeError("Failed · " + ", ".join(sorted(violations)))
 
     def click(name):
         page.get_by_role("button", name=name, exact=True).first.click()
@@ -72,8 +72,8 @@ def run(browser):
         for i, value in enumerate((first, second), 1):
             field = page.get_by_label("Document " + str(i), exact=True).first
             field.click()
-            # Le focus DOM précède parfois le raccordement du champ à Flutter.
-            # Attendre la configuration du clavier avant de simuler un collage.
+            # DOM focus sometimes comes before the field is connected to Flutter.
+            # Wait for the keyboard configuration before simulating a paste.
             page.wait_for_function("""el => el === document.activeElement
                 && el.type === 'password' && el.getAttribute('autocapitalize') === 'off'""",
                 arg=field.element_handle())
@@ -81,9 +81,9 @@ def run(browser):
             check()
         click("Comparer")
         page.get_by_text(kind + " · " + expected, exact=False).first.wait_for()
-        inspect(page.locator("body").aria_snapshot(), "résultat")
+        inspect(page.locator("body").aria_snapshot(), "result")
         inspect(page.evaluate("Array.from(document.querySelectorAll('input,textarea'), e => e.value)"),
-                "champ résiduel")
+                "leftover field")
         check()
         click("Retirer le résultat · " + kind)
         page.get_by_text(kind + " · " + expected, exact=False).first.wait_for(state="detached")
@@ -99,6 +99,6 @@ if __name__ == "__main__":
         )
         try:
             run(browser)
-            print("Comparaisons locales et retrait des résultats vérifiés.")
+            print("Local comparisons and removal of results verified.")
         finally:
             browser.close()

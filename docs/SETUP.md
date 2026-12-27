@@ -1,46 +1,46 @@
-# Démarrage sur GitHub Free
+# Getting started on GitHub Free
 
-## Option 1 · Dépôt neuf avec GitHub CLI
+## Option 1 · New repository with GitHub CLI
 
-Sur Mac avec Homebrew, installer GitHub CLI si nécessaire avec `brew install gh`. Ouvrir un terminal dans le dossier décompressé, en dehors de tout dépôt. Remplacer COMPTE par le pseudo GitHub personnel. Le script crée un dépôt **public** et tente d’activer Pages. Il ne faut pas créer de dépôt au préalable.
+On a Mac with Homebrew, install GitHub CLI if necessary with `brew install gh`. Open a terminal in the unpacked folder, outside any repository. Replace ACCOUNT with your personal GitHub username. The script creates a **public** repository and tries to enable Pages. Do not create a repository beforehand.
 
 ```bash
 gh auth login --hostname github.com --web --git-protocol https --scopes workflow
-bash tools/publish.sh COMPTE opencarhistory
+bash tools/publish.sh ACCOUNT opencarhistory
 ```
 
-Le script refuse un compte différent ou un dépôt déjà existant. Il versionne uniquement les fichiers du projet prévus dans l’archive. La commande de connexion est inutile si le compte actif est déjà autorisé à publier des workflows. En cas d’échec après création du dépôt, ne pas relancer le script depuis zéro. Vérifier `git status`, `git remote -v` et la page du dépôt. Si seul le push manque, lancer `gh auth setup-git` puis `git push -u origin main`.
+The script refuses a different account or a repository that already exists. It versions only the project files provided for in the archive. The login command is unnecessary if the active account is already allowed to publish workflows. If something fails after the repository is created, do not rerun the script from scratch. Check `git status`, `git remote -v` and the repository page. If only the push is missing, run `gh auth setup-git`, then `git push -u origin main`.
 
-## Option 2 · Dépôt créé sur le site
+## Option 2 · Repository created on the site
 
-Sur [GitHub](https://github.com/new), choisir le propriétaire et créer un dépôt public vide nommé opencarhistory ou app. Ne pas initialiser de README, de .gitignore ni de licence. Décompresser l’archive puis ouvrir le terminal à la racine contenant pubspec.yaml. Avec un Git authentifié et autorisé à publier des workflows, remplacer PROPRIETAIRE et DEPOT dans la commande suivante.
+On [GitHub](https://github.com/new), choose the owner and create an empty public repository named opencarhistory or app. Do not initialise a README, .gitignore or licence. Unpack the archive, then open the terminal at the root containing pubspec.yaml. With Git authenticated and allowed to publish workflows, replace OWNER and REPOSITORY in the following command.
 
 ```bash
 git init -b main
 git add .github .gitignore AGENTS.md README.md assets docs lib pubspec.yaml pubspec.lock test tools web
-git commit -m "Initialiser le comparateur Flutter et les données ADEME"
-git remote add origin https://github.com/PROPRIETAIRE/DEPOT.git
+git commit -m "Initialise the Flutter comparison tool and ADEME data"
+git remote add origin https://github.com/OWNER/REPOSITORY.git
 git push -u origin main
 ```
 
-Si le dépôt est déjà initialisé, le cloner d’abord. Comparer les fichiers existants avant d’ajouter le projet, y compris .github et .gitignore. Ne jamais forcer un push.
+If the repository is already initialised, clone it first. Compare the existing files before adding the project, including .github and .gitignore. Never force a push.
 
-## Publication
+## Publishing
 
-Dans Settings → Pages, vérifier la source GitHub Actions. Si le premier déploiement a précédé ce réglage, ouvrir Actions → Vérification et Pages → Run workflow → main. Les pull requests vérifient le code sans publier. Seule la branche main déclenche la mise en ligne. L’adresse prévue est https://PROPRIETAIRE.github.io/DEPOT/ une fois le déploiement réussi. Le nom du dépôt détermine automatiquement le chemin de base du build. Ni serveur permanent, ni carte bancaire, ni domaine personnalisé requis.
+In Settings → Pages, check that the source is GitHub Actions. If the first deployment came before this setting, open Actions → Vérification et Pages → Run workflow → main. Pull requests check the code without publishing. Only the main branch triggers publication. The expected address is https://OWNER.github.io/REPOSITORY/ once the deployment succeeds. The repository name automatically determines the build's base path. No permanent server, bank card or custom domain is required.
 
 ## Codex Cloud
 
-Dans [les paramètres GitHub du connecteur](https://github.com/apps/chatgpt-codex-connector/installations/select_target), choisir le compte, conserver les autres dépôts déjà autorisés et ajouter uniquement ce nouveau dépôt. Ne placer aucun jeton dans le code ou le chat.
+In the [connector's GitHub settings](https://github.com/apps/chatgpt-codex-connector/installations/select_target), choose the account, keep the other repositories already authorised and add only this new repository. Put no token in the code or the chat.
 
-Sur le Web ou dans l’application de bureau, ouvrir Codex, choisir Cloud puis Create environment. Nom suggéré OpenCarHistory. Choisir le dépôt et donner cette instruction à l’assistant de configuration.
+On the Web or in the desktop app, open Codex, choose Cloud, then Create environment. Suggested name: OpenCarHistory. Choose the repository and give the setup assistant this instruction.
 
-> Utilise Linux x86_64 et le dépôt sélectionné sur main. Lis AGENTS.md et README.md. Depuis la racine du dépôt, exécute bash tools/setup.sh pour installer Flutter 3.50.4 en cache, puis bash tools/check.sh pour vérifier le catalogue, le formatage, l’analyse, les tests et la compilation Web. Ne configure ni secret ni service payant. Limite le réseau à l’installation et vérifie que les tests fonctionnent hors ligne. Indique les étapes validées et toute erreur restante.
+> Use Linux x86_64 and the selected repository on main. Read AGENTS.md and README.md. From the repository root, run bash tools/setup.sh to install Flutter 3.50.4 in the cache, then bash tools/check.sh to check the catalogue, formatting, analysis, tests and Web compilation. Configure no secret or paid service. Limit the network to installation and check that the tests work offline. Report the steps that passed and any remaining error.
 
-Le téléchargement nécessite un accès aux distributions Flutter et aux paquets Dart pendant la préparation. Prévoir plusieurs gigaoctets temporaires. Vérifier le compte rendu, publier l’environnement pour le réutiliser, puis le sélectionner depuis le téléphone. La consommation de Codex dépend du forfait ChatGPT, indépendamment du fonctionnement gratuit de l’application.
+The download needs access to the Flutter distributions and Dart packages during setup. Allow several gigabytes of temporary space. Check the report, publish the environment so it can be reused, then select it from the phone. Codex usage depends on the ChatGPT plan, independently of the app being free to run.
 
-[Documentation Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
+[Codex Cloud documentation](https://learn.chatgpt.com/docs/environments/cloud-environments)
 
-### Première tâche suggérée
+### Suggested first task
 
-> Lis AGENTS.md. Ouvre une branche pour intégrer l’archive ADEME 2014 en conservant la couverture 2015. Documente la licence, vérifie les colonnes et l’empreinte du fichier, conserve les doublons utiles et indique la source de chaque résultat. Ajoute les tests de correspondance et de champs absents. Aucune API payante et aucune donnée personnelle. Exécute bash tools/check.sh et prépare une pull request avec les résultats, sans fusionner.
+> Read AGENTS.md. Open a branch to integrate the 2014 ADEME archive while keeping the 2015 coverage. Document the licence, check the file's columns and checksum, keep useful duplicates and state the source of each result. Add tests for matching and missing fields. No paid API and no personal data. Run bash tools/check.sh and prepare a pull request with the results, without merging.

@@ -1,34 +1,36 @@
-# OpenCarHistory · Essai privé du parcours acheteur
+# OpenCarHistory · Private test of the buyer journey
 
-Utilise uniquement les valeurs fictives de ce guide et les types publics du catalogue. Ne saisis aucun identifiant de véhicule, lien de partage ou document personnel. Aucun compte ni envoi au vendeur. Les dossiers sont perdus au rechargement.
+Use only the fictional values in this guide and the public types in the catalogue. Do not enter any vehicle identifier, sharing link or personal document. No account is needed and nothing is sent to the seller. Files are lost on reload.
 
-## Ouvrir l’application
+The app's interface is in French. This guide quotes its labels as they appear on screen, with an English gloss.
 
-1. Décompresse l’archive dans un nouveau dossier vide. Il doit contenir ce guide et le sous-dossier `app`. Ne lance pas le serveur depuis le dossier de tes téléchargements.
-2. Dans ce nouveau dossier, ouvre un terminal et lance avec Python 3 `python3 -m http.server 3040 --bind 127.0.0.1`. Le serveur temporaire reste limité à cet ordinateur.
-3. Dans une fenêtre privée de Chrome ou Chromium, ouvre [l’application locale](http://127.0.0.1:3040/app/). Conserve la barre finale. L’ouverture directe du fichier HTML ne permet pas de préparer la copie hors ligne.
+## Open the app
 
-## Comparer deux variantes
+1. Unpack the archive into a new empty folder. It must contain this guide and the `app` subfolder. Do not start the server from your downloads folder.
+2. In this new folder, open a terminal and, with Python 3, run `python3 -m http.server 3040 --bind 127.0.0.1`. The temporary server is limited to this computer.
+3. In a private Chrome or Chromium window, open [the local app](http://127.0.0.1:3040/app/). Keep the trailing slash. Opening the HTML file directly does not let you prepare the offline copy.
 
-- Recherche `modeleabsentfictif`. Vérifie que l’application explique la limite du catalogue et permet d’ouvrir « Mes dossiers ». Dans B, écris « Fictive beta » pour la version annoncée. Reviens à A puis au catalogue.
-- Efface la recherche. En mode CNIT, saisis le code de type public `M10LEXVP000Y688`. Coche les deux lignes LEXUS RC F et compare-les. Les mentions `UXC1(EU,M)` et `UXC1(EU.M)` doivent rester distinctes. La ponctuation ne prouve aucune différence mécanique.
+## Compare two variants
 
-## Préparer la visite de A
+- Search for `modeleabsentfictif`. Check that the app explains the catalogue's limit and lets you open "Mes dossiers" (my files). In B, write "Fictive beta" as the advertised version. Go back to A, then to the catalogue.
+- Clear the search. In CNIT mode, enter the public type code `M10LEXVP000Y688`. Tick both LEXUS RC F rows and compare them. The entries `UXC1(EU,M)` and `UXC1(EU.M)` must remain distinct. The punctuation does not prove any mechanical difference.
 
-1. Dans « Mes dossiers », active le critère de contrôle favorable. Ajoute une déclaration sans résultat. Dans « Préparer ma visite » puis « Questions », vérifie que le dernier PV et le rapport HistoVec restent à demander.
-2. Ajoute deux contrôles fictifs « PV consulté » avec le résultat « Favorable » et l’unité km. Indique 147200 le 11/03/2024 puis 143800 le 09/03/2026. Le critère est satisfait. Dans « Compteur », vérifie la baisse de 3 400 km et ses deux sources.
-3. Corrige le second relevé à 148300. Le compteur indique maintenant +1 100 km. La question sur la baisse disparaît et la demande HistoVec reste visible.
-4. Dans la chronologie, ajoute un entretien confirmé sur facture au 09/03/2026 à 148500 km. Vérifie que les deux lectures du jour sont à clarifier. Corrige l’entretien à 148300 km et confirme de nouveau. Le calcul reprend.
-5. Reviens au dossier puis ouvre « Relire la synthèse ». Vérifie les réserves sur la version et l’historique. Si tu ouvres l’impression, annule sans enregistrer. Vérifie que B conserve « Fictive beta » et aucun contrôle de A.
+## Prepare the visit for A
 
-## Vérifier la reprise hors ligne et terminer
+1. In "Mes dossiers", enable the favourable inspection criterion. Add a statement without a result. In "Préparer ma visite" (prepare my visit), then "Questions", check that the latest inspection report and the HistoVec report are still to be requested.
+2. Add two fictional "PV consulté" (report seen) inspections with the result "Favorable" and the unit km. Enter 147200 on 11/03/2024, then 143800 on 09/03/2026. The criterion is met. In "Compteur" (odometer), check the 3,400 km decrease and its two sources.
+3. Correct the second reading to 148300. The odometer view now shows +1,100 km. The question about the decrease disappears and the HistoVec request stays visible.
+4. In the timeline, add a service entry confirmed by invoice on 09/03/2026 at 148500 km. Check that the two readings for that day need clarifying. Correct the service entry to 148300 km and confirm again. The calculation resumes.
+5. Go back to the file, then open "Relire la synthèse" (review the summary). Check the caveats about the version and the history. If you open the print dialog, cancel without saving. Check that B still holds "Fictive beta" and none of A's inspections.
 
-Depuis le catalogue, ouvre « Hors ligne » puis « Préparer hors ligne ». Attends « Prêt hors ligne ». Garde une fenêtre privée ouverte sur un onglet vide et ferme les onglets de l’application. Arrête le serveur avec Ctrl+C. Rouvre la même adresse dans la session privée. Le catalogue doit fonctionner et les deux dossiers doivent être vides.
+## Check offline reopening and finish
 
-Ferme la session privée et arrête le serveur s’il tourne encore. Un PDF volontairement enregistré reste sur l’appareil. L’essai local ne valide ni le comportement du clavier système ni les lecteurs d’écran sur téléphone.
+From the catalogue, open "Hors ligne" (offline), then "Préparer hors ligne" (prepare offline). Wait for "Prêt hors ligne" (ready offline). Keep a private window open on an empty tab and close the app's tabs. Stop the server with Ctrl+C. Reopen the same address in the private session. The catalogue must work and both files must be empty.
 
-## Sources et limites
+Close the private session and stop the server if it is still running. A PDF you deliberately saved stays on the device. The local test validates neither the behaviour of the system keyboard nor screen readers on a phone.
 
-Catalogue ADEME France, édition de mars 2015, onze champs extraits et espaces de bord retirés. [Notice](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) et [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) indiquée par le dépôt. Ce lot ne fournit aucun historique individuel. Les transcriptions sont manuelles. Aucune conclusion sur l’état mécanique ou la validité juridique du contrôle.
+## Sources and limits
 
-Les mentions des composants tiers figurent dans `app/assets/NOTICES`. La licence du code reste à décider séparément. Cette copie est destinée à la recette privée.
+ADEME France catalogue, March 2015 edition, eleven fields extracted and leading and trailing spaces removed. [Dataset page](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) and [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence) as stated by the repository. This dataset provides no individual history. Transcriptions are manual. No conclusion about mechanical condition or the legal validity of the inspection.
+
+Third-party component notices are in `app/assets/NOTICES`. The code licence is still to be decided separately. This copy is intended for private acceptance testing.

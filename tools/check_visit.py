@@ -1,10 +1,10 @@
-"""Parcours d’achat en ligne puis depuis une nouvelle fenêtre hors connexion."""
+"""Purchase journey online, then from a new offline window."""
 from playwright.sync_api import expect
 
 from check_dossier import MOCKS, REPORT, Visit, verify
 from dossier_audit import Audit, require
 
-# Type public partagé par deux lignes de mars 2015, sans identifiant individuel.
+# Public type shared by two rows of March 2015, without an individual identifier.
 CNIT = "M10LEXVP000Y688"
 MISSING = "modeleabsentfictif"
 A, B = "Fictive alpha", "Fictive beta"
@@ -35,8 +35,8 @@ class Buyer(Visit):
         self.wait("Comparatif")
         self.page.get_by_role("group", name="Version · gauche").first.wait_for()
         view = self.page.locator("body").aria_snapshot()
-        require("UXC1(EU,M)" in view and "UXC1(EU.M)" in view, "variantes du CNIT")
-        require("ADEME · Mars 2015" in view, "édition")
+        require("UXC1(EU,M)" in view and "UXC1(EU.M)" in view, "CNIT variants")
+        require("ADEME · Mars 2015" in view, "edition")
         self.page.keyboard.press("Escape")
         self.click("Mes dossiers")
         self.model(A)
@@ -70,11 +70,11 @@ class Buyer(Visit):
         self.click("Préparer ma visite")
         delta = "+1 100 km" if corrected else "−3 400 km"
         meter = self.tab("Compteur", delta)
-        require(delta in meter and meter.count("PV consulté") >= 2, "écart et sources")
+        require(delta in meter and meter.count("PV consulté") >= 2, "difference and sources")
         questions = self.tab("Questions", "HistoVec · aucun relevé")
-        require("partager le rapport HistoVec" in questions, "rapport à demander")
-        require(("Baisse de compteur" in questions) != corrected, "actualisation de la baisse")
-        require(("vérifier ces deux lectures" in questions) != corrected, "question compteur")
+        require("partager le rapport HistoVec" in questions, "report to request")
+        require(("Baisse de compteur" in questions) != corrected, "decrease refreshed")
+        require(("vérifier ces deux lectures" in questions) != corrected, "odometer question")
         self.click("Back")
 
     def same_day(self):
@@ -88,21 +88,21 @@ class Buyer(Visit):
         self.click("Enregistrer le relevé")
         meter = self.tab("Compteur", "Lectures différentes le même jour")
         require("148 300 km" in meter and "148 500 km" in meter
-                and "Aucune paire de relevés comparable" in meter, "conflit du même jour")
+                and "Aucune paire de relevés comparable" in meter, "same-day conflict")
         self.click("Chronologie", "tab")
         self.click("Modifier")
         self.fill("Compteur relevé", "148300")
         self.page.get_by_role("checkbox").first.click()
         self.click("Enregistrer le relevé")
         meter = self.tab("Compteur", "+1 100 km")
-        require("Lectures différentes" not in meter, "conflit corrigé")
+        require("Lectures différentes" not in meter, "conflict corrected")
         self.click("Back")
 
     def scenario(self):
         self.search()
         self.click("Préparer ma visite")
         initial = self.tab("Questions", "Contrôle technique · aucun PV consulté")
-        require("fournir le dernier PV" in initial, "pièce à demander")
+        require("fournir le dernier PV" in initial, "document to request")
         self.click("Back")
         self.page.get_by_role("switch").first.click()
         self.click("Ajouter un contrôle")
@@ -164,4 +164,4 @@ def run(browser, server):
 
 if __name__ == "__main__":
     verify(run)
-    print("Parcours acheteur vérifié sous /app/ en ligne puis hors connexion.")
+    print("Buyer journey verified under /app/ online, then offline.")

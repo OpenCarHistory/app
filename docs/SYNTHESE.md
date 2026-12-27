@@ -1,30 +1,30 @@
-# Relire une synthèse d’achat
+# Reviewing a purchase summary
 
-1. Facultatif, cocher une ou deux versions du catalogue. Dans « Mes dossiers », sélectionner la voiture A ou B, puis « Associer une fiche ». Choisir la variante à examiner. Une fiche cochée seule ne modifie aucun dossier.
-2. Relire les contrôles et ajouter les faits utiles. Choisir « Relire la synthèse ». La date est celle de la préparation sur l’appareil. L’association indique une hypothèse de version. Le catalogue donne les caractéristiques du type et son édition, sans dater ce véhicule.
-3. Commencer par les écarts et les pièces à demander. Les relevés documentés sont séparés des déclarations. Les mentions sans jour certain restent à la fin de chaque groupe. Les calculs précisent les deux lectures et leurs sources. Une baisse appelle une vérification. L’authenticité des pièces, la validité du contrôle et l’absence de sinistre ne sont jamais certifiées.
-4. Revenir au dossier pour corriger une lecture, changer la fiche ou la retirer. Rouvrir la synthèse pour la recalculer. Le bouton de retrait laisse la sélection du comparateur intacte. Effacer un dossier retire aussi sa fiche associée.
+1. Optionally, tick one or two versions in the catalogue. In "Mes dossiers" (my files), select car A or B, then "Associer une fiche" (associate a record). Choose the variant to examine. Ticking a record alone changes no file.
+2. Review the inspections and add the useful facts. Choose "Relire la synthèse" (review the summary). The date is that of preparation on the device. The association indicates a hypothesis about the version. The catalogue gives the type's specifications and its edition, without dating this vehicle.
+3. Start with the discrepancies and the documents to ask for. Documented readings are separated from statements. Entries without a definite day stay at the end of each group. Calculations state the two readings and their sources. A decrease calls for a check. The authenticity of documents, the validity of the inspection and the absence of accidents are never certified.
+4. Return to the file to correct a reading, change the record or remove it. Reopen the summary to recalculate it. The remove button leaves the comparison selection intact. Erasing a file also removes its associated record.
 
-La synthèse est un instantané en mémoire. Elle ne reprend ni alias, ni texte de l’annonce, ni identifiant, ni lien privé, ni pièce d’origine. Les dates, valeurs numériques et mentions documentées peuvent rester sensibles. Relire la totalité avant de montrer cette vue à un tiers.
+The summary is an in-memory snapshot. It includes no alias, listing text, identifier, private link or original document. Dates, numeric values and documented entries may still be sensitive. Reread all of it before showing this view to anyone else.
 
-## Reconnaître la ligne choisie
+## Recognising the chosen row
 
-Le choix et le dossier affichent les mêmes repères du catalogue. Comparer le CNIT, la variante, l’énergie, la puissance et le code de boîte lorsqu’ils sont renseignés. La référence de ligne est la position dans le catalogue de cette édition, à partir de 1. Elle distingue deux entrées proches sans identifier une voiture particulière. Elle ne permet pas de suivre une version entre éditions.
+The selection and the file show the same catalogue markers. Compare the CNIT, variant, fuel, power and gearbox code when they are provided. The row reference is the position in this edition's catalogue, starting at 1. It distinguishes two similar entries without identifying an individual car. It cannot be used to follow a version between editions.
 
-Le CNIT peut être partagé. Deux codes d’énergie affichés dans un ordre différent ne prouvent pas une différence mécanique. Conserver les fiches cochées et annuler le choix en cas de doute. La synthèse et le document imprimé excluent le CNIT, la variante technique et la référence de ligne.
+The CNIT may be shared. Two fuel codes displayed in a different order do not prove a mechanical difference. If in doubt, keep the ticked records and cancel the choice. The summary and printed document exclude the CNIT, technical variant and row reference.
 
-## Essai local
+## Local test
 
-Sans fiche associée, vérifier que la version reste à confirmer. Choisir ensuite une fiche et vérifier la source, la puissance et l’édition. Dans A, ajouter deux PV fictifs du 09/03/2024 et du 09/03/2026 à 147 200 et 143 800 km. Vérifier la baisse de 3 400 km et la demande HistoVec. Corriger à 148 300 km, rouvrir et retrouver +1 100 km sans la question sur la baisse. La demande de rapport subsiste. B reste indépendant.
+With no associated record, check that the version remains to be confirmed. Then choose a record and check the source, power and edition. In A, add two fictional reports dated 09/03/2024 and 09/03/2026 at 147,200 and 143,800 km. Check the 3,400 km decrease and the HistoVec request. Correct to 148,300 km, reopen and find +1,100 km without the question about the decrease. The request for the report remains. B stays independent.
 
-Pour tester un choix ambigu, chercher le type public `M10ALFVP000K441` et cocher ses deux lignes. Ouvrir « Mes dossiers » puis « Associer une fiche ». Les deux options ont le même nom commercial, la même variante et la même puissance. Sélectionner la ligne « GP/ES » et retrouver ce code dans A. Choisir « Changer de fiche » puis « Annuler ». Vérifier que la ligne reste la même, puis choisir « ES/GP ». Vérifier que B reste vide et que les deux sélections du catalogue sont intactes.
+To test an ambiguous choice, search for the public type `M10ALFVP000K441` and tick its two rows. Open "Mes dossiers", then "Associer une fiche". Both options have the same commercial name, variant and power. Select the "GP/ES" row and find this code in A. Choose "Changer de fiche" (change record), then "Annuler" (cancel). Check that the row stays the same, then choose "ES/GP". Check that B is still empty and that both catalogue selections are intact.
 
-## Enregistrer localement
+## Saving locally
 
-L’icône d’impression de la synthèse ouvre une confirmation. « Annuler » ne prépare aucun document. « Ouvrir l’impression » transmet la vue filtrée au dialogue du navigateur. Choisir « Enregistrer au format PDF », un nom générique comme `OpenCarHistory.pdf` et un dossier local non synchronisé. Désactiver les en-têtes et pieds de page ajoutés par le navigateur. Contrôler l’aperçu et les propriétés avant toute transmission.
+The summary's print icon opens a confirmation. "Annuler" prepares no document. "Ouvrir l’impression" (open the print dialog) passes the filtered view to the browser's dialog. Choose "Save as PDF", a generic name such as `OpenCarHistory.pdf` and a local folder that is not synchronised. Turn off the headers and footers added by the browser. Check the preview and properties before passing the file on.
 
-Le titre proposé reste OpenCarHistory. Le nom final, les options d’impression, les dates et les propriétés ajoutées par le système dépendent du navigateur et de la destination. L’application ne sait pas si la copie a été enregistrée. Si aucun dialogue ne s’ouvre, revenir à la synthèse consultable. Si le PDF local est indisponible, ne pas choisir d’imprimante distante. Effacer le dossier ne supprime ni le fichier, ni une éventuelle copie gérée par le système.
+The suggested title remains OpenCarHistory. The final name, print options, dates and properties added by the system depend on the browser and the destination. The app does not know whether the copy was saved. If no dialog opens, return to the viewable summary. If local PDF is unavailable, do not choose a remote printer. Erasing the file in the app deletes neither the saved document nor any copy managed by the system.
 
-Le navigateur compose une table temporaire à partir de la même synthèse. Aucun téléchargement de police ou de service PDF. La date, la version et la réserve sur l’historique sont répétées dans l’en-tête du tableau. La mise en page des sauts et la répétition de l’en-tête sont à vérifier sur le navigateur utilisé. La table est retirée en fin d’impression, à la fermeture de la vue ou au départ de la page.
+The browser composes a temporary table from the same summary. No font or PDF service is downloaded. The date, version and history caveat are repeated in the table header. Page breaks and header repetition need checking in the browser used. The table is removed when printing ends, when the view closes or on leaving the page.
 
-Après compilation, exécuter `python3 tools/check_print.py` avec Chromium, Playwright Python 1.62 et pypdf 6.21.4. Le test produit deux PDF synthétiques en mémoire et vérifie la pagination, le texte, le titre, l’absence d’auteur et d’un marqueur privé, le retrait de la table et l’absence de requête. Il simule la commande d’impression. Compléter sur téléphone en vérifiant l’annulation et les options locales du système.
+After compilation, run `python3 tools/check_print.py` with Chromium, Playwright for Python 1.62 and pypdf 6.21.4. The test produces two synthetic PDFs in memory and checks pagination, text, title, the absence of an author and of a private marker, removal of the table and the absence of requests. It simulates the print command. Complete the test on a phone by checking cancellation and the system's local options.

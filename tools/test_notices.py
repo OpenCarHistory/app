@@ -1,4 +1,4 @@
-"""Cas synthétiques pour les mentions incluses dans le build."""
+"""Synthetic cases for the notices included in the build."""
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory

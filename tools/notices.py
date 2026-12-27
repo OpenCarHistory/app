@@ -1,9 +1,10 @@
-"""Vérifie les mentions locales du build et attribue les deux polices distribuées."""
+"""Check the local notices in the build and credit the two distributed fonts."""
 import json
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 SEPARATOR = "\n" + "-" * 80 + "\n"
+# The credits added below ship with the app, whose interface is in French.
 MARKER = SEPARATOR + "Polices distribuées avec OpenCarHistory\n"
 
 
@@ -24,15 +25,15 @@ def verify_packages(notices, names, paths):
     for name in sorted(names):
         root = paths[name]
         if name == "flutter_localizations":
-            # Paquet du SDK sans fichier LICENSE propre.
+            # SDK package without its own LICENSE file.
             root = paths["flutter"].parents[1]
         license_text = (root / "LICENSE").read_text(encoding="utf-8").strip()
         texts = [license_text]
         if name == "sky_engine":
-            # Flutter regroupe sous plusieurs noms les mêmes notices du moteur.
+            # Flutter groups the same engine notices under several names.
             texts = [block.partition("\n\n")[2].strip() for block in license_text.split(SEPARATOR)]
         if any(not text or text not in notices for text in texts):
-            raise ValueError(f"Mention absente ou illisible pour {name}")
+            raise ValueError(f"Missing or unreadable notice for {name}")
 
 
 def supplement(notices, fonts):
@@ -40,9 +41,9 @@ def supplement(notices, fonts):
     icons = (fonts / "MaterialIcons_LICENSE.txt").read_text(encoding="utf-8").strip()
     roboto = (fonts / "Roboto_LICENSE.txt").read_text(encoding="utf-8").strip()
     if not icons.startswith("Attribution 4.0 International") or not roboto.startswith("Apache License"):
-        raise ValueError("Revoir les attributions des polices du SDK Flutter")
+        raise ValueError("Review the font attributions in the Flutter SDK")
     if roboto not in notices:
-        raise ValueError("Licence de Roboto absente des mentions Flutter")
+        raise ValueError("Roboto licence missing from the Flutter notices")
     return f"""{notices}{MARKER}
 Roboto Regular · Copyright 2011 Google Inc. All Rights Reserved.
 Apache License 2.0 · https://www.apache.org/licenses/LICENSE-2.0
@@ -68,7 +69,7 @@ def prepare(root):
     verify_packages(original, names, paths)
     fonts = paths["flutter"].parents[1] / "bin/cache/artifacts/material_fonts"
     output.write_text(supplement(original, fonts), encoding="utf-8")
-    print(f"Mentions de {len(names)} dépendances vérifiées, deux polices créditées.")
+    print(f"Notices for {len(names)} dependencies verified, two fonts credited.")
 
 
 if __name__ == "__main__":

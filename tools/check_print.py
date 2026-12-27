@@ -1,4 +1,4 @@
-"""Impression simulée de la table Web. Aucun fichier ni serveur de test requis."""
+"""Simulated printing of the Web table. No test file or server required."""
 from io import BytesIO
 import os
 from pathlib import Path
@@ -13,8 +13,8 @@ SCRIPT = Path(__file__).resolve().parents[1] / "build/web/print.js"
 def check(browser):
     page = browser.new_page(service_workers="block")
     unexpected = []
-    page.route("**/*", lambda route: (unexpected.append("requête"), route.abort()))
-    page.on("pageerror", lambda _: unexpected.append("erreur"))
+    page.route("**/*", lambda route: (unexpected.append("request"), route.abort()))
+    page.on("pageerror", lambda _: unexpected.append("error"))
     page.context.set_offline(True)
     page.set_content("<title>OpenCarHistory</title><main>MARQUEURPRIVE</main>")
     page.add_script_tag(content=SCRIPT.read_text())
@@ -34,26 +34,26 @@ def check(browser):
             ],
         })
         if not page.evaluate("window.requested"):
-            raise RuntimeError("Commande d’impression absente")
+            raise RuntimeError("Print command missing")
         pdf = PdfReader(BytesIO(page.pdf(format="A4", display_header_footer=False)))
         texts = [" ".join(p.extract_text().split()) for p in pdf.pages]
         if (len(texts) == 1) != (count == 1):
-            raise RuntimeError("Pagination inattendue")
+            raise RuntimeError("Unexpected pagination")
         if not all("Version à confirmer" in s and "Étoile fictive" in s for s in texts):
-            raise RuntimeError("En-tête manquant")
+            raise RuntimeError("Missing header")
         full = " ".join(texts)
         if any(s not in full for s in ("90 kW", "ADEME · Mars 2015", "Licence Ouverte")):
-            raise RuntimeError("Attribution manquante")
+            raise RuntimeError("Missing attribution")
         if any(full.count(s) != count for s in ("143 800 km", "09/03/2026", "Écart à vérifier")):
-            raise RuntimeError("Relevé manquant ou répété")
+            raise RuntimeError("Missing or repeated reading")
         if pdf.metadata.title != "OpenCarHistory" or pdf.metadata.author:
-            raise RuntimeError("Propriétés inattendues")
+            raise RuntimeError("Unexpected properties")
         if "MARQUEURPRIVE" in full + str(pdf.metadata) or unexpected:
-            raise RuntimeError("Confidentialité")
+            raise RuntimeError("Privacy")
         page.evaluate("window.dispatchEvent(new Event('afterprint')); window.requested = false")
         if page.locator("#och-report").count():
-            raise RuntimeError("Document temporaire conservé")
-        print(f"{count} ligne(s), {len(texts)} page(s) vérifiée(s)")
+            raise RuntimeError("Temporary document kept")
+        print(f"{count} row(s), {len(texts)} page(s) verified")
     page.close()
 
 

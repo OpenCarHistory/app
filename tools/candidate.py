@@ -1,4 +1,4 @@
-"""Prépare une archive privée à partir du build vérifié pour /app/."""
+"""Prepare a private archive from the verified build for /app/."""
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -10,27 +10,27 @@ from offline import PUBLIC, read_resource, render_worker
 
 
 def archive(web, guide):
-    # Empaqueter exactement les octets contrôlés, y compris le worker existant.
+    # Package exactly the bytes checked, including the existing worker.
     files = {name: read_resource(web, name) for name in (*PUBLIC, "och-worker.js")}
     if b'<base href="/app/">' not in files["index.html"]:
-        raise ValueError("Reconstruire pour le chemin /app/")
+        raise ValueError("Rebuild for the /app/ path")
     check_snapshot(files["assets/assets/ademe.json"])
     if MARKER.encode() not in files["assets/NOTICES"]:
-        raise ValueError("Mentions des polices absentes")
+        raise ValueError("Font notices missing")
     version, worker = render_worker(files.__getitem__)
     if files["och-worker.js"] != worker:
-        raise ValueError("Copie hors ligne incohérente avec les ressources du build")
+        raise ValueError("Offline copy does not match the build resources")
 
     buffer = BytesIO()
     with ZipFile(buffer, "w") as bundle:
         def add(name, data):
-            # Date ZIP fixe. Ne reprendre ni chemins locaux ni métadonnées du poste.
+            # Fixed ZIP date. Include neither local paths nor machine metadata.
             entry = ZipInfo(name)
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             bundle.writestr(entry, data, compress_type=ZIP_DEFLATED)
 
-        add("ESSAIS.md", guide + f"\nVersion du cache public · `{version}`\n".encode())
+        add("ESSAIS.md", guide + f"\nPublic cache version · `{version}`\n".encode())
         for name, data in files.items():
             add("app/" + name, data)
     return buffer.getvalue()
@@ -51,5 +51,5 @@ if __name__ == "__main__":
     build = root / "build"
     guide = read_resource(root, "docs/ESSAIS.md")
     content = archive(build / "web", guide)
-    print("Archive privée", save(build, content).name)
+    print("Private archive", save(build, content).name)
     print("SHA-256", sha256(content).hexdigest())

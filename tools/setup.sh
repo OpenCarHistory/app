@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 version=3.50.4
 root="${XDG_CACHE_HOME:-$HOME/.cache}/opencarhistory/$version"
 if [[ $(uname -sm) != "Linux x86_64" ]]; then
-  echo "Utilise Flutter $version pour ta plateforme et lance flutter pub get." >&2
+  echo "Use Flutter $version for your platform and run flutter pub get." >&2
   exit 1
 fi
 if [[ ! -x "$root/flutter/bin/flutter" ]]; then

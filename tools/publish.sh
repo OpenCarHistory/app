@@ -6,21 +6,21 @@ export GH_HOST=github.com
 owner="${1:-}"
 repo="${2:-opencarhistory}"
 if [[ ! "$owner" =~ ^[A-Za-z0-9-]+$ || ! "$repo" =~ ^[a-zA-Z0-9_-]+$ ]]; then
-  echo "Usage: bash tools/publish.sh COMPTE [DEPOT]" >&2
+  echo "Usage: bash tools/publish.sh ACCOUNT [REPOSITORY]" >&2
   exit 2
 fi
-command -v gh >/dev/null || { echo "Installer GitHub CLI (gh)." >&2; exit 1; }
+command -v gh >/dev/null || { echo "Install GitHub CLI (gh)." >&2; exit 1; }
 command -v git >/dev/null
 login=$(gh api user --jq .login)
-[[ "$login" == "$owner" ]] || { echo "Compte GitHub actif différent du compte demandé." >&2; exit 1; }
+[[ "$login" == "$owner" ]] || { echo "The active GitHub account differs from the one requested." >&2; exit 1; }
 target="$owner/$repo"
 url="https://github.com/$target"
 if [[ -e .git ]] || git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  echo "Utiliser un dossier fraîchement extrait en dehors de tout dépôt Git." >&2
+  echo "Use a freshly unpacked folder outside any Git repository." >&2
   exit 1
 fi
 check_source() {
-  [[ -f "$1" && ! -L "$1" ]] || { echo "Fichier absent ou lien symbolique : $1" >&2; exit 1; }
+  [[ -f "$1" && ! -L "$1" ]] || { echo "Missing file or symbolic link: $1" >&2; exit 1; }
 }
 # Refuse to publish new local files, including untracked documents.
 files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart test/seller_request_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
@@ -61,23 +61,23 @@ for f in lib/registration_guide.dart test/registration_guide_test.dart; do
   files+=("$f")
 done
 if gh api "repos/$target" --silent 2>/dev/null; then
-  echo "$url existe déjà. Aucun changement." >&2
+  echo "$url already exists. Nothing changed." >&2
   exit 1
 fi
 for f in lib/identifiers.dart test/identifiers_test.dart tools/check_identifiers.py docs/IDENTIFIANTS.md; do
   check_source "$f"
   files+=("$f")
 done
-echo "Création du dépôt public $target et activation de GitHub Pages."
+echo "Creating the public repository $target and enabling GitHub Pages."
 id=$(gh api user --jq .id)
 git init -q -b main
 git add -- "${files[@]}"
-git -c user.name="$login" -c user.email="$id+$login@users.noreply.github.com" commit -qm "Initialiser le comparateur Flutter et les données ADEME"
-gh repo create "$target" --public --description "Comparateur automobile local en Flutter Web, basé sur les données ouvertes de l’ADEME."
+git -c user.name="$login" -c user.email="$id+$login@users.noreply.github.com" commit -qm "Initialise the Flutter comparison tool and ADEME data"
+gh repo create "$target" --public --description "Local car comparison tool built with Flutter Web, based on ADEME open data."
 git remote add origin "$url.git"
 git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' push -u origin main
 if ! gh api --method POST "repos/$target/pages" -f build_type=workflow --silent; then
-  echo "Code publié. Dans $url/settings/pages choisir GitHub Actions et relancer le workflow." >&2
+  echo "Code published. In $url/settings/pages choose GitHub Actions and rerun the workflow." >&2
   exit 1
 fi
-echo "Suivre la compilation et le déploiement sur $url/actions"
+echo "Follow the build and deployment at $url/actions"

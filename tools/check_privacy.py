@@ -1,4 +1,4 @@
-"""Recette locale de la recherche Flutter Web. Aucune capture ni serveur."""
+"""Local acceptance test of Flutter Web search. No screenshots or server."""
 import os
 import shutil
 from pathlib import Path
@@ -14,7 +14,7 @@ CHROMIUM = os.getenv("CHROMIUM") or shutil.which("chromium")
 
 def require(ok, category):
     if not ok:
-        raise RuntimeError(f"Vérification en échec · {category}")
+        raise RuntimeError(f"Check failed · {category}")
 
 
 def run(browser):
@@ -30,19 +30,19 @@ def run(browser):
     def serve(route):
         req = route.request
         requests.append(req.method)
-        inspect([req.url, req.headers, req.post_data], "requête")
+        inspect([req.url, req.headers, req.post_data], "request")
         url = urlsplit(req.url)
         path = (ROOT / (unquote(url.path[5:]) or "index.html")).resolve()
         if (req.method != "GET" or not req.url.startswith(HOME) or url.query
                 or not path.is_relative_to(ROOT) or not path.is_file()):
-            violations.add("ressource inattendue")
+            violations.add("unexpected resource")
             route.abort()
             return
         route.fulfill(path=path)
 
     context.route("**/*", serve)
     context.on("console", lambda msg: inspect(msg.text, "console"))
-    context.on("weberror", lambda _: violations.add("erreur JavaScript"))
+    context.on("weberror", lambda _: violations.add("JavaScript error"))
     page.on("websocket", lambda _: violations.add("WebSocket"))
     page.on("framenavigated", lambda frame: inspect(frame.url, "navigation"))
     session = context.new_cdp_session(page)
@@ -56,11 +56,11 @@ def run(browser):
             databases: await indexedDB.databases(),
             caches: await caches.keys()
         })""")
-        inspect(snapshot, "stockage ou URL")
-        inspect(session.send("Page.getNavigationHistory"), "historique")
-        require(snapshot["url"] == HOME, "chemin")
+        inspect(snapshot, "storage or URL")
+        inspect(session.send("Page.getNavigationHistory"), "history")
+        require(snapshot["url"] == HOME, "path")
         require(not any(snapshot[k] for k in ("local", "session", "databases", "caches")),
-                "stockage persistant ou de session")
+                "persistent or session storage")
         require(not context.cookies(), "cookies")
         require(not violations, ", ".join(sorted(violations)))
 
@@ -74,11 +74,11 @@ def run(browser):
     field = page.get_by_role("textbox").filter(visible=True).first
 
     def search():
-        # Une insertion en bloc peut viser un ancien champ pendant que
-        # Flutter rétablit la saisie après effacement. Rejouer les frappes.
+        # A bulk insertion may target an old field while Flutter
+        # restores input after clearing. Replay the keystrokes.
         field.click()
         field.press_sequentially(MARKER, delay=45)
-        require(field.input_value() == MARKER, "saisie complète")
+        require(field.input_value() == MARKER, "complete input")
         page.get_by_text("Aucune version trouvée", exact=True).wait_for()
 
     for offline in (False, True):
@@ -89,16 +89,16 @@ def run(browser):
         page.get_by_role("button", name="Effacer").click()
         page.get_by_text("Comparer deux versions", exact=True).wait_for()
         state()
-        require(len(requests) == before, "requête pendant la saisie ou l’effacement")
+        require(len(requests) == before, "request during input or clearing")
 
     context.set_offline(False)
     search()
     page.reload()
     ready()
     state()
-    require(MARKER not in page.locator("body").aria_snapshot().lower(), "réinitialisation")
+    require(MARKER not in page.locator("body").aria_snapshot().lower(), "reset")
     context.close()
-    print("Recherche locale, effacement et rechargement vérifiés en contexte vierge.")
+    print("Local search, clearing and reload verified in a blank context.")
 
 
 if __name__ == "__main__":

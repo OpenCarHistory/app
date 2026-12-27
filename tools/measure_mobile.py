@@ -1,4 +1,4 @@
-"""Mesure locale du build Web sous /app/ avec Chromium et Playwright."""
+"""Local measurement of the Web build under /app/ with Chromium and Playwright."""
 import gzip
 import json
 import mimetypes
@@ -95,9 +95,9 @@ def run(url):
             warm = measure(page, url)
             context.close()
             if not all(r["frame_ms"] and r["result_ms"] >= r["frame_ms"] for r in (cold, warm)):
-                raise RuntimeError("Premier rendu non mesuré")
+                raise RuntimeError("First render not measured")
             if warm["transfers"] >= cold["transfers"]:
-                raise RuntimeError("Cache chaud non démontré")
+                raise RuntimeError("Warm cache not demonstrated")
             results.append({"cold": cold, "warm": warm})
             print(json.dumps(results[-1]), flush=True)
         print(browser.version, platform.platform(), "Playwright", version("playwright"))
@@ -106,12 +106,12 @@ def run(url):
         print(mode, {key: statistics.median(r[mode][key] for r in results)
                      for key in ("frame_ms", "result_ms", "transfers")})
     print(json.dumps(SIZES, indent=2, sort_keys=True))
-    print("Total brut, gzip", [sum(values) for values in zip(*SIZES.values())])
+    print("Raw total, gzip", [sum(values) for values in zip(*SIZES.values())])
 
 
 if __name__ == "__main__":
     if '<base href="/app/">' not in (ROOT / "index.html").read_text(encoding="utf-8"):
-        raise SystemExit("Compiler pour OpenCarHistory/app avant la mesure.")
+        raise SystemExit("Compile for OpenCarHistory/app before measuring.")
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:

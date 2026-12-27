@@ -1,4 +1,4 @@
-"""Surveillance d’une recette Chromium locale. Ne conserver que des catégories."""
+"""Monitoring of a local Chromium acceptance test. Keep only categories."""
 from http.server import ThreadingHTTPServer
 import hashlib
 import re
@@ -9,7 +9,7 @@ from offline import PUBLIC
 
 
 class AuditFailure(Exception):
-    """Message limité à une catégorie fixe, jamais au contenu observé."""
+    """Message limited to a fixed category, never the observed content."""
 
 
 def require(ok, category):
@@ -23,14 +23,14 @@ def normalized(value):
 
 class LocalHandler(Handler):
     def do_GET(self):
-        # Inclut les requêtes du service worker qui échappent au routage de la page.
+        # Includes service worker requests that bypass page routing.
         self.server.audit.request(self.path, self.headers)
         super().do_GET()
 
 
 class LocalServer(ThreadingHTTPServer):
     def handle_error(self, *args):
-        self.audit.errors.add("serveur local")
+        self.audit.errors.add("local server")
 
 
 class Audit:
@@ -48,9 +48,9 @@ class Audit:
             self.errors.add(surface)
 
     def request(self, path, headers):
-        self.inspect((path, headers), "requête")
+        self.inspect((path, headers), "request")
         if not self.loading or path not in self.allowed:
-            self.errors.add("requête inattendue")
+            self.errors.add("unexpected request")
 
     def observe(self, context):
         def permitted(req):
@@ -60,21 +60,21 @@ class Audit:
 
         def network(req):
             if not permitted(req):
-                self.errors.add("destination ou méthode")
-            self.inspect((req.url, req.post_data_buffer), "requête")
+                self.errors.add("destination or method")
+            self.inspect((req.url, req.post_data_buffer), "request")
             self.request(PREFIX + req.url[len(self.home):], req.headers)
 
         def route_request(route):
             if permitted(route.request) and self.loading:
                 route.continue_()
             else:
-                self.errors.add("requête bloquée")
+                self.errors.add("blocked request")
                 route.abort()
 
         context.on("request", network)
         context.route("**/*", route_request)
         context.on("console", lambda msg: self.inspect(msg.text, "console"))
-        context.on("weberror", lambda _: self.errors.add("erreur Web"))
+        context.on("weberror", lambda _: self.errors.add("Web error"))
         context.on("serviceworker", lambda w: self.inspect(w.url, "worker"))
 
     def page(self, context):
@@ -85,7 +85,7 @@ class Audit:
         self.session = context.new_cdp_session(page)
         self.session.send("DOMStorage.enable")
         for event in ("domStorageItemAdded", "domStorageItemUpdated"):
-            self.session.on("DOMStorage." + event, lambda _: self.errors.add("écriture Web"))
+            self.session.on("DOMStorage." + event, lambda _: self.errors.add("Web write"))
         self.loading = True
         page.goto(self.home)
         page.locator("flt-semantics-placeholder").evaluate("el => el.click()")
@@ -95,15 +95,15 @@ class Audit:
         return page
 
     def check(self, page):
-        self.inspect(self.session.send("Page.getNavigationHistory"), "historique")
-        self.inspect(page.evaluate("[location.href, history.state, document.title]"), "URL ou titre")
+        self.inspect(self.session.send("Page.getNavigationHistory"), "history")
+        self.inspect(page.evaluate("[location.href, history.state, document.title]"), "URL or title")
         if page.context.cookies() or page.evaluate("""async () => localStorage.length
                 || sessionStorage.length || (await indexedDB.databases()).length"""):
-            self.errors.add("stockage")
+            self.errors.add("storage")
         require(not self.errors, ", ".join(sorted(self.errors)))
 
     def public_cache(self, page):
-        # Le contenu de chaque réponse doit être identique au build local.
+        # The content of every response must be identical to the local build.
         records = page.evaluate("""async () => {
           const result = [];
           for (const key of await caches.keys()) {
@@ -123,9 +123,9 @@ class Audit:
         self.inspect((names, workers, [(url, headers) for url, _, *headers in resources]), "cache")
         version = (ROOT / "och-worker.js").read_text().split('"')[1]
         require(names == ["och-public:" + self.home + ":" + version]
-                and workers == [self.home + "och-worker.js"], "périmètre du cache")
+                and workers == [self.home + "och-worker.js"], "cache scope")
         expected = {self.home + name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                     for name in PUBLIC}
         require(len(resources) == len(expected)
-                and {url: digest for url, digest, *_ in resources} == expected, "cache modifié")
+                and {url: digest for url, digest, *_ in resources} == expected, "modified cache")
         self.check(page)

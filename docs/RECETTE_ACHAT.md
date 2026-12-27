@@ -1,10 +1,10 @@
-# Rejouer un achat avant publication
+# Replaying a purchase before release
 
-Cette recette teste le build de production sous `/app/` avec un profil Chromium vierge. Elle n’utilise aucun véhicule individuel. Le serveur temporaire écoute uniquement sur 127.0.0.1. Aucun fichier personnel, capture, vidéo ou journal brut ne doit être joint aux résultats.
+This acceptance test exercises the production build under `/app/` with a blank Chromium profile. It uses no individual vehicle. The temporary server listens only on 127.0.0.1. No personal file, screenshot, video or raw log may be attached to the results.
 
-## Procédure locale
+## Local procedure
 
-Reprendre les prérequis de la [recette de confidentialité](RECETTE_CONFIDENTIALITE.md). Depuis le dépôt préparé, lancer les contrôles suivants.
+Use the prerequisites of the [privacy acceptance test](RECETTE_CONFIDENTIALITE.md). From the prepared repository, run the following checks.
 
 ```bash
 set -e
@@ -14,24 +14,24 @@ python3 -B tools/check_dossier.py
 python3 -B tools/check_visit.py
 ```
 
-Le dernier script joue le même scénario deux fois. Le premier passage utilise le serveur en ligne. Après préparation de la copie publique, le script ferme la page, rend le serveur indisponible, coupe le réseau dans Chromium puis ouvre une nouvelle page. Le second passage doit repartir de dossiers vides. Les deux parcours contrôlent les requêtes, le stockage et le contenu du cache public. Le script s’arrête dès qu’une étape échoue. La CI standard ne remplace pas ces essais navigateur.
+The last script plays the same scenario twice. The first pass uses the online server. After preparing the public copy, the script closes the page, makes the server unavailable, cuts the network in Chromium and opens a new page. The second pass must start from empty files. Both journeys check requests, storage and the contents of the public cache. The script stops as soon as a step fails. Standard CI does not replace these browser tests.
 
-## Résultats attendus dans les deux modes
+## Expected results in both modes
 
-| Cas | Manipulation | Résultat observable |
+| Case | Steps | Observable result |
 |---|---|---|
-| R02 · Modèle absent | Chercher le modèle fictif du script. Ouvrir A sans fiche et remplir la version annoncée. | La limite de couverture est visible. La saisie manuelle reste possible et survit au retour au catalogue. |
-| R01 · Code partagé | En mode CNIT, chercher le type public `M10LEXVP000Y688` puis comparer les deux lignes. | Deux lignes LEXUS RC F, édition ADEME de mars 2015. Vérifier les mentions distinctes `UXC1(EU,M)` et `UXC1(EU.M)`. Cette ponctuation ne prouve pas une différence mécanique. |
-| R03 · Contrôle technique | Sans contrôle, ouvrir les questions. Activer le critère favorable et ajouter une simple déclaration sans résultat. | Le dernier PV doit être demandé. Le critère reste en attente jusqu’au PV favorable documenté. |
-| R04 et R06 · Justificatifs manquants | Ajouter deux PV favorables, en km, à 147 200 le 11/03/2024 puis 143 800 le 09/03/2026. Corriger le deuxième à 148 300. | Le compteur présente les deux sources. La baisse de 3 400 km devient une hausse de 1 100 km. La question sur la baisse disparaît. La demande HistoVec reste présente. |
-| R05 · Même jour | Ajouter une facture confirmée à 148 500 km le 09/03/2026. La corriger à 148 300 et reconfirmer. | Les deux valeurs différentes sont visibles sans ordre imposé, le calcul est suspendu. Après correction, le calcul reprend sans compter deux fois la même lecture. |
-| R07 · Deux dossiers | Ajouter la consultation HistoVec fictive, confirmer la transcription, associer une fiche et relire la synthèse de A. Revenir à B. | La version reste à confirmer et l’historique incomplet ne permet pas d’exclure un sinistre. B garde sa version distincte, sans contrôle ni mention HistoVec de A. L’effacement est testé séparément par `check_dossier.py`. |
+| R02 · Missing model | Search for the script's fictional model. Open A without a record and fill in the advertised version. | The coverage limit is visible. Manual entry remains possible and survives returning to the catalogue. |
+| R01 · Shared code | In CNIT mode, search for the public type `M10LEXVP000Y688`, then compare the two rows. | Two LEXUS RC F rows, ADEME edition of March 2015. Check the distinct entries `UXC1(EU,M)` and `UXC1(EU.M)`. This punctuation does not prove a mechanical difference. |
+| R03 · Roadworthiness inspection | With no inspection, open the questions. Enable the favourable criterion and add a simple statement without a result. | The latest report must be requested. The criterion stays pending until a favourable report is documented. |
+| R04 and R06 · Missing documents | Add two favourable reports, in km, at 147,200 on 11/03/2024 then 143,800 on 09/03/2026. Correct the second to 148,300. | The odometer view shows both sources. The decrease of 3,400 km becomes an increase of 1,100 km. The question about the decrease disappears. The HistoVec request remains. |
+| R05 · Same day | Add a confirmed invoice at 148,500 km on 09/03/2026. Correct it to 148,300 and confirm again. | The two different values are visible with no imposed order and the calculation is suspended. After the correction, the calculation resumes without counting the same reading twice. |
+| R07 · Two files | Add the fictional HistoVec viewing, confirm the transcription, associate a record and review A's summary. Go back to B. | The version remains to be confirmed and the incomplete history cannot rule out an accident. B keeps its own version, with none of A's inspections or HistoVec entries. Erasure is tested separately by `check_dossier.py`. |
 
-## Contrôles complémentaires
+## Additional checks
 
-- **R08** · Import automatique de document indisponible. Continuer avec la saisie manuelle.
-- **R09 et R12** · Rejouer `python3 -B tools/check_offline.py` pour la coupure pendant la mise à jour, la reprise et la purge. Vérifier manuellement les avertissements sur les destinations externes.
-- **R10** · Suivre la [recette mobile](ACCESSIBILITE.md). Refaire les actions au clavier et au lecteur d’écran sur iPhone et Android physiques. La fenêtre simulée du scénario d’achat mesure 390 × 844 px.
-- **R11** · Compléter la vérification de la synthèse avec `python3 -B tools/check_print.py` et le dialogue local d’impression sur appareil. Annuler et vérifier le retour au dossier.
+- **R08** · Automatic document import unavailable. Continue with manual entry.
+- **R09 and R12** · Replay `python3 -B tools/check_offline.py` for an interruption during the update, recovery and purge. Manually check the warnings about external destinations.
+- **R10** · Follow the [mobile acceptance test](ACCESSIBILITE.md). Repeat the actions with a keyboard and a screen reader on a physical iPhone and Android phone. The simulated window in the purchase scenario measures 390 × 844 px.
+- **R11** · Complete the summary check with `python3 -B tools/check_print.py` and the local print dialog on a device. Cancel and check the return to the file.
 
-Consigner la révision, l’environnement, les cas exécutés, les écarts et les références des corrections. Ne pas autoriser de publication si la recette échoue. Rejouer après intégration sur la cible retenue par le mainteneur.
+Record the revision, environment, cases run, discrepancies and references of the fixes. Do not authorise a release if the acceptance test fails. Replay after integration on the target chosen by the maintainer.

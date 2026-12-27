@@ -1,94 +1,94 @@
-# Plan de développement · OpenCarHistory
+# Development plan · OpenCarHistory
 
-[Spécification](SPEC.md) · [Issues ouvertes](https://github.com/OpenCarHistory/app/issues) · [Projets de l’organisation](https://github.com/orgs/OpenCarHistory/projects)
+[Specification](SPEC.md) · [Open issues](https://github.com/OpenCarHistory/app/issues) · [Organization projects](https://github.com/orgs/OpenCarHistory/projects)
 
-Les versions sont des cibles de travail. GitHub fait foi pour le statut courant. Une étude peut aboutir à un report motivé. Les fonctions conditionnelles ne doivent pas bloquer le parcours manuel.
+Versions are working targets. GitHub is authoritative for current status. A study may end in a reasoned postponement. Conditional features must not block the manual journey. Issue titles are translated here and may still be in French on GitHub.
 
-## Par où commencer
+## Where to start
 
-- **Données** · [#1](https://github.com/OpenCarHistory/app/issues/1) pour qualifier les sources et [#3](https://github.com/OpenCarHistory/app/issues/3) pour stabiliser la représentation des fiches. Intégrer ensuite une deuxième édition avec #4.
-- **Parcours acheteur** · Commencer par [#2](https://github.com/OpenCarHistory/app/issues/2), puis réaliser #13 pour pouvoir demander les justificatifs dès la lecture d’une annonce. La saisie du CT (#15) et de HistoVec (#14) peut commencer dès que le dossier temporaire (#12) existe.
-- **Mesures** · [#8](https://github.com/OpenCarHistory/app/issues/8) fixe le point de comparaison mobile avant les imports supplémentaires.
+- **Data** · [#1](https://github.com/OpenCarHistory/app/issues/1) to qualify the sources and [#3](https://github.com/OpenCarHistory/app/issues/3) to stabilise how records are represented. Then integrate a second edition with #4.
+- **Buyer journey** · Start with [#2](https://github.com/OpenCarHistory/app/issues/2), then do #13 so that supporting documents can be requested as soon as a listing is read. Entry of the roadworthiness inspection (#15) and HistoVec (#14) can start once the temporary file (#12) exists.
+- **Measurements** · [#8](https://github.com/OpenCarHistory/app/issues/8) sets the mobile baseline before any additional imports.
 
-**Première démonstration utile.** À la fin du parcours de la v0.5, montrer un dossier sans fiche certaine, un dernier CT et deux relevés discordants. Corriger la valeur puis vérifier les questions restantes. Ce parcours doit rester disponible même sans lecture automatique de PDF ni catalogue de rappels.
+**First useful demonstration.** At the end of the v0.5 journey, show a file without a definite record, a latest inspection and two conflicting readings. Correct the value, then check the remaining questions. This journey must stay available even without automatic PDF reading or a recall catalogue.
 
-## Ordre et effort initial
+## Order and initial effort
 
-S représente une modification limitée, M une évolution avec plusieurs cas à tester et L une évolution à découper avant réalisation. Les dépendances désignent les prérequis fonctionnels. Les priorités restent modifiables dans GitHub.
+S is a limited change, M a change with several cases to test and L a change to split up before implementation. Dependencies are functional prerequisites. Priorities can still be changed in GitHub.
 
-### v0.2 · Fiabiliser et étendre les fiches publiques
+### v0.2 · Make public records reliable and extend them
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#1 Cartographier les sources automobiles françaises et européennes](https://github.com/OpenCarHistory/app/issues/1) | Haute | M | — |
-| [#2 Définir et tester les limites de confidentialité du parcours acheteur](https://github.com/OpenCarHistory/app/issues/2) | Haute | M | — |
-| [#3 Versionner le schéma des fiches et leur provenance](https://github.com/OpenCarHistory/app/issues/3) | Haute | M | — |
-| [#4 Intégrer une archive ADEME 2014 en conservant mars 2015](https://github.com/OpenCarHistory/app/issues/4) | Haute | M | #1, #3 |
-| [#5 Automatiser les contrôles de qualité du catalogue](https://github.com/OpenCarHistory/app/issues/5) | Haute | M | #3 |
-| [#6 Évaluer les catalogues récents et les données de performances](https://github.com/OpenCarHistory/app/issues/6) | Moyenne | M | #1 |
-| [#7 Afficher la source et les limites de chaque fiche technique](https://github.com/OpenCarHistory/app/issues/7) | Haute | S | #3 |
-| [#8 Mesurer le poids et le temps de chargement sur mobile](https://github.com/OpenCarHistory/app/issues/8) | Moyenne | S | — |
+| [#1 Map French and European automotive sources](https://github.com/OpenCarHistory/app/issues/1) | High | M | — |
+| [#2 Define and test the privacy limits of the buyer journey](https://github.com/OpenCarHistory/app/issues/2) | High | M | — |
+| [#3 Version the record schema and its provenance](https://github.com/OpenCarHistory/app/issues/3) | High | M | — |
+| [#4 Integrate a 2014 ADEME archive while keeping March 2015](https://github.com/OpenCarHistory/app/issues/4) | High | M | #1, #3 |
+| [#5 Automate catalogue quality checks](https://github.com/OpenCarHistory/app/issues/5) | High | M | #3 |
+| [#6 Assess recent catalogues and performance data](https://github.com/OpenCarHistory/app/issues/6) | Medium | M | #1 |
+| [#7 Show the source and limits of each technical record](https://github.com/OpenCarHistory/app/issues/7) | High | S | #3 |
+| [#8 Measure size and loading time on mobile](https://github.com/OpenCarHistory/app/issues/8) | Medium | S | — |
 
-### v0.3 · Passer de l’annonce à un dossier temporaire
+### v0.3 · Go from the listing to a temporary file
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#9 Rechercher par CNIT ou par modèle et filtrer les versions](https://github.com/OpenCarHistory/app/issues/9) | Haute | M | #3, #7 |
-| [#10 Guider la lecture de la carte grise et lever les ambiguïtés](https://github.com/OpenCarHistory/app/issues/10) | Haute | S | #9 |
-| [#11 Comparer deux versions et expliquer les écarts techniques](https://github.com/OpenCarHistory/app/issues/11) | Moyenne | M | #7, #9 |
-| [#12 Créer un dossier de comparaison temporaire et effaçable](https://github.com/OpenCarHistory/app/issues/12) | Haute | M | #2 |
+| [#9 Search by CNIT or model and filter versions](https://github.com/OpenCarHistory/app/issues/9) | High | M | #3, #7 |
+| [#10 Guide users through the registration certificate and resolve ambiguities](https://github.com/OpenCarHistory/app/issues/10) | High | S | #9 |
+| [#11 Compare two versions and explain technical differences](https://github.com/OpenCarHistory/app/issues/11) | Medium | M | #7, #9 |
+| [#12 Create a temporary, erasable comparison file](https://github.com/OpenCarHistory/app/issues/12) | High | M | #2 |
 
-### v0.4 · Consigner les justificatifs du vendeur
+### v0.4 · Record the seller's supporting documents
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#13 Préparer la demande HistoVec à envoyer au vendeur](https://github.com/OpenCarHistory/app/issues/13) | Haute | S | #2 |
-| [#14 Saisir et confirmer les événements provenant de HistoVec](https://github.com/OpenCarHistory/app/issues/14) | Haute | M | #12 |
-| [#15 Relever le résultat et le kilométrage du contrôle technique](https://github.com/OpenCarHistory/app/issues/15) | Haute | M | #12 |
-| [#16 Comparer localement les identifiants des documents](https://github.com/OpenCarHistory/app/issues/16) | Moyenne | S | #12 |
+| [#13 Prepare the HistoVec request to send to the seller](https://github.com/OpenCarHistory/app/issues/13) | High | S | #2 |
+| [#14 Enter and confirm events from HistoVec](https://github.com/OpenCarHistory/app/issues/14) | High | M | #12 |
+| [#15 Record the result and mileage of the roadworthiness inspection](https://github.com/OpenCarHistory/app/issues/15) | High | M | #12 |
+| [#16 Compare document identifiers locally](https://github.com/OpenCarHistory/app/issues/16) | Medium | S | #12 |
 
-### v0.5 · Préparer la décision de déplacement
+### v0.5 · Prepare the decision to travel
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#17 Construire une chronologie vérifiable par véhicule](https://github.com/OpenCarHistory/app/issues/17) | Haute | M | #14, #15 |
-| [#18 Signaler les incohérences de kilométrage sans conclure à une fraude](https://github.com/OpenCarHistory/app/issues/18) | Haute | M | #17 |
-| [#19 Générer une liste de vérifications avant déplacement](https://github.com/OpenCarHistory/app/issues/19) | Haute | M | #13, #17, #18 |
+| [#17 Build a verifiable timeline for each vehicle](https://github.com/OpenCarHistory/app/issues/17) | High | M | #14, #15 |
+| [#18 Flag mileage inconsistencies without concluding fraud](https://github.com/OpenCarHistory/app/issues/18) | High | M | #17 |
+| [#19 Generate a checklist before travelling](https://github.com/OpenCarHistory/app/issues/19) | High | M | #13, #17, #18 |
 
-### v0.6 · Orienter vers les rappels officiels
+### v0.6 · Point to official recalls
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#20 Vérifier la couverture des rappels RappelConso et Safety Gate](https://github.com/OpenCarHistory/app/issues/20) | Haute | M | #1 |
-| [#21 Préparer un catalogue local des campagnes de rappel réutilisables](https://github.com/OpenCarHistory/app/issues/21) | Moyenne | M | #20, #5 |
-| [#22 Présenter les rappels possibles et la vérification constructeur](https://github.com/OpenCarHistory/app/issues/22) | Moyenne | M | #20, #9 |
+| [#20 Check the recall coverage of RappelConso and Safety Gate](https://github.com/OpenCarHistory/app/issues/20) | High | M | #1 |
+| [#21 Prepare a local catalogue of reusable recall campaigns](https://github.com/OpenCarHistory/app/issues/21) | Medium | M | #20, #5 |
+| [#22 Present possible recalls and the manufacturer check](https://github.com/OpenCarHistory/app/issues/22) | Medium | M | #20, #9 |
 
-### v0.7 · Évaluer l’extraction locale facultative
+### v0.7 · Assess optional local extraction
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#23 Étudier la lecture locale de PDF sur téléphone](https://github.com/OpenCarHistory/app/issues/23) | Moyenne | M | #2, #14, #15 |
-| [#24 Prévisualiser et valider les champs extraits d’un document](https://github.com/OpenCarHistory/app/issues/24) | Basse | L | #23, #17 |
+| [#23 Study local PDF reading on phones](https://github.com/OpenCarHistory/app/issues/23) | Medium | M | #2, #14, #15 |
+| [#24 Preview and confirm fields extracted from a document](https://github.com/OpenCarHistory/app/issues/24) | Low | L | #23, #17 |
 
-### v0.8 · Relire et exporter la synthèse
+### v0.8 · Review and export the summary
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#25 Composer une synthèse d’achat lisible sur une page](https://github.com/OpenCarHistory/app/issues/25) | Haute | M | #19, #7 |
-| [#26 Exporter le rapport en PDF sur l’appareil](https://github.com/OpenCarHistory/app/issues/26) | Moyenne | M | #25, #2 |
+| [#25 Compose a readable one-page purchase summary](https://github.com/OpenCarHistory/app/issues/25) | High | M | #19, #7 |
+| [#26 Export the report as a PDF on the device](https://github.com/OpenCarHistory/app/issues/26) | Medium | M | #25, #2 |
 
-### v0.9 · Utiliser l’application en mobilité
+### v0.9 · Use the app on the move
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#27 Rendre le parcours essentiel utilisable hors ligne après chargement](https://github.com/OpenCarHistory/app/issues/27) | Moyenne | L | #8, #12 |
-| [#28 Proposer l’installation Web sur iPhone et Android](https://github.com/OpenCarHistory/app/issues/28) | Moyenne | M | #27 |
-| [#29 Vérifier l’accessibilité et l’ergonomie du parcours mobile](https://github.com/OpenCarHistory/app/issues/29) | Haute | M | #19, #25 |
+| [#27 Make the essential journey usable offline after loading](https://github.com/OpenCarHistory/app/issues/27) | Medium | L | #8, #12 |
+| [#28 Offer Web installation on iPhone and Android](https://github.com/OpenCarHistory/app/issues/28) | Medium | M | #27 |
+| [#29 Check the accessibility and usability of the mobile journey](https://github.com/OpenCarHistory/app/issues/29) | High | M | #19, #25 |
 
-### v1.0 · Valider et publier la première version stable
+### v1.0 · Validate and publish the first stable version
 
-| Issue | Priorité | Effort | Dépend de |
+| Issue | Priority | Effort | Depends on |
 |---|---|---|---|
-| [#30 Vérifier qu’aucune donnée du dossier ne quitte l’appareil](https://github.com/OpenCarHistory/app/issues/30) | Haute | M | #16, #25, #27 |
-| [#31 Rejouer les scénarios d’achat avant mise en production](https://github.com/OpenCarHistory/app/issues/31) | Haute | M | #5, #19, #25, #29, #30 |
-| [#32 Préparer la publication et le retour arrière de la v1.0](https://github.com/OpenCarHistory/app/issues/32) | Haute | S | #31 |
+| [#30 Verify that no file data leaves the device](https://github.com/OpenCarHistory/app/issues/30) | High | M | #16, #25, #27 |
+| [#31 Replay the purchase scenarios before production](https://github.com/OpenCarHistory/app/issues/31) | High | M | #5, #19, #25, #29, #30 |
+| [#32 Prepare the v1.0 release and rollback](https://github.com/OpenCarHistory/app/issues/32) | High | S | #31 |

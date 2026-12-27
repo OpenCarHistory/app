@@ -1,4 +1,4 @@
-// Laboratoire uniquement. Ni sélecteur de fichier ni données d’utilisateur.
+// Laboratory use only. No file picker and no user data.
 import { getDocument, GlobalWorkerOptions } from "./pdf.min.mjs";
 
 const port = new Worker("./pdf.worker.min.mjs", { type: "module" });
@@ -26,19 +26,19 @@ async function inspect(data) {
       text += content.items.map(item => item.str).join(" ");
       page.cleanup();
     }
-    // Reconnaître seulement le témoin du test, ne pas renvoyer de texte.
-    if (!text.trim()) return "sans texte";
-    return text.includes("TEMOIN FICTIF") ? "texte" : "sans témoin";
+    // Recognise only the test marker, do not return any text.
+    if (!text.trim()) return "no text";
+    return text.includes("TEMOIN FICTIF") ? "text" : "no marker";
   } catch (error) {
-    if (error.name === "PasswordException") return "protégé";
-    if (error.name === "InvalidPDFException") return "invalide";
+    if (error.name === "PasswordException") return "protected";
+    if (error.name === "InvalidPDFException") return "invalid";
     throw error;
   } finally {
     await task.destroy();
   }
 }
 
-// Un contexte par essai. Attendre le démarrage du worker avant de couper le réseau.
+// One context per test. Wait for the worker to start before cutting the network.
 port.addEventListener("message", event => {
   if (event.data.action !== "ready") return;
   document.documentElement.dataset.ready = "true";
@@ -47,7 +47,7 @@ port.addEventListener("message", event => {
     let timer;
     try {
       const deadline = new Promise(resolve => {
-        timer = setTimeout(() => resolve("délai"), 3000);
+        timer = setTimeout(() => resolve("timeout"), 3000);
       });
       const data = Uint8Array.fromBase64(encoded);
       const work = stall ? new Promise(() => {}) : inspect(data);

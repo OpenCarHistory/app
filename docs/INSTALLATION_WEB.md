@@ -1,30 +1,30 @@
-# Ouvrir OpenCarHistory depuis l’écran d’accueil
+# Opening OpenCarHistory from the home screen
 
-L’application reste utilisable dans le navigateur. Aucune boutique ni création de compte. L’icône lance la page d’accueil et ne donne accès à aucun ancien dossier. Installer un raccourci ne garantit pas la disponibilité hors ligne.
+The app remains usable in the browser. No app store and no account. The icon opens the home page and gives access to no earlier file. Installing a shortcut does not guarantee offline availability.
 
-## iPhone avec Safari
+## iPhone with Safari
 
-1. Ouvrir le site en HTTPS dans Safari. Ouvrir le menu de partage, puis choisir « Sur l’écran d’accueil ». Si nécessaire, rechercher cette commande parmi les actions proposées.
-2. Si l’option « Ouvrir comme app web » apparaît, l’activer. Vérifier le nom OpenCarHistory et toucher « Ajouter ».
-3. Lancer l’icône en ligne. Dans « Hors ligne », préparer la copie depuis cette fenêtre. Safari et l’application ajoutée à l’accueil peuvent utiliser des stockages distincts.
-4. Pour retirer l’application, supprimer la copie publique depuis « Hors ligne », puis maintenir l’icône et choisir l’action de suppression. Vérifier séparément les données de site dans les réglages de Safari si nécessaire.
+1. Open the site over HTTPS in Safari. Open the share menu, then choose "Add to Home Screen". If necessary, look for this command among the available actions.
+2. If the "Open as Web App" option appears, turn it on. Check the name OpenCarHistory and tap "Add".
+3. Launch the icon while online. In "Hors ligne" (offline), prepare the copy from this window. Safari and the app added to the home screen may use separate storage.
+4. To remove the app, delete the public copy from "Hors ligne", then hold the icon and choose the delete action. If necessary, check the site data separately in Safari's settings.
 
-## Android avec Chrome
+## Android with Chrome
 
-1. Ouvrir le site en HTTPS dans Chrome. Dans le menu, choisir « Ajouter à l’écran d’accueil » ou « Installer l’application ». Confirmer l’installation si elle est proposée.
-2. Si seul « Créer un raccourci » est disponible, celui-ci peut simplement ouvrir un onglet. Lancer l’icône en ligne et vérifier « Hors ligne ».
-3. Pour désinstaller, supprimer d’abord la copie publique. Maintenir l’icône puis choisir « Désinstaller » ou ouvrir les informations de l’application. Pour un simple raccourci, choisir « Retirer ». Les données de site peuvent rester dans Chrome.
+1. Open the site over HTTPS in Chrome. In the menu, choose "Add to Home screen" or "Install app". Confirm the installation if it is offered.
+2. If only "Create shortcut" is available, it may simply open a tab. Launch the icon while online and check "Hors ligne".
+3. To uninstall, delete the public copy first. Hold the icon, then choose "Uninstall" or open the app information. For a simple shortcut, choose "Remove". Site data may remain in Chrome.
 
-## Avant la visite
+## Before the visit
 
-Après la [préparation hors ligne](HORS_LIGNE.md), fermer toutes les fenêtres avant toute saisie et lancer à nouveau l’icône sans réseau. Vérifier une recherche puis ouvrir une fiche. Si l’appareil manque d’espace ou qu’une mise à jour est en attente, refaire la vérification en ligne. Les liens officiels nécessitent une connexion et une confirmation avant ouverture.
+After [preparing offline use](HORS_LIGNE.md), close every window before entering any data and launch the icon again without a network. Check a search, then open a record. If the device is short of space or an update is pending, repeat the check online. Official links need a connection and a confirmation before opening.
 
-Un rechargement ou la fermeture de l’application fait perdre les dossiers. Quitter une page ne garantit pas l’effacement physique de sa mémoire. Utiliser les commandes d’effacement avant de quitter un appareil partagé. Désinstaller ne supprime pas les PDF déjà enregistrés.
+Reloading or closing the app loses the files. Leaving a page does not guarantee that its memory is physically erased. Use the erase commands before leaving a shared device. Uninstalling does not delete PDFs already saved.
 
-## Contrôles de développement
+## Development checks
 
-Le [manifeste](../web/manifest.webmanifest) utilise des chemins relatifs. Sur le build du dépôt, l’identifiant, le périmètre et l’adresse de démarrage se résolvent tous vers `/app/`. Les trois PNG proviennent du [dessin original](ICONE.svg). L’icône tactile fait 180 px, les icônes du manifeste 192 et 512 px. Aucun identifiant de dossier ne figure dans l’adresse.
+The [manifest](../web/manifest.webmanifest) uses relative paths. On the repository's build, the identifier, scope and start address all resolve to `/app/`. The three PNGs come from the [original drawing](ICONE.svg). The touch icon is 180 px, the manifest icons 192 and 512 px. No file identifier appears in the address.
 
-Après `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`, exécuter `python3 -B tools/check_install.py` avec Chromium 156 et Playwright Python 1.62. L’essai local vérifie les chemins, les dimensions, le chargement du manifeste, l’ouverture autonome avec le mode application de Chromium, le retour dans l’interface, les zones système simulées et une hauteur réduite pendant la saisie à 390 px de large. L’ouverture de la notice ADEME est interceptée sans requête au site.
+After `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`, run `python3 -B tools/check_install.py` with Chromium 156 and Playwright for Python 1.62. The local test checks the paths, dimensions, manifest loading, standalone opening with Chromium's app mode, going back within the interface, simulated system areas and a reduced height during input at a width of 390 px. Opening the ADEME dataset page is intercepted without a request to the site.
 
-Les intitulés des menus varient selon le système. Les gestes d’installation et de retrait, le clavier virtuel natif, les encoches, le bouton Retour du système et le passage au navigateur externe restent à vérifier sur de vrais iPhone et Android. La simulation ne crée aucune installation permanente.
+Menu labels vary by system. Installation and removal gestures, the native virtual keyboard, notches, the system Back button and the switch to the external browser remain to be checked on a real iPhone and Android phone. The simulation creates no permanent installation.

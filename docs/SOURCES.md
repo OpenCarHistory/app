@@ -1,28 +1,28 @@
-# Sources pour préparer un achat en France
+# Sources for preparing a purchase in France
 
-**État du 24 décembre 2026 · étude partielle, issue [#1](https://github.com/OpenCarHistory/app/issues/1).**
-Pour comparer des types, on dispose du lot ADEME de mars 2015. Pour vérifier une voiture précise, il faut revenir aux pièces que le vendeur accepte de montrer. Aucune ligne du catalogue ne permet de retrouver un titulaire, de certifier un kilométrage ou d’écarter un sinistre.
+**Status on 24 December 2026 · partial study, issue [#1](https://github.com/OpenCarHistory/app/issues/1).**
+To compare types, the ADEME dataset of March 2015 is available. To check a specific car, you have to go back to the documents the seller agrees to show. No row in the catalogue can be used to find a registered keeper, certify a mileage or rule out an accident.
 
-## Ce qui a été vérifié
+## What was checked
 
-Contrôle hors ligne sur le dépôt à la révision `57a71cd` le 24 décembre 2026. Le réseau de préparation ne permettait pas de consulter les portails officiels. Les liens sont des points de départ pour la revue, pas des attestations d’accès. La date de contrôle du dépôt ne vaut pour aucune page distante.
+Offline check of the repository at revision `57a71cd` on 24 December 2026. The setup network did not allow the official portals to be viewed. The links are starting points for the review, not proof of access. The date the repository was checked does not apply to any remote page.
 
-| Critère | ADEME · véhicules commercialisés en France |
+| Criterion | ADEME · vehicles sold in France |
 |---|---|
-| Références | [Notice data.gouv.fr](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) · [ZIP de l’édition 40](https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/20151015-121340/fic_etiq_edition_40-mars-2015.zip) · [convertisseur](../tools/catalog.py) |
-| Périmètre et période | Catalogue français de mars 2015. Une ligne décrit un type homologué. Ni intervalle de fabrication ni date d’immatriculation déductibles de cette édition. |
-| Accès, cadence, coût | ZIP à la préparation explicite, CSV Windows-1252 séparé par des points-virgules selon le convertisseur. Instantané figé, aucune synchronisation. Lecture locale gratuite, sans clé ni quota applicatif. Cadence amont, disponibilité et quotas de téléchargement à confirmer. |
-| Provenance | SHA-256 du ZIP attendu par le convertisseur `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. ZIP non retéléchargé. SHA-256 mesuré sur [le JSON](../assets/ademe.json) `f390fb0b4ee60872915341a000a532ac32b6232c38476f72ab54b3343214043d`. |
-| Réutilisation | [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) déclarée dans le [README](../README.md). Conserver le crédit ADEME, l’édition, le lien et la description des transformations. Relever sur la notice la version exacte, les conditions de transformation et de redistribution et les mentions requises avant toute extension. Aucune licence du code n’en découle. |
-| Décision | Conserver le lot local existant. Onze chaînes par ligne, espaces de bord retirés. Garder toutes les correspondances CNIT, comparer aussi TVV, énergie, puissance et boîte. Ne jamais agréger par nom commercial. |
+| References | [data.gouv.fr dataset page](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) · [ZIP of edition 40](https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/20151015-121340/fic_etiq_edition_40-mars-2015.zip) · [converter](../tools/catalog.py) |
+| Scope and period | French catalogue of March 2015. A row describes an approved type. Neither a manufacturing range nor a registration date can be inferred from this edition. |
+| Access, frequency, cost | ZIP during explicit preparation, Windows-1252 CSV separated by semicolons according to the converter. Frozen snapshot, no synchronisation. Free local reading, with no key or application quota. Upstream frequency, availability and download quotas to be confirmed. |
+| Provenance | SHA-256 of the ZIP expected by the converter `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. ZIP not downloaded again. SHA-256 measured on [the JSON](../assets/ademe.json) `f390fb0b4ee60872915341a000a532ac32b6232c38476f72ab54b3343214043d`. |
+| Reuse | [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence) declared in the [README](../README.md). Keep the ADEME credit, edition, link and description of the transformations. On the dataset page, record the exact version, the conditions for transformation and redistribution and the required notices before any extension. No code licence follows from it. |
+| Decision | Keep the existing local dataset. Eleven strings per row, leading and trailing spaces removed. Keep every CNIT match and also compare TVV, fuel, power and gearbox. Never aggregate by commercial name. |
 
-### Risque mesuré sur le lot complet
+### Risk measured on the full dataset
 
-Sur 20 880 lignes, 20 819 CNIT distincts. **61 CNIT ont chacun deux lignes**. Pour 57 paires le code énergie change, pour 4 le TVV change. Le nom commercial est identique dans chacune des 61 paires. Même en ajoutant ce nom au CNIT, on perdrait 61 lignes en ne conservant qu’un résultat par clé. Le fait que CNIT, TVV et énergie distinguent ici les lignes ne garantit rien sur un autre lot.
+Out of 20,880 rows, 20,819 distinct CNIT codes. **61 CNIT codes each have two rows**. For 57 pairs the fuel code changes, for 4 the TVV changes. The commercial name is identical in each of the 61 pairs. Even adding this name to the CNIT, 61 rows would be lost by keeping only one result per key. The fact that CNIT, TVV and fuel distinguish the rows here guarantees nothing about another dataset.
 
-Les mêmes 56 lignes ont des champs puissance, consommation et CO₂ vides. Ne pas les remplacer par zéro. Ces effectifs décrivent le fichier inclus et ne mesurent aucune couverture du parc français.
+The same 56 rows have empty power, consumption and CO₂ fields. Do not replace them with zero. These counts describe the bundled file and measure no coverage of the cars on French roads.
 
-Reproduire à la racine, sans téléchargement, avec Python 3.
+Reproduce from the root, without a download, with Python 3.
 
 ```bash
 python3 tools/catalog.py
@@ -48,63 +48,63 @@ print(sum(not (r[4] or r[7] or r[8]) for r in rows))
 PY
 ```
 
-## Registre des pistes à vérifier à la source
+## Register of options to check at the source
 
-Pour **chaque ligne** ci-dessous, date de consultation distante, période exacte, fréquence de mise à jour, licence, droits de téléchargement, transformation et redistribution, prix et quotas restent **non vérifiés**. Aucun import, appel automatique ou droit de republication n’est présumé. Les territoires, formats et clés sont des cibles de vérification. Pour chaque lot, compléter ces champs sur la ressource exacte, y compris les éventuelles exceptions et dates de retrait. Pour un parcours manuel, relever les conditions de consultation et ne conserver aucun document.
+For **every row** below, the remote viewing date, exact period, update frequency, licence, rights to download, transform and redistribute, price and quotas remain **unverified**. No import, automatic call or right to republish is assumed. Territories, formats and keys are targets to check. For each dataset, complete these fields on the exact resource, including any exceptions and withdrawal dates. For a manual journey, record the viewing conditions and keep no document.
 
-| Fournisseur ou guichet à examiner | Territoire, période et granularité visés | Accès, format et clés à contrôler | Décision proposée et risque |
+| Provider or service to examine | Target territory, period and granularity | Access, format and keys to check | Proposed decision and risk |
 |---|---|---|---|
-| ADEME · [archives](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | France, édition 2014 à identifier, type | Relever URL du lot, date d’édition, fichier, encodage, colonnes CNIT et TVV, unités et cycle | Vérification préalable à #4. L’empreinte et la licence de 2015 ne valident pas 2014. |
-| ADEME · [Car Labelling](https://carlabelling.ademe.fr/) et [portail de données](https://data.ademe.fr/) | France, catalogues plus récents, version | Distinguer consultation et export documenté. Chercher dictionnaire, identifiant stable, CNIT, TVV, énergie, boîte, puissance des hybrides et cycle | Différer pour #6. Vérifier la disponibilité réelle du couple et des régimes. Ne pas comparer directement NEDC et WLTP. |
-| Agence européenne pour l’environnement · [catalogue](https://www.eea.europa.eu/en/datahub) | Europe, suivi du CO₂ des voitures neuves par année et pays, chercher la France | Repérer lot final et format, type, variante, version, pays et cycle. Écarter toute donnée individuelle | Étudier pour #6. Une immatriculation statistique ne démontre ni finition ni historique. Ne pas supposer l’équivalence d’un identifiant européen au CNIT. |
-| Ministère de l’Intérieur · [HistoVec acheteur](https://histovec.interieur.gouv.fr/histovec/acheteur) · [Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/R68264) | France, exemplaire, événements visibles à la consultation | Partage volontaire du vendeur. Vérifier les rubriques, dates, périmètre des sinistres et limites de l’historique sur la notice publique | Renvoi puis saisie volontaire des seuls faits observés. Ne jamais aspirer ou enregistrer un lien de partage. Un événement de titularité ne donne pas un compte de propriétaires. |
-| Ministère de l’Intérieur · [France Titres, immatriculation](https://immatriculation.ants.gouv.fr/) · [CNIL](https://www.cnil.fr/) | France, SIV, dossier administratif individuel | Rechercher la notice du traitement, les destinataires habilités et les conditions d’accès. Plaque et VIN à exclure des requêtes | Exclure l’interrogation du SIV. Demander au vendeur les seuls champs techniques nécessaires. Aucune recherche de personne. |
-| [Service Public, contrôle technique](https://www.service-public.gouv.fr/particuliers/vosdroits/F2878) · [UTAC-OTC](https://www.utac-otc.com/) | France, voiture particulière, contrôle daté | Distinguer information réglementaire, statistiques et PV montré par le vendeur. Vérifier résultat, unité, date et contre-visite | Lien d’information et saisie volontaire du PV. « CT passé » reste à vérifier. Aucun diagnostic à partir d’une statistique. |
-| DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | France, avis et révisions, catégorie automobile à isoler | Examiner formats proposés, référence de campagne, marque, modèle, lots, dates de fabrication et de commercialisation | Différer l’import pour #20. Un modèle homonyme ou une période de vente ne suffit pas. |
-| Commission européenne · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | Europe, alertes par produit et pays | Vérifier export, identifiant d’alerte, références constructeur, pays concernés, dates de production, rectifications et retraits | Étudier le chevauchement avec RappelConso. Deux avis peuvent décrire une seule campagne. Ne pas compter deux réparations. |
-| Constructeurs · [Renault France](https://www.renault.fr/) et [Peugeot France](https://www.peugeot.fr/) | Marché français, modèle et campagne, véhicule précis à confirmer | Rechercher la page « campagnes de rappel » par marque et sa portée, ou la procédure réseau. Vérifier les données requises et l’interprétation du résultat | Simple renvoi après validation du domaine et de la procédure. L’utilisateur effectue la vérification hors application. Aucun VIN prérempli. Demander une preuve d’intervention. |
-| Constructeur · notice technique ou certificat de conformité montré par le vendeur | Marché, variante et période exacts | Contrôler version du document, TVV, code moteur, boîte, unité et régime. Relever la page consultée | Saisie volontaire. Pas de copie de catalogue commercial. Une brochure peut couvrir plusieurs moteurs. |
+| ADEME · [archives](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | France, 2014 edition to be identified, type | Record the dataset URL, edition date, file, encoding, CNIT and TVV columns, units and cycle | Check before #4. The 2015 checksum and licence do not validate 2014. |
+| ADEME · [Car Labelling](https://carlabelling.ademe.fr/) and [data portal](https://data.ademe.fr/) | France, more recent catalogues, version | Distinguish viewing from a documented export. Look for a dictionary, stable identifier, CNIT, TVV, fuel, gearbox, hybrid power and cycle | Defer to #6. Check whether torque and engine speeds are really available. Do not compare NEDC and WLTP directly. |
+| European Environment Agency · [catalogue](https://www.eea.europa.eu/en/datahub) | Europe, CO₂ monitoring of new cars by year and country, look for France | Find the final dataset and format, type, variant, version, country and cycle. Discard any individual data | Study for #6. A statistical registration demonstrates neither trim level nor history. Do not assume that a European identifier is equivalent to the CNIT. |
+| Ministry of the Interior · [HistoVec for buyers](https://histovec.interieur.gouv.fr/histovec/acheteur) · [Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/R68264) | France, individual car, events visible when viewed | Voluntary sharing by the seller. Check the sections, dates, scope of accidents and limits of the history in the public notice | Link, then voluntary entry of only the facts observed. Never scrape or save a sharing link. A registered-keeper event does not give a count of owners. |
+| Ministry of the Interior · [France Titres, registration](https://immatriculation.ants.gouv.fr/) · [CNIL](https://www.cnil.fr/) | France, SIV (vehicle registration system), individual administrative record | Look for the processing notice, authorised recipients and access conditions. Exclude plate and VIN from requests | Exclude SIV queries. Ask the seller only for the technical fields needed. No search for a person. |
+| [Service Public, roadworthiness inspection](https://www.service-public.gouv.fr/particuliers/vosdroits/F2878) · [UTAC-OTC](https://www.utac-otc.com/) | France, passenger car, dated inspection | Distinguish regulatory information, statistics and the report shown by the seller. Check the result, unit, date and re-inspection | Information link and voluntary entry of the report. "CT passé" (inspection passed) remains to be verified. No diagnosis from a statistic. |
+| DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | France, notices and revisions, automotive category to be isolated | Examine the formats offered, campaign reference, make, model, batches, manufacturing and sale dates | Defer the import to #20. A model with the same name or a sales period is not enough. |
+| European Commission · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | Europe, alerts by product and country | Check the export, alert identifier, manufacturer references, countries concerned, production dates, corrections and withdrawals | Study the overlap with RappelConso. Two notices may describe a single campaign. Do not count two repairs. |
+| Manufacturers · [Renault France](https://www.renault.fr/) and [Peugeot France](https://www.peugeot.fr/) | French market, model and campaign, specific vehicle to be confirmed | Look for the "campagnes de rappel" (recall campaigns) page by make and its scope, or the dealer network procedure. Check the data required and how to interpret the result | Simple link after validating the domain and procedure. The user makes the check outside the app. No prefilled VIN. Ask for evidence of the work. |
+| Manufacturer · technical sheet or certificate of conformity shown by the seller | Exact market, variant and period | Check the document version, TVV, engine code, gearbox, unit and engine speed. Record the page viewed | Voluntary entry. No copy of a commercial catalogue. A brochure may cover several engines. |
 
-### Accidents statistiques, hors historique individuel
+### Accident statistics, outside individual history
 
-| Fournisseur à consulter | Périmètre et accès à vérifier | Décision |
+| Provider to consult | Scope and access to check | Decision |
 |---|---|---|
-| ONISR · [observatoire national](https://www.onisr.securite-routiere.gouv.fr/) · rechercher les fichiers BAAC | France, séries par année, accidents corporels, fichiers et définitions à vérifier. Même statut documentaire et juridique en attente que ci-dessus. | Exclure du dossier. Une clé d’accident statistique, un lieu, un modèle ou une date ne permettent aucune attribution à un exemplaire. Aucun croisement avec les pièces du vendeur. |
+| ONISR · [national road safety observatory](https://www.onisr.securite-routiere.gouv.fr/) · look for the BAAC files | France, yearly series, accidents involving injury, files and definitions to be checked. Same pending documentary and legal status as above. | Exclude from the file. A statistical accident key, place, model or date allows no attribution to an individual car. No cross-referencing with the seller's documents. |
 
-## Quelle preuve demander ?
+## Which evidence should you ask for?
 
-« Absent » vise les onze colonnes de mars 2015. Une autre source reste à qualifier avant d’être présentée comme ouverte. Une déclaration du vendeur et une pièce consultée sont deux origines distinctes.
+"Missing" refers to the eleven columns of March 2015. Any other source still has to be qualified before being presented as open. A statement from the seller and a document you have seen are two distinct origins.
 
-| Information | Catalogue local ou calcul | À demander au vendeur | Limite, accès réservé ou inconnue |
+| Information | Local catalogue or calculation | To ask the seller | Limit, restricted access or unknown |
 |---|---|---|---|
-| Plaque | Absente | Champs techniques utiles du certificat | Aucune consultation SIV par plaque |
-| VIN | Absent | Vérification visuelle de concordance sur place | Aucune transmission ou conservation dans l’application |
-| CNIT | Code de type | Rubrique D.2.1 si renseignée | Plusieurs lignes possibles |
-| Variante | TVV, marque, nom | Type, variante et version du certificat | Finition et options à confirmer |
-| Motorisation | Code énergie, désignation | Code moteur, fiche de la variante | L’énergie ne suffit pas à identifier le moteur |
-| Boîte | Code ADEME brut | Type et nombre de rapports | Décodage à vérifier par édition |
-| Puissance | kW, ch métriques ≈ kW × 1,3596216173 | Fiche moteur | Ni puissance fiscale ni nécessairement puissance cumulée hybride |
-| Couple et plage de régime | Absents | Valeur en Nm et intervalle en tr/min pour ce moteur | Indéductibles de la seule puissance maximale |
-| Masse | Minimum et maximum en ordre de marche, kg | Caractéristiques de la version | Charge réelle inconnue |
-| Rapport ch/t | ch × 1 000 / masse minimale en kg, si positive et puissance connue | Confirmer la variante | Calcul théorique, dépend de la borne |
-| Consommation | Mixte homologuée, L/100 km | Cycle et version | Usage réel inconnu, ne pas classer des cycles incompatibles |
-| Émissions | CO₂ mixte, g/km | Valeur et cycle du document | Autres polluants absents de l’extrait |
-| Rappels | Absents, avis publics à étudier | Confirmation constructeur, justificatif daté | Application et réalisation à confirmer séparément |
-| CT | Absent | Dernier PV et éventuelle contre-visite | Résultat inconnu sans pièce lisible |
-| Kilométrage | Absent | Relevés datés avec unité, PV et entretien | Lecture ponctuelle, continuité non garantie |
-| Changements de titulaire | Absents | Événements effectivement visibles dans le rapport partagé | Ne pas déduire un nombre de propriétaires |
-| Sinistres | Absents | Mentions visibles, expertises et réparations documentées | Un dossier vide ou partiel n’écarte aucun accident |
+| Licence plate | Missing | Useful technical fields from the certificate | No SIV lookup by plate |
+| VIN | Missing | Visual check on site that it matches | No transmission or storage in the app |
+| CNIT | Type code | Field D.2.1 if filled in | Several rows possible |
+| Variant | TVV, make, name | Type, variant and version on the certificate | Trim level and options to be confirmed |
+| Engine | Fuel code, name | Engine code, variant's technical sheet | Fuel is not enough to identify the engine |
+| Gearbox | Raw ADEME code | Type and number of gears | Decoding to be checked for each edition |
+| Power | kW, metric horsepower ≈ kW × 1.3596216173 | Engine technical sheet | Neither fiscal power nor necessarily a hybrid's combined power |
+| Torque and engine-speed range | Missing | Value in Nm and range in rpm for this engine | Cannot be inferred from maximum power alone |
+| Mass | Minimum and maximum in running order, kg | Specifications of the version | Actual load unknown |
+| ch/t ratio | Metric horsepower × 1,000 / minimum mass in kg, if positive and power known | Confirm the variant | Theoretical calculation, depends on the bound |
+| Consumption | Type-approved combined, L/100 km | Cycle and version | Real use unknown, do not rank incompatible cycles |
+| Emissions | Combined CO₂, g/km | Value and cycle in the document | Other pollutants missing from the extract |
+| Recalls | Missing, public notices to be studied | Manufacturer confirmation, dated evidence | Applicability and completion to be confirmed separately |
+| Roadworthiness inspection | Missing | Latest report and any re-inspection | Result unknown without a legible document |
+| Mileage | Missing | Dated readings with unit, inspection reports and servicing | Point-in-time reading, continuity not guaranteed |
+| Changes of registered keeper | Missing | Events actually visible in the shared report | Do not infer a number of owners |
+| Accidents | Missing | Visible entries, expert assessments and documented repairs | An empty or partial record rules out no accident |
 
-## Protocole avant de retenir un nouveau lot
+## Protocol before selecting a new dataset
 
-1. Sur la page primaire, relever producteur, ressource exacte, date de consultation, version, territoire, période couverte, cadence et corrections. Archiver la référence des conditions applicables, y compris attribution, téléchargement, modification, redistribution, quotas et coût. Arrêter si les droits nécessaires restent incertains ou si un paiement est requis.
-2. Sur un lot public autorisé sans identifiants individuels, figer le SHA-256, l’encodage, le séparateur et le dictionnaire. Convertir deux fois hors ligne et comparer les sorties. Mesurer les effectifs, valeurs absentes, unités et collisions sur le lot entier.
-3. Pour chaque édition, examiner dans l’ordre source les dix premières clés uniques, les dix premières clés ambiguës et les dix premières lignes incomplètes, ou toutes si moins nombreuses. Comparer les lignes originales et les champs lus. Compter séparément correspondances confirmées, contradictoires et indécidables. Cet échantillon ciblé ne donne pas un taux de couverture.
-4. Pour les rappels, prendre les dix premiers avis automobiles par référence triée de chaque lot autorisé. Vérifier manuellement référence, version, pays et fenêtre de fabrication. Inclure des contre-exemples synthétiques de modèle homonyme, fabrication hors période, date inconnue, doublon traduit et avis retiré. Un résultat demeure une piste à vérifier auprès de la marque.
-5. Pour les démarches individuelles, se limiter aux notices publiques et à des relevés fictifs hors ligne. Tester pièce absente, résultat ambigu et deux relevés contradictoires. Ne jamais soumettre de plaque, VIN ou document à un portail pour tester. Publier uniquement les constats agrégés et les limites.
+1. On the primary page, record the producer, exact resource, date viewed, version, territory, period covered, frequency and corrections. Archive the reference of the applicable conditions, including attribution, download, modification, redistribution, quotas and cost. Stop if the necessary rights remain uncertain or if payment is required.
+2. On an authorised public dataset without individual identifiers, freeze the SHA-256, encoding, separator and dictionary. Convert twice offline and compare the outputs. Measure the counts, missing values, units and collisions on the whole dataset.
+3. For each edition, examine in source order the first ten unique keys, the first ten ambiguous keys and the first ten incomplete rows, or all of them if there are fewer. Compare the original rows with the fields read. Count confirmed, contradictory and undecidable matches separately. This targeted sample does not give a coverage rate.
+4. For recalls, take the first ten automotive notices by sorted reference from each authorised dataset. Manually check the reference, version, country and manufacturing window. Include synthetic counter-examples of a model with the same name, manufacture outside the period, an unknown date, a translated duplicate and a withdrawn notice. A result remains a lead to check with the make.
+5. For individual procedures, use only public notices and fictional offline records. Test a missing document, an ambiguous result and two contradictory readings. Never submit a plate, VIN or document to a portal for testing. Publish only aggregated findings and limits.
 
-## Trois intégrations recommandées
+## Three recommended integrations
 
-1. **Demande HistoVec et dernier PV** — Aider immédiatement l’acheteur sans identification exacte. Texte local et lien officiel après vérification, faisabilité élevée, coût applicatif nul. Le partage et la lisibilité des pièces restent incertains.
-2. **Relevés manuels datés du CT** — Comparer des lectures de compteur et préparer les questions. Faisabilité moyenne, calcul local gratuit, avec gestion des corrections, unités et dates incertaines. Aucun besoin d’extraction de PDF.
-3. **Deuxième édition ADEME** — Élargir les variantes recherchables. Faisabilité conditionnelle à la revue du lot 2014, de ses droits et du poids mobile. Import statique sans service payant uniquement si ces contrôles aboutissent. Préserver les ambiguïtés entre éditions.
+1. **HistoVec request and latest inspection report** — Helps the buyer immediately without exact identification. Local text and official link after checking, high feasibility, no application cost. Whether documents are shared and legible remains uncertain.
+2. **Dated manual inspection readings** — Compare odometer readings and prepare the questions. Medium feasibility, free local calculation, with handling of corrections, units and uncertain dates. No PDF extraction needed.
+3. **Second ADEME edition** — Broadens the searchable variants. Feasibility depends on the review of the 2014 dataset, its rights and its mobile size. Static import with no paid service, only if these checks succeed. Preserve ambiguities between editions.

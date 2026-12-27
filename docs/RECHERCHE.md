@@ -1,29 +1,29 @@
-# Chercher une version
+# Searching for a version
 
-Dans « Marque et modèle », rechercher par exemple `Mégane dCi`. Dans « CNIT (D.2.1) », saisir tout ou partie du code de type. Les égalités passent avant les correspondances partielles et toutes les lignes restent disponibles. Un code partagé peut couvrir plusieurs variantes. Ne pas saisir de plaque ni de VIN dans la recherche.
+In "Marque et modèle" (make and model), search for `Mégane dCi`, for example. In "CNIT (D.2.1)", enter all or part of the type code. Exact matches come before partial ones and every row stays available. A shared code can cover several variants. Do not enter a licence plate or VIN in the search.
 
-Le bouton « Filtres » à droite de la saisie permet de combiner énergie, code de boîte, plage de puissance en kW (bornes incluses) et édition. Les codes inconnus restent bruts. Un critère actif écarte les versions où la valeur manque. L’édition de mars 2015 est la seule chargée. La date d’édition ne date ni la fabrication ni l’immatriculation.
+The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The March 2015 edition is the only one loaded. The edition date dates neither manufacture nor registration.
 
-Changer de mode vide la saisie. Les filtres restent actifs. Réinitialiser les filtres conserve le texte saisi et les fiches cochées. « Vider » retire les sélections. Une recherche infructueuse ne prouve pas qu’un modèle n’existe pas.
+Changing mode clears the input. The filters stay active. Resetting the filters keeps the text entered and the ticked records. "Vider" (empty) removes the selections. An unsuccessful search does not prove that a model does not exist.
 
-Chaque fiche et le comparatif donnent la provenance, la licence déclarée et la notice publique disponible pour leur édition. L’ouverture du site nécessite une confirmation. Aucun texte de recherche ne figure dans le lien.
+Each record and the comparison give the provenance, declared licence and public dataset page available for their edition. Opening the site requires a confirmation. No search text appears in the link.
 
-## Carte grise ou plaque seule ?
+## Registration certificate, or only a plate?
 
-Ouvrir le guide depuis la recherche vide, la recherche sans résultat, une fiche ou le comparatif. Avec la seule plaque, demander la marque et le modèle, puis éventuellement le code D.2.1. Ne pas demander de photo du certificat. Le guide n’a aucun champ de saisie et ne fait aucune requête.
+Open the guide from the empty search, a search with no result, a record or the comparison. With only the plate, ask for the make and model, then possibly the D.2.1 code. Do not ask for a photo of the certificate. The guide has no input field and makes no request.
 
-L’encadré fictif reprend uniquement le repère « D.2.1 · CNIT » déjà utilisé dans la recherche. Les autres indications du comparatif décrivent les colonnes du [catalogue](CATALOGUE.md). Avant d’étendre le schéma, vérifier les définitions et l’applicabilité des rubriques dans l’[arrêté du 9 février 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020237165/) et la [directive 1999/37/CE](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:31999L0037). Ces deux références restent à consulter, leur accès a été refusé dans l’environnement de préparation.
+The fictional box shows only the "D.2.1 · CNIT" marker already used in the search. The other indications in the comparison describe the [catalogue](CATALOGUE.md) columns. Before extending the schema, check the definitions and applicability of the fields in the [order of 9 February 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020237165/) and [Directive 1999/37/EC](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:31999L0037). Both references still have to be consulted, as access to them was refused in the preparation environment.
 
-**Essai avec le catalogue de mars 2015.** Rechercher le CNIT de type public `M10LEXVP000Y688`, cocher les deux lignes et ouvrir « Comparer les 2 ». La virgule et le point dans les variantes ne prouvent pas une différence mécanique. Inverser les colonnes, ouvrir et fermer le guide. Les deux lignes restent dans l’ordre choisi et le statut reste « Version à confirmer ».
+**Test with the March 2015 catalogue.** Search for the public type CNIT `M10LEXVP000Y688`, tick both rows and open "Comparer les 2" (compare the 2). The comma and the full stop in the variants do not prove a mechanical difference. Swap the columns, then open and close the guide. Both rows stay in the chosen order and the status remains "Version à confirmer" (version to be confirmed).
 
-Le comparatif propose une vérification à la fois, en privilégiant le CNIT puis les caractères du type, de la variante et de la version. Les valeurs manquantes ne départagent jamais les candidats. Parmi les 61 paires de CNIT partagés de cette édition, le [test du guide](../test/registration_guide_test.dart) distingue trois cas.
+The comparison suggests one check at a time, giving priority to the CNIT, then to the characters of the type, variant and version. Missing values never decide between candidates. Among this edition's 61 pairs with a shared CNIT, the [guide test](../test/registration_guide_test.dart) distinguishes three cases.
 
-- 57 paires présentent les mêmes codes d’énergie dans un ordre différent. Pour 18 d’entre elles la puissance diffère également. Demander à quelle énergie correspond chaque puissance, sans conclure sur le seul ordre des codes.
-- Trois paires diffèrent par la ponctuation du type, de la variante et de la version.
-- Une paire présente des caractères alphanumériques distincts dans ce champ. Relire ces caractères avec le vendeur.
+- 57 pairs have the same fuel codes in a different order. For 18 of them the power also differs. Ask which fuel each power figure corresponds to, without drawing a conclusion from the order of the codes alone.
+- Three pairs differ in the punctuation of the type, variant and version.
+- One pair has different alphanumeric characters in that field. Reread those characters with the seller.
 
-## Lire le comparatif
+## Reading the comparison
 
-Les écarts suivent l’ordre des colonnes, droite moins gauche. « Inverser les colonnes » modifie cet ordre dans le comparatif ouvert, sans modifier la sélection. La puissance en kW, la masse minimale en kg et le rapport ch/t se comparent quand les deux valeurs sont disponibles. La consommation et les émissions restent visibles séparément puisque le schéma v1 ne donne pas les cycles de mesure. Les conversions sont effectuées avant arrondi à l’affichage.
+Differences follow the column order, right minus left. "Inverser les colonnes" (swap columns) changes this order in the open comparison without changing the selection. Power in kW, minimum mass in kg and the ch/t ratio (metric horsepower per tonne) are compared when both values are available. Consumption and emissions remain visible separately because schema v1 does not give the measurement cycles. Conversions are made before rounding for display.
 
-Pour préparer les questions au constructeur, consulter le [guide de vérification des rappels](RAPPELS.md).
+To prepare questions for the manufacturer, see the [recall checking guide](RAPPELS.md).
