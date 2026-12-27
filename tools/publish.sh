@@ -24,7 +24,7 @@ check_source() {
 }
 # Refuse to publish new local files, including untracked documents.
 files=(.gitignore .github/workflows/pages.yml AGENTS.md LICENSE README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart test/seller_request_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
-files+=(tools/test_catalog.py)
+files+=(tools/test_catalog.py tools/test_workflow.py)
 for f in "${files[@]}"; do
   check_source "$f"
 done
@@ -68,7 +68,7 @@ for f in lib/identifiers.dart test/identifiers_test.dart tools/check_identifiers
   check_source "$f"
   files+=("$f")
 done
-echo "Creating the public repository $target and enabling GitHub Pages."
+echo "Creating the public repository $target and enabling GitHub Pages. The site is not published yet."
 id=$(gh api user --jq .id)
 git init -q -b main
 git add -- "${files[@]}"
@@ -77,7 +77,10 @@ gh repo create "$target" --public --description "Local car comparison tool built
 git remote add origin "$url.git"
 git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' push -u origin main
 if ! gh api --method POST "repos/$target/pages" -f build_type=workflow --silent; then
-  echo "Code published. In $url/settings/pages choose GitHub Actions and rerun the workflow." >&2
+  echo "Code pushed, but GitHub Pages is not enabled and the site is not online." >&2
+  echo "In $url/settings/pages choose GitHub Actions as the source, then publish as described in docs/SETUP.md." >&2
   exit 1
 fi
-echo "Follow the build and deployment at $url/actions"
+echo "Code pushed and GitHub Pages enabled. The site is not online yet."
+echo "To publish: open $url/actions/workflows/pages.yml, then Run workflow on main."
+echo "To roll back: revert the faulty changes on main through a pull request, then run the workflow again. See docs/LIVRAISON.md."
