@@ -13,7 +13,7 @@ python3 -B tools/test_dossier_audit.py
 python3 -B tools/check_dossier.py
 ```
 
-The first Python script tests the tooling itself with four simulated anomalies, including a different cache response at an unchanged path. The second starts a temporary server on 127.0.0.1 and a blank Chromium context. The commands return a non-zero code on failure. The browser acceptance test remains an explicit step in addition to the GitHub `verify` check.
+The first Python script tests the tooling itself with four simulated anomalies, including a different cache response at an unchanged path. It also checks that only the browser's own update check is accepted. The second starts a temporary server on 127.0.0.1 and a blank Chromium context. The commands return a non-zero code on failure. The browser acceptance test remains an explicit step in addition to the GitHub `verify` check.
 
 **Decision before release.** If a check fails or is missing, suspend approval. Reproduce it locally using only the synthetic data, fix it, then replay on the candidate revision. If a leak is suspected, inform the maintainer privately. Publish no sensitive value, document, trace or reproduction procedure. None of these scripts deploys the site.
 
@@ -23,12 +23,18 @@ The first Python script tests the tooling itself with four simulated anomalies, 
 |---|---|
 | Input and correction | Missing model then cleared, listing edited, two separate files, comparison of two fictional documents in masked fields. Impossible inspection date rejected then corrected. |
 | Navigation and removal | Internal return to file A, cancellation then confirmation of its deletion. B keeps its own version. Both erased, return to each file, closing with new input then reopening without a network. The fields and accessibility tree are checked. |
-| Network | Only the expected GET requests for public resources are allowed during loading and preparation. No request carrying input, spontaneous window, WebSocket connection or download. Checked again when back online. |
+| Network | Only the expected GET requests for public resources are allowed during loading and preparation. No request carrying input, spontaneous window, WebSocket connection or download. Checked again when back online. Once the public copy is ready, one exception applies, described below. |
 | Address, history and logs | Inspection of the URL, title, navigation state, Chromium history entries, console and errors. Search for markers after decoding and normalisation. |
 | Storage | No cookie, no IndexedDB database and no local or session storage at the checkpoints. Listening for additions and changes to Web storage, even if an item is later deleted. |
 | Public copy | Voluntary preparation with a file filled in. Check of the scope, URLs, headers and checksums of every cache response before the network is cut, after erasure and after reconnection. |
 | Voluntary outputs | Simulated clipboard, refusal then copy of only the draft on request. The HistoVec guide is intercepted and its fixed public address checked, without actually being opened. |
 | Summary and PDF | HistoVec record confirmed offline. Cancellation then confirmation of printing. The expected dates and mileages remain present. Free-form markers, identifiers and B's mileage are excluded. Check of the title, author, annotations, attachments and removal of the temporary document. The PDF stays in memory. |
+
+## Browser timing
+
+- **Update check.** After each navigation, Chromium itself rereads `och-worker.js` once a worker is installed, even when Playwright simulates an offline context. A blank page without the app's code triggers the same request. The test accepts it only for this exact path, after the public copy has been verified, and with the `Sec-Fetch-Dest: serviceworker` header, which a page script cannot set. It is still searched for markers. The test also counts the registrations and updates requested by the page. Only the voluntary preparation is allowed.
+- **Input.** Flutter takes over a field a few milliseconds after the browser gives it focus, then writes the value and cursor. The test waits for this step before typing or reading a value. Anything typed earlier would be overwritten or added to the old value.
+- **Tabs.** The previous tab stays in the page until the end of the transition. The test waits until a single panel remains before searching for leftover values.
 
 ## Scope
 
@@ -40,4 +46,4 @@ Complete the test on a real device with a blank profile, fictional values, syste
 
 ## Reference result
 
-On Linux x86-64 with Flutter 3.50.4, Python 3.12, Playwright 1.62, Chromium 156 and pypdf 6.21.4, the four simulated anomalies were detected. The eight surfaces in the table passed the local scenario at 390 × 844 px on the acceptance branch. No physical device tested. Replay this procedure on the integrated target before any release decision.
+On Linux x86-64 with Flutter 3.50.4, Python 3.13, Playwright 1.62.0, Chromium 159.0.8154.112 and pypdf 6.21.4, the four simulated anomalies were detected. On 27 December 2026, `check_dossier.py` and `check_visit.py` each passed ten consecutive runs at 390 × 844 px, covering the eight surfaces in the table. Each also passed once with the previous reference, Chromium 156.0.8078.79. No physical device tested. Replay this procedure on the integrated target before any release decision.
