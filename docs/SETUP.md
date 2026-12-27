@@ -27,7 +27,17 @@ If the repository is already initialised, clone it first. Compare the existing f
 
 ## Publishing
 
-In Settings → Pages, check that the source is GitHub Actions. If the first deployment came before this setting, open Actions → Vérification et Pages → Run workflow → main. Pull requests check the code without publishing. Only the main branch triggers publication. The expected address is https://OWNER.github.io/REPOSITORY/ once the deployment succeeds. The repository name automatically determines the build's base path. No permanent server, bank card or custom domain is required.
+Pull requests and updates to main only run the checks. Nothing goes online until someone starts the workflow by hand.
+
+1. In Settings → Pages, check that the source is GitHub Actions.
+2. Open Actions → Vérification et Pages → Run workflow, keep the main branch and confirm. With GitHub CLI, run `gh workflow run pages.yml --ref main`.
+3. Wait for `verify`, then `publish`, to succeed. A run on another branch only runs the checks.
+
+Start a new run rather than re-running an old one. A re-run reuses the commit of the original run, so it can put an earlier version back online.
+
+To roll back, revert the faulty changes on main through a pull request, then start the workflow by hand again. Merging the revert does not change the site by itself. The [release page](LIVRAISON.md#returning-to-the-last-verified-version) gives the full procedure, including offline copies.
+
+The expected address is https://OWNER.github.io/REPOSITORY/ once the deployment succeeds. The repository name automatically determines the build's base path. No permanent server, bank card or custom domain is required.
 
 ## Codex Cloud
 
