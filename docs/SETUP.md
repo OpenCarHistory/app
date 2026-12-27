@@ -17,7 +17,7 @@ On [GitHub](https://github.com/new), choose the owner and create an empty public
 
 ```bash
 git init -b main
-git add .github .gitignore AGENTS.md README.md assets docs lib pubspec.yaml pubspec.lock test tools web
+git add .github .gitignore AGENTS.md CONTRIBUTING.md LICENSE README.md SECURITY.md assets docs lib pubspec.yaml pubspec.lock test tools web
 git commit -m "Initialise the Flutter comparison tool and ADEME data"
 git remote add origin https://github.com/OWNER/REPOSITORY.git
 git push -u origin main

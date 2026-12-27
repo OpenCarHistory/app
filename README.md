@@ -56,7 +56,7 @@ With Flutter already installed on macOS or Linux, run `flutter pub get`, then `f
 
 ## Publishing and contributing
 
-[GitHub and Codex configuration](docs/SETUP.md) · [Instructions for contributions](AGENTS.md)
+[GitHub and Codex configuration](docs/SETUP.md) · [How to contribute](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Project rules](AGENTS.md)
 
 The [release notes and rollback procedure](docs/LIVRAISON.md) describe the scope under review. The v1.0 target still has to be approved.
 
