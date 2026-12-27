@@ -15,7 +15,8 @@ if [[ ! -f "$root/ready" ]]; then
   mkdir -p "$root"
   tmp=$(mktemp -d "$root/download.XXXXXX")
   trap 'rm -rf "$tmp"' EXIT
-  curl -fsSL --retry 3 "https://storage.googleapis.com/chrome-for-testing-public/$version/linux64/chrome-linux64.zip" -o "$tmp/chromium.zip"
+  # --retry alone gives up when a transfer is cut off (curl errors 18 and 56).
+  curl -fsSL --retry 3 --retry-all-errors "https://storage.googleapis.com/chrome-for-testing-public/$version/linux64/chrome-linux64.zip" -o "$tmp/chromium.zip"
   echo "$checksum  $tmp/chromium.zip" | sha256sum -c -
   unzip -q "$tmp/chromium.zip" -d "$tmp"
   rm -rf "$root/chrome-linux64"
