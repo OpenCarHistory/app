@@ -29,7 +29,7 @@ Switching files or returning to the catalogue keeps the input in memory. A full 
 
 "Demander les documents" (ask for the documents) opens an editable draft, even without an identified model. The text asks for HistoVec, the latest roadworthiness inspection and service documents. Copying requires a deliberate action. If it fails, select the text and copy it manually. Closing the page deletes the draft from the app. A copy already made stays in the device's clipboard.
 
-The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur) opens on request without carrying over the values entered. Do not paste a sharing link into the app. A missing report leaves the history to be verified, and a report you have viewed may be incomplete.
+The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur) opens on request without carrying over the values entered. Do not paste a sharing link into the app. Only the holder of the registration certificate can create the report, and some vehicles are not covered, so a missing report proves nothing. A report you have viewed may be incomplete. HistoVec lists accidents that went through the supervised repair procedure, without the repair details. Other accidents may not appear. Address and wording checked against the official [buyer page](https://histovec.interieur.gouv.fr/histovec/acheteur) and [help pages](https://histovec.interieur.gouv.fr/histovec/faq) on 27 December 2026.
 
 ## Coverage
 

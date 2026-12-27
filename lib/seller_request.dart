@@ -135,9 +135,19 @@ class _SellerRequestState extends State<SellerRequest> {
                   Text('Si le vendeur ne partage pas HistoVec', style: title),
                   const SizedBox(height: 10),
                   const Text(
-                    'Tu peux continuer avec les autres pièces. L’historique reste à vérifier. '
-                    'Même un rapport partagé peut être incomplet. Seuls les sinistres documentés '
-                    'sont connus. Une absence de mention ne prouve pas l’absence d’accident.',
+                    'Seul le titulaire de la carte grise peut créer le rapport. Certains véhicules '
+                    'n’y figurent pas, par exemple avec une immatriculation provisoire. Une absence '
+                    'de rapport ne prouve rien. Demande la raison et continue avec les autres pièces. '
+                    'L’historique reste à vérifier.',
+                  ),
+                  const SizedBox(height: 20),
+                  Text('Accidents et HistoVec', style: title),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Même partagé, le rapport peut être incomplet. Il signale les sinistres suivis '
+                    'd’une procédure de réparation contrôlée, sans détailler les travaux. S’il en '
+                    'mentionne un, demande le rapport d’expertise et les factures. Les autres accidents '
+                    'peuvent ne pas apparaître. Une absence de mention ne prouve pas l’absence d’accident.',
                   ),
                   const SizedBox(height: 12),
                   const Text(
