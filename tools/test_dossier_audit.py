@@ -1,4 +1,4 @@
-"""Contrôles négatifs du dispositif de recette, sans serveur ni navigateur."""
+"""Negative checks of the acceptance tooling, without a server or browser."""
 import hashlib
 from types import SimpleNamespace
 import unittest
@@ -20,21 +20,21 @@ class AuditTest(unittest.TestCase):
         self.assertFalse(self.audit.errors)
         self.audit.loading = False
         self.audit.request("/app/index.html", {})
-        self.assertIn("requête inattendue", self.audit.errors)
+        self.assertIn("unexpected request", self.audit.errors)
 
     def test_history(self):
         self.audit.session.send.return_value = {"entries": [{"url": "/app/#FICTIF%20xyz"}]}
         self.page.evaluate.side_effect = [[], False]
-        with self.assertRaisesRegex(AuditFailure, "^historique$"):
+        with self.assertRaisesRegex(AuditFailure, "^history$"):
             self.audit.check(self.page)
 
     def test_storage(self):
         self.page.evaluate.side_effect = [[], True]
-        with self.assertRaisesRegex(AuditFailure, "^stockage$"):
+        with self.assertRaisesRegex(AuditFailure, "^storage$"):
             self.audit.check(self.page)
 
     def test_cache(self):
-        # Même liste de chemins et même taille de cache, une seule réponse différente.
+        # Same list of paths and same cache size, with a single different response.
         home = self.audit.home
         version = (ROOT / "och-worker.js").read_text().split('"')[1]
         resources = [[home + key, hashlib.sha256((ROOT / key).read_bytes()).hexdigest(), [], []]
@@ -42,7 +42,7 @@ class AuditTest(unittest.TestCase):
         resources[0][1] = hashlib.sha256(b"fictif").hexdigest()
         self.page.evaluate.return_value = [["och-public:" + home + ":" + version],
                                            resources, [home + "och-worker.js"]]
-        with self.assertRaisesRegex(AuditFailure, "^cache modifié$"):
+        with self.assertRaisesRegex(AuditFailure, "^modified cache$"):
             self.audit.public_cache(self.page)
 
 

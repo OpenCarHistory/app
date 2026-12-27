@@ -1,4 +1,4 @@
-"""Recette locale du build Web. Aucune valeur, trace ni capture dans le bilan."""
+"""Local acceptance test of the Web build. No value, trace or screenshot in the report."""
 from io import BytesIO
 import os
 import shutil
@@ -25,7 +25,7 @@ DAY = "18/04/2024"
 REPORT = "15/06/2025"
 ALL_MARKERS = PRIVATE + [DECLARATION, DAY, INVALID, REPORT, MILEAGE, READING, OTHER_MILEAGE]
 
-# Les sorties explicites sont observées en mémoire, sans toucher au système.
+# Explicit outputs are observed in memory, without touching the system.
 MOCKS = """
 window.calls = {copies: [], links: [], prints: 0};
 window.print = () => { calls.prints++ };
@@ -33,7 +33,7 @@ window.open = (...args) => { calls.links.push(args) };
 Object.defineProperty(navigator, 'clipboard', {value: {
   writeText: async text => {
     calls.copies.push(text);
-    if (calls.copies.length === 1) throw new Error('Refus simulé');
+    if (calls.copies.length === 1) throw new Error('Simulated refusal');
   }
 }});
 """
@@ -63,41 +63,41 @@ class Visit:
             self.page.keyboard.press("Tab")
         else:
             field.click()
-        # Flutter rattache l’éditeur après le focus DOM, parfois sur un nouvel élément.
+        # Flutter attaches the editor after DOM focus, sometimes on a new element.
         expect(field).to_be_focused()
         if field.get_attribute("type") == "password":
             expect(field).to_have_attribute("autocapitalize", "off")
         self.page.keyboard.press("Control+a")
         self.page.keyboard.insert_text(text)
-        require(field.input_value() == text, "saisie")
+        require(field.input_value() == text, "input")
         self.check()
 
     def absent(self, markers):
-        # Inclure les champs sans libellé et ceux qui ne sont pas visibles.
+        # Include unlabelled fields and those that are not visible.
         fields = self.page.evaluate("""Array.from(document.querySelectorAll(
             'input,textarea'), field => field.value)""")
         view = normalized((fields, self.page.locator("body").aria_snapshot()))
-        require(not any(normalized(v) in view for v in markers), "valeur résiduelle")
+        require(not any(normalized(v) in view for v in markers), "leftover value")
 
     def seller(self):
         search = self.page.get_by_role("textbox").first
         search.click()
         search.press_sequentially(SEARCH, delay=45)
         self.wait("Aucune version trouvée")
-        require(search.input_value() == SEARCH, "recherche")
+        require(search.input_value() == SEARCH, "search")
         self.click("Effacer")
         self.click("Demander les documents")
         self.fill("Message à personnaliser", DRAFT)
-        require(not self.page.evaluate("calls.copies.length || calls.links.length"), "sortie anticipée")
+        require(not self.page.evaluate("calls.copies.length || calls.links.length"), "premature output")
         self.click("Copier le message")
         self.wait("Copie indisponible")
         self.click("Copier le message")
         self.wait("Message copié")
-        require(self.page.evaluate("calls.copies") == [DRAFT, DRAFT], "copie volontaire")
+        require(self.page.evaluate("calls.copies") == [DRAFT, DRAFT], "voluntary copy")
         self.click("Guide acheteur HistoVec")
         require(self.page.evaluate("calls.links") == [[
             "https://histovec.interieur.gouv.fr/histovec/acheteur",
-            "_blank", "noopener,noreferrer"]], "destination externe")
+            "_blank", "noopener,noreferrer"]], "external destination")
         self.click("Back")
         self.click("Demander les documents")
         self.field("Message à personnaliser").wait_for()
@@ -114,8 +114,8 @@ class Visit:
         self.fill("Version annoncée", FIRST)
         self.fill("Version annoncée", CORRECTED)
         self.fill("Date de déclaration", DECLARATION)
-        # Hors écran, le défilement DOM de Playwright peut décaler les cibles
-        # par rapport au canevas Flutter et cliquer sur « Retirer la fiche ».
+        # Off screen, Playwright DOM scrolling can shift the targets
+        # relative to the Flutter canvas and click on « Retirer la fiche ».
         self.fill("Kilométrage annoncé", MILEAGE, tab=True)
         self.wait("Fiche candidate")
         self.click("Voiture B")
@@ -144,11 +144,11 @@ class Visit:
             self.click("Comparer · " + kind)
             for i, value in enumerate((one, two), 1):
                 label = "Document " + str(i)
-                require(self.field(label).get_attribute("type") == "password", "champ non masqué")
+                require(self.field(label).get_attribute("type") == "password", "unmasked field")
                 self.fill(label, value)
             self.click("Comparer")
             self.wait(kind + " · " + expected)
-            require(not self.page.locator("input[type=password]").count(), "champ résiduel")
+            require(not self.page.locator("input[type=password]").count(), "leftover field")
 
     def inspection(self):
         self.click("Ajouter un contrôle")
@@ -188,7 +188,7 @@ class Visit:
         self.click("Enregistrer en PDF")
         self.click("Annuler")
         require(not self.page.evaluate("calls.prints || document.querySelector('#och-report')"),
-                "impression sans accord")
+                "printing without consent")
         self.click("Enregistrer en PDF")
         self.click("Ouvrir l’impression")
         self.page.wait_for_function("calls.prints === 1 && !!document.querySelector('#och-report')")
@@ -196,15 +196,15 @@ class Visit:
         pdf = PdfReader(BytesIO(self.page.pdf(format="A4", display_header_footer=False)))
         text = normalized(" ".join(p.extract_text() for p in pdf.pages))
         require(all(normalized(v) in text for v in (DECLARATION, DAY, REPORT, READING, MILEAGE, "ADEME")),
-                "synthèse incomplète")
+                "incomplete summary")
         require(not any(normalized(v) in normalized((text, html, pdf.metadata))
-                        for v in PRIVATE + [INVALID, OTHER_MILEAGE, "M10REN", "BZ0R02"]), "export non expurgé")
+                        for v in PRIVATE + [INVALID, OTHER_MILEAGE, "M10REN", "BZ0R02"]), "unredacted export")
         require(normalized(MISMATCH) in text and normalized("Plaque ·") not in text
-                and "CONCORDANCE" not in text, "comparaison des pièces")
+                and "CONCORDANCE" not in text, "document comparison")
         require(pdf.metadata.title == "OpenCarHistory" and not pdf.metadata.author
                 and not pdf.attachments and not any(p.get("/Annots") for p in pdf.pages),
-                "propriétés ou pièces jointes")
-        require(not self.page.locator("#och-report").count(), "table temporaire")
+                "properties or attachments")
+        require(not self.page.locator("#och-report").count(), "temporary table")
         self.click("Back")
 
     def clear(self):
@@ -218,9 +218,9 @@ class Visit:
         self.absent(ALL_MARKERS)
         self.page.get_by_role("button", name="Relevés HistoVec (0)").first.wait_for()
         require(not self.page.get_by_role("button", name="Retirer la fiche").count(),
-                "fiche conservée")
+                "record kept")
         require(not self.page.get_by_role("button", name="Retirer le résultat").count(),
-                "comparaison conservée")
+                "comparison kept")
         self.click("Voiture B")
         self.model(SECOND)
         self.click("Effacer les deux dossiers")
@@ -249,7 +249,7 @@ def run(browser, server):
     visit.identifiers()
     visit.inspection()
     visit.click("Back")
-    require(not page.evaluate("caches.keys().then(keys => keys.length)"), "cache anticipé")
+    require(not page.evaluate("caches.keys().then(keys => keys.length)"), "premature cache")
     visit.click("Hors ligne")
     audit.loading = True
     visit.click("Préparer hors ligne")
@@ -266,7 +266,7 @@ def run(browser, server):
     visit.export()
     visit.clear()
     require(page.evaluate("calls.copies.length === 2 && calls.links.length === 1 "
-                          "&& calls.prints === 1"), "sortie supplémentaire")
+                          "&& calls.prints === 1"), "extra output")
     audit.public_cache(page)
     visit.fill("Version annoncée", FIRST)
     page.close()
@@ -305,14 +305,14 @@ def verify(scenario):
     try:
         serve(scenario)
     except AuditFailure as exc:
-        raise SystemExit(f"Publication bloquée · {exc}") from None
+        raise SystemExit(f"Release blocked · {exc}") from None
     except Exception as exc:
-        # Les exceptions Playwright peuvent inclure la valeur d’un champ.
-        raise SystemExit("Publication bloquée · " + type(exc).__name__) from None
+        # Playwright exceptions may include the value of a field.
+        raise SystemExit("Release blocked · " + type(exc).__name__) from None
 
 
 if __name__ == "__main__":
     verify(run)
-    print("Vérifiés · saisie, retour et effacement des dossiers · réseau et historique")
-    print("Vérifiés · journal et stockages · cache public et reprise hors ligne")
-    print("Vérifiés · copie et lien simulés · impression PDF en mémoire")
+    print("Verified · file input, return and erasure · network and history")
+    print("Verified · log and storage · public cache and offline reopening")
+    print("Verified · simulated copy and link · in-memory PDF printing")

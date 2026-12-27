@@ -1,34 +1,34 @@
-# Préparer une visite sans réseau
+# Preparing a visit without a network
 
-1. En ligne, ouvrir l’application à son adresse habituelle en HTTPS ou en local sur `http://127.0.0.1:3030/app/`. Un premier lancement sans réseau ni copie ne peut pas afficher l’application.
-2. Choisir « Hors ligne » puis « Préparer hors ligne ». Prévoir environ 20 Mo de ressources publiques sur l’appareil, hors surcoût du navigateur. Laisser la page ouverte jusqu’au message « Prêt hors ligne ». La date affichée est celle du catalogue ADEME.
-3. Avant le déplacement, vérifier la disponibilité et essayer de rouvrir la même adresse sans réseau dans le même navigateur. Faire cet essai avant de commencer la saisie. Le système peut évincer le cache, notamment si le stockage est plein ou la navigation privée terminée. Si la copie est incomplète, se reconnecter et choisir « Réparer la copie ».
-4. La recherche, les fiches, la comparaison et les outils des dossiers fonctionnent dans la page. Les sites externes nécessitent une connexion. Aucune saisie ne sera envoyée au retour du réseau.
-5. Terminer la relecture avant de fermer les onglets. **Une réouverture ne retrouve pas les dossiers.** Pour supprimer la copie de l’application, aller dans « Hors ligne », choisir « Supprimer la copie publique » et confirmer. Les dossiers de la page en cours et les PDF déjà enregistrés ne sont pas supprimés. Le cache HTTP ordinaire est géré séparément par le navigateur.
+1. While online, open the app at its usual HTTPS address, or locally at `http://127.0.0.1:3030/app/`. A first launch without a network or a copy cannot display the app.
+2. Choose "Hors ligne" (offline), then "Préparer hors ligne" (prepare offline). Allow about 20 MB of public resources on the device, excluding browser overhead. Leave the page open until the message "Prêt hors ligne" (ready offline). The date shown is that of the ADEME catalogue.
+3. Before travelling, check availability and try reopening the same address without a network in the same browser. Do this before you start entering data. The system may evict the cache, particularly if storage is full or private browsing has ended. If the copy is incomplete, reconnect and choose "Réparer la copie" (repair the copy).
+4. Search, records, comparison and the file tools work within the page. External sites need a connection. No input is sent when the network returns.
+5. Finish reviewing before closing the tabs. **Reopening does not bring the files back.** To delete the app's copy, go to "Hors ligne", choose "Supprimer la copie publique" (delete the public copy) and confirm. Files in the current page and PDFs already saved are not deleted. The ordinary HTTP cache is managed separately by the browser.
 
-## Mise à jour
+## Updating
 
-La préparation est volontaire. Ensuite le navigateur peut rechercher une nouvelle version du service worker lors d’une navigation. « Rechercher une mise à jour » permet aussi de déclencher cette vérification. Pendant la préparation, prévoir temporairement la place pour deux éditions. En cas d’interruption, vérifier la disponibilité et réessayer en ligne. Si une mise à jour est prête, fermer tous les onglets et fenêtres de l’application après avoir terminé la saisie. La nouvelle version prend effet à la prochaine ouverture. Aucun rechargement forcé.
+Preparation is voluntary. After that, the browser may look for a new version of the service worker during navigation. "Rechercher une mise à jour" (check for an update) also triggers this check. During preparation, allow temporary space for two editions. If it is interrupted, check availability and try again online. If an update is ready, close every tab and window of the app once you have finished entering data. The new version takes effect the next time it is opened. No forced reload.
 
-## Contrat du build Web
+## Web build contract
 
-Après vérification des mentions et ajout des crédits des polices, la dernière étape de `bash tools/check.sh` utilise [une liste fermée](../tools/offline.py) pour calculer les empreintes SHA-256 des fichiers publics du build et générer `och-worker.js`. Un build Flutter seul ne prépare pas le service worker. Toute modification des ressources après compilation impose de régénérer le fichier et de rejouer la recette. Le périmètre suit la balise de base de l’application, soit `/app/` sur le dépôt actuel.
+After the notices are checked and the font credits added, the last step of `bash tools/check.sh` uses [a closed list](../tools/offline.py) to calculate the SHA-256 checksums of the build's public files and generate `och-worker.js`. A Flutter build alone does not prepare the service worker. Any change to the resources after compilation requires regenerating the file and replaying the acceptance test. The scope follows the app's base tag, which is `/app/` for the current repository.
 
-- La version combine les empreintes des ressources et le code du worker. Seuls les fichiers de l’interface, le catalogue, les polices, les mentions de licence, les shaders et les deux variantes CanvasKit nécessaires sont éligibles. Aucun cache de requêtes arbitraires, URL paramétrée, saisie, rapport ou pièce.
-- [Le worker](../tools/worker.js) télécharge les ressources sans identifiants de connexion ni référent. Il refuse les redirections, les réponses autres que 200 et les contenus dont l’empreinte diffère. L’empreinte vérifie la cohérence de la livraison. L’origine HTTPS reste responsable de son authenticité.
-- Le nouveau cache reste séparé jusqu’à la fin de l’installation. Une erreur de téléchargement rejette le candidat. Le navigateur conserve le worker précédent. Après activation normale, les anciennes copies de ce périmètre sont retirées. La vérification de disponibilité relit les clés présentes, sans télécharger les contenus.
-- Une purge ne concerne que ce worker et ses caches identifiés par l’origine et le chemin. Elle ne modifie ni les autres applications ni les autorisations du site. Sur un appareil partagé, effacer aussi les dossiers et les copies locales dont on n’a plus besoin.
+- The version combines the resource checksums and the worker's code. Only the interface files, catalogue, fonts, licence notices, shaders and the two necessary CanvasKit variants are eligible. No caching of arbitrary requests, parameterised URLs, input, reports or documents.
+- [The worker](../tools/worker.js) downloads resources without credentials or a referrer. It rejects redirects, responses other than 200 and contents whose checksum differs. The checksum verifies that the delivery is consistent. The HTTPS origin remains responsible for its authenticity.
+- The new cache stays separate until installation is complete. A download error rejects the candidate. The browser keeps the previous worker. After normal activation, older copies in this scope are removed. The availability check rereads the keys present, without downloading the contents.
+- A purge affects only this worker and its caches, identified by origin and path. It changes neither other applications nor the site's permissions. On a shared device, also erase the files and local copies you no longer need.
 
-## Essai reproductible
+## Reproducible test
 
-Depuis le dépôt préparé, avec Chromium et Playwright Python, exécuter les deux commandes suivantes.
+From the prepared repository, with Chromium and Playwright for Python, run the following two commands.
 
 ```bash
 CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh
 python3 -B tools/check_offline.py
 ```
 
-Le test démarre un serveur temporaire limité à la boucle locale et un profil Chromium vierge. Il utilise un vrai service worker, un marqueur fictif et un cache voisin de contrôle. Il couvre le départ à froid sans réseau, la préparation volontaire, une réouverture hors ligne sans dossier, la consultation d’une fiche, une page incohérente, une indisponibilité HTTP pendant la mise à jour, la reprise, l’activation différée, une éviction, la réparation et la purge. Aucune nouvelle édition de données n’est téléchargée. Le changement de version est simulé sur la page publique.
+The test starts a temporary server limited to the loopback interface and a blank Chromium profile. It uses a real service worker, a fictional marker and a neighbouring control cache. It covers a cold start without a network, voluntary preparation, reopening offline without a file, viewing a record, an inconsistent page, an HTTP outage during the update, recovery, deferred activation, an eviction, repair and purge. No new data edition is downloaded. The version change is simulated on the public page.
 
 
-Le test revient aussi de la version B à la version A, ouvre une fiche sans réseau puis simule le [retrait du mode hors ligne](LIVRAISON.md) avec deux onglets. Un cache témoin de même origine, sous un autre chemin, doit survivre aux transitions. Cet essai ne modifie aucun site public.
+The test also goes back from version B to version A, opens a record without a network, then simulates [removing offline mode](LIVRAISON.md) with two tabs. A control cache from the same origin, under another path, must survive the transitions. This test changes no public site.

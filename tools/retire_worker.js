@@ -1,6 +1,6 @@
-// Secours pour un retour à une version SANS mode hors ligne uniquement.
-// Servir à l'ancienne URL du worker selon docs/LIVRAISON.md.
-// Laisser finir les visites ouvertes avant de retirer leur copie publique.
+// Rescue script only for returning to a version WITHOUT offline mode.
+// Serve at the worker's old URL as described in docs/LIVRAISON.md.
+// Let open visits finish before removing their public copy.
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const prefix = "och-public:" + self.registration.scope + ":";

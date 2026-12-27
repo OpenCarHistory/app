@@ -1,10 +1,10 @@
-"""Génère le service worker uniquement à partir des fichiers publics du build."""
+"""Generate the service worker only from the build's public files."""
 import hashlib
 import json
 from pathlib import Path
 
-# Aucune découverte récursive de fichiers. Les modules de débogage et autres
-# variantes du moteur ne sont pas requis par notre configuration CanvasKit.
+# No recursive file discovery. Debug modules and other engine variants are
+# not required by our CanvasKit configuration.
 PUBLIC = (
     "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
     "index.html", "flutter_bootstrap.js", "main.dart.js", "print.js", "offline.js",
@@ -21,10 +21,10 @@ PUBLIC = (
 def read_resource(root, name):
     path = root / name
     if (root.is_symlink() or not path.is_file() or path.resolve() != root.resolve() / name):
-        raise ValueError(f"Ressource publique indisponible · {name}")
+        raise ValueError(f"Public resource unavailable · {name}")
     data = path.read_bytes()
     if not data:
-        raise ValueError(f"Ressource vide · {name}")
+        raise ValueError(f"Empty resource · {name}")
     return data
 
 
@@ -41,10 +41,10 @@ def generate(root):
     version, worker = render_worker(lambda name: read_resource(root, name))
     output = root / "och-worker.js"
     if output.is_symlink():
-        raise ValueError("Lien interdit pour le service worker")
+        raise ValueError("Link not allowed for the service worker")
     output.write_bytes(worker)
     return version
 
 
 if __name__ == "__main__":
-    print("Cache public", generate(Path("build/web"))[:12])
+    print("Public cache", generate(Path("build/web"))[:12])

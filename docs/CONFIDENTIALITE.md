@@ -1,50 +1,50 @@
-# Confidentialité du parcours acheteur
+# Privacy of the buyer journey
 
-La recherche fonctionne dans la page. Pour essayer l’application, utiliser une désignation commerciale ou un code de type public. Ne pas saisir de plaque, VIN, lien de partage, nom ou coordonnées. L’hébergeur reçoit les requêtes habituelles de chargement, dont l’adresse IP, le chemin demandé et des informations sur le navigateur. Le projet ne maîtrise pas la conservation de ces journaux.
+Search runs inside the page. To try the app, use a commercial name or a public type code. Do not enter a licence plate, VIN, sharing link, name or contact details. The host receives the usual loading requests, including the IP address, the requested path and information about the browser. The project does not control how long those logs are kept.
 
-## Flux et durée de vie
+## Flows and lifetime
 
-| Catégorie | Entrée et traitement | Destination et fin de vie |
+| Category | Input and processing | Destination and end of life |
 |---|---|---|
-| Ressources publiques actuelles | Le navigateur charge HTML, moteur Flutter, polices, code et catalogue depuis l’hébergeur. Recherche et comparaison locales. | Fichiers publics dans le dépôt et le build. Le cache HTTP du navigateur peut survivre à la fermeture. Aucune saisie ne doit entrer dans une URL de ressource ou une clé de cache. |
-| Recherche et sélection actuelles | Texte dans le champ et sa représentation normalisée, résultats, références aux fiches cochées en mémoire. | « Effacer » vide la recherche et ses résultats. « Vider » retire les sélections et conserve la recherche. Un rechargement complet réinitialise ces deux états applicatifs. |
-| Futur dossier, faits et brouillons | Saisie volontaire, provenance et date, observations séparées par dossier. Prévenir avant la première saisie de la perte possible au rechargement. | Mémoire de la page uniquement. À la confirmation d’effacement, retirer données, textes, sélections, états dérivés et ressources temporaires du seul dossier visé. Annuler préserve tout. « Tout effacer » doit traiter tous les dossiers. |
-| Pièces d’origine, si l’import devient disponible | Fichier choisi explicitement. Contrôler type, taille et durée avant traitement local. Interdire contenu actif et chargements distants. Un lien de partage HistoVec reste hors application. | Original chez l’utilisateur. Libérer les références, arrêter les traitements et révoquer les URL temporaires après lecture, refus, erreur, annulation et effacement. Conserver uniquement les faits confirmés. |
-| Message copié ou rapport exporté, si activés | Montrer le contenu avant l’action. Exclure par défaut identifiants, notes libres, pièces et métadonnées sensibles. Utiliser un nom de fichier générique. | Copie ou téléchargement volontaire uniquement. Le presse-papiers, les fichiers enregistrés et leur éventuelle synchronisation par le système restent sous le contrôle de l’utilisateur après effacement. Aucun envoi automatique. |
+| Current public resources | The browser loads HTML, the Flutter engine, fonts, code and the catalogue from the host. Search and comparison are local. | Public files in the repository and the build. The browser's HTTP cache may survive closing. No input may enter a resource URL or a cache key. |
+| Current search and selection | Text in the field and its normalised form, results, references to ticked records in memory. | "Effacer" (clear) empties the search and its results. "Vider" (empty) removes the selections and keeps the search. A full reload resets both of these application states. |
+| Future file, facts and drafts | Voluntary input, provenance and date, observations separated by file. Before the first entry, warn that a reload may lose the data. | Page memory only. When erasure is confirmed, remove the data, texts, selections, derived states and temporary resources of the target file only. Cancelling preserves everything. "Tout effacer" (erase everything) must cover every file. |
+| Original documents, if import becomes available | File chosen explicitly. Check type, size and duration before local processing. Forbid active content and remote loading. A HistoVec sharing link stays outside the app. | Original stays with the user. Release references, stop processing and revoke temporary URLs after reading, rejection, error, cancellation and erasure. Keep only the confirmed facts. |
+| Copied message or exported report, if enabled | Show the content before the action. By default, exclude identifiers, free-form notes, documents and sensitive metadata. Use a generic file name. | Voluntary copy or download only. The clipboard, saved files and any synchronisation by the system remain under the user's control after erasure. Nothing is sent automatically. |
 
-La mémoire de la page peut être restaurée lors d’un retour arrière. Les objets libérés peuvent subsister jusqu’au passage du ramasse-miettes. L’application ne garantit ni effacement physique de la mémoire, ni suppression des traces du clavier, du navigateur ou des extensions. Sur un appareil partagé, fermer la session privée et supprimer les copies locales après usage.
+The page's memory may be restored when navigating back. Released objects may persist until garbage collection. The app guarantees neither physical erasure of memory nor removal of traces left by the keyboard, browser or extensions. On a shared device, close the private session and delete local copies after use.
 
-**Hors connexion.** Après chargement, la recherche ne demande aucun accès distant. Ne jamais mettre en file une saisie pour envoi au retour du réseau. Le redémarrage hors ligne reste à tester lors de l’ajout du cache applicatif. N’y autoriser que des ressources publiques identifiées. Une mise à jour ou une panne ne doit pas exporter le dossier.
+**Offline.** After loading, search needs no remote access. Never queue input to be sent when the network returns. Offline restart remains to be tested when the application cache is added. Allow only identified public resources in it. An update or outage must not export the file.
 
-**Démarches externes.** N’ouvrir qu’une destination officielle vérifiée, après action explicite, sans paramètre personnel, référent ni accès à la fenêtre d’origine. Signaler le changement de site. Ne pas importer le rapport depuis une URL personnelle. Une absence d’information ne prouve aucune absence de sinistre.
+**External services.** Open only a verified official destination, after an explicit action, with no personal parameter, referrer or access to the originating window. Announce the change of site. Do not import the report from a personal URL. Missing information does not prove the absence of an accident.
 
-## Essai automatisé de la recherche
+## Automated search test
 
-Prérequis de [préparation](../README.md), Chromium et Playwright Python (essai avec Chromium 156 et Playwright 1.62). Utiliser un environnement de développement isolé. Le navigateur système peut être indiqué avec la variable `CHROMIUM`. Aucun paquet n’est ajouté à l’application.
+Requires the [setup](../README.md), Chromium and Playwright for Python (tested with Chromium 156 and Playwright 1.62). Use an isolated development environment. The `CHROMIUM` variable can point to the system browser. No package is added to the app.
 
 ```bash
 CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh
 python3 tools/check_privacy.py
 ```
 
-[Le script](../tools/check_privacy.py) lit le build local et intercepte les ressources du contexte de test. Il refuse les requêtes inattendues, utilise un marqueur fictif, vérifie les navigations, l’historique, la console et les stockages. Il rejoue la saisie et son effacement avec le réseau simulé indisponible, puis vérifie la réinitialisation après rechargement. Les workers de service sont bloqués pour isoler ce test. Il ne valide ni les journaux de l’hébergeur, ni un démarrage sans réseau, ni les fonctions futures. Le test complémentaire ci-dessous reste nécessaire, notamment sur téléphone.
+[The script](../tools/check_privacy.py) reads the local build and intercepts the test context's resources. It refuses unexpected requests, uses a fictional marker and checks navigations, history, the console and storage. It replays the input and its erasure with the network simulated as unavailable, then checks the reset after a reload. Service workers are blocked to isolate this test. It validates neither the host's logs, nor a start without a network, nor future features. The additional test below remains necessary, particularly on a phone.
 
-## Liste de revue reproductible
+## Reproducible review checklist
 
-Utiliser un profil temporaire vierge, sans extension ni synchronisation, sur le build de la PR. Couper la collecte de captures, vidéos, traces et journaux réseau exportés. Préparer un marqueur synthétique distinct par champ et dossier, par exemple `ochtestlocalqx` et `ochtestlocalqy`. Ne jamais reproduire une anomalie avec une pièce personnelle.
+Use a blank temporary profile, without extensions or synchronisation, on the PR's build. Turn off the collection of screenshots, videos, traces and exported network logs. Prepare a distinct synthetic marker for each field and file, for example `ochtestlocalqx` and `ochtestlocalqy`. Never reproduce a problem with a personal document.
 
-1. **Référence.** Ouvrir les outils du navigateur, relever les seules origines et catégories de ressources chargées à vide. Activer la conservation des événements de navigation dans l’inspecteur, sans exporter les traces. Noter la révision, le navigateur, les fonctions présentes et le scénario.
-2. **Parcours.** Saisir, modifier, comparer, fermer et rouvrir les vues. Essayer résultat vide, erreur et annulation. Couper le réseau après chargement, répéter, rétablir la connexion, attendre les tâches différées. Revenir en arrière et en avant puis recharger. Pour des dossiers, effacer A, vérifier B, puis tout effacer et rouvrir chaque vue.
-3. **URL et historique.** Examiner adresse, fragment, paramètres, titres, état de navigation et historique avant et après chaque transition. Aucun marqueur brut, encodé ou dérivé, y compris au retour arrière. Vérifier qu’aucun état effacé ne réapparaît.
-4. **Réseau et console.** Contrôler requêtes, corps, en-têtes, référent, redirections, balises, connexions persistantes et erreurs. Aucune transmission liée aux valeurs saisies, même à la même origine. Aucun marqueur dans la console ou les rapports d’erreur. Un lien externe s’ouvre uniquement après confirmation volontaire, avec une destination fixe.
-5. **Stockage.** Comparer cookies, localStorage, sessionStorage, IndexedDB, Cache Storage et workers avant et après chaque étape. Vérifier aussi les clés et réponses du cache hors ligne. Aucune donnée privée ni identifiant dérivé. Refaire le test hors ligne avec le worker réel dès son activation.
-6. **Sorties.** Tester refus du presse-papiers, copie volontaire et retrait des identifiants. Pour un rapport, examiner aussi nom, texte extractible, métadonnées, pièces jointes et liens. Vérifier la libération des ressources temporaires même en erreur.
-7. **Git et CI.** Relire le diff, les données de test, la configuration des tâches, les logs et la liste des fichiers du build et des artefacts. Aucune pièce originale, capture privée, trace brute ou valeur de session. Seuls les exemples synthétiques explicitement prévus sont admis dans les tests. Ne joindre qu’un bilan par surface avec « réussi », « échec » ou « non testé » et la raison.
+1. **Baseline.** Open the browser tools and record only the origins and categories of resources loaded when empty. Turn on preservation of navigation events in the inspector, without exporting traces. Note the revision, browser, features present and scenario.
+2. **Journey.** Enter, edit, compare, close and reopen the views. Try an empty result, an error and a cancellation. Cut the network after loading, repeat, restore the connection and wait for deferred tasks. Go back and forward, then reload. For files, erase A, check B, then erase everything and reopen each view.
+3. **URL and history.** Examine the address, fragment, parameters, titles, navigation state and history before and after each transition. No raw, encoded or derived marker, including when navigating back. Check that no erased state reappears.
+4. **Network and console.** Check requests, bodies, headers, referrer, redirects, beacons, persistent connections and errors. No transmission related to the values entered, even to the same origin. No marker in the console or error reports. An external link opens only after voluntary confirmation, with a fixed destination.
+5. **Storage.** Compare cookies, localStorage, sessionStorage, IndexedDB, Cache Storage and workers before and after each step. Also check the keys and responses of the offline cache. No private data or derived identifier. Repeat the offline test with the real worker as soon as it is enabled.
+6. **Outputs.** Test clipboard refusal, voluntary copying and removal of identifiers. For a report, also examine the name, extractable text, metadata, attachments and links. Check that temporary resources are released even after an error.
+7. **Git and CI.** Reread the diff, test data, job configuration, logs and the list of files in the build and artifacts. No original document, private screenshot, raw trace or session value. Only the synthetic examples explicitly provided for are allowed in tests. Attach only a report by surface with "passed", "failed" or "not tested" and the reason.
 
-## Si une fuite est suspectée
+## If a leak is suspected
 
-Bloquer la publication concernée, arrêter la reproduction et fermer le profil d’essai. Ne rien poster dans une issue, une discussion ou une PR publique. Ne joindre aucun fichier, lien de partage, jeton, capture ni journal brut.
+Block the release concerned, stop reproducing the problem and close the test profile. Post nothing in a public issue, discussion or PR. Attach no file, sharing link, token, screenshot or raw log.
 
-Utiliser le [signalement privé GitHub](https://github.com/OpenCarHistory/app/security/advisories/new) uniquement si GitHub le propose pour ce dépôt. Au contrôle du 24 décembre 2026, cette fonction était désactivée. À défaut, transmettre un résumé au mainteneur par un canal privé déjà établi et vérifié, par exemple la conversation privée du projet pour son propriétaire. Si aucun canal privé n’est disponible, attendre un contact privé confirmé. Ne jamais rendre publics les détails pour obtenir une réponse.
+Use [GitHub private reporting](https://github.com/OpenCarHistory/app/security/advisories/new) only if GitHub offers it for this repository. When checked on 24 December 2026, this feature was disabled. Otherwise, send a summary to the maintainer through a private channel that is already established and verified, for example the project's private conversation for its owner. If no private channel is available, wait for a confirmed private contact. Never make the details public to get a reply.
 
-Indiquer seulement révision, navigateur, catégorie de donnée, action, surface touchée et reproduction fictive minimale. Le mainteneur coordonne le retrait des artefacts exposés et les suites nécessaires. Rejouer le test de non-régression et consigner un résultat expurgé avant toute reprise.
+State only the revision, browser, data category, action, surface affected and a minimal fictional reproduction. The maintainer coordinates the removal of exposed artifacts and any necessary follow-up. Replay the regression test and record a redacted result before resuming.

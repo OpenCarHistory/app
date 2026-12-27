@@ -1,66 +1,68 @@
 # OpenCarHistory
 
-Préparer une visite et comparer deux voitures d’occasion depuis un téléphone ou un ordinateur, sans compte, publicité ni service payant. Le catalogue français de mars 2015 reste facultatif. La saisie manuelle fonctionne aussi pour une voiture absente du catalogue.
+Prepare a visit and compare two used cars from a phone or computer, with no account, advertising or paid service. The French catalogue of March 2015 is optional. Manual entry also works for a car that is not in the catalogue.
 
-[Spécification du parcours acheteur](docs/SPEC.md) · [Plan de développement et issues](docs/ROADMAP.md)
+The app is made for buying a used car in France, and its interface is in French. Interface labels are quoted here as they appear on screen.
 
-## Essayer
+[Buyer journey specification](docs/SPEC.md) · [Development plan and issues](docs/ROADMAP.md)
 
-[Confidentialité, effacement et signalement privé](docs/CONFIDENTIALITE.md)
+## Try it
 
-1. [Rechercher](docs/RECHERCHE.md) une marque, une motorisation ou un CNIT (case D.2.1). Essayer `Mégane dCi` ou `M10ALFVP000G340`.
-2. Cocher une version pour ouvrir sa fiche. Conserver cette sélection et effectuer une deuxième recherche pour comparer deux voitures.
-3. Vérifier la puissance en kW, la masse en ordre de marche et les données d’homologation. Le rapport ch/t utilise la masse minimale. Les valeurs d’homologation ne prédisent pas la consommation réelle.
-4. Ouvrir « Mes dossiers » pour noter séparément la version et le kilométrage annoncés des voitures A et B. Indiquer l’origine de la déclaration. La consultation du catalogue reste indépendante et les données de l’annonce ne remplacent jamais une fiche technique.
-5. Dans chaque dossier, choisir « Ajouter un contrôle ». Pour une simple mention « CT passé », conserver « Déclaration » et « Non renseigné ». Choisir « PV consulté » seulement après lecture du procès-verbal. Relever le résultat indiqué, la contre-visite éventuelle, la date du contrôle et le compteur avec son unité. Les valeurs inconnues peuvent rester vides.
-6. Dans « Préparer ma visite », ouvrir la [chronologie, les écarts de compteur et les questions au vendeur](docs/VISITE.md).
-7. Associer une fiche si la variante paraît plausible, puis [relire la synthèse et préparer une impression locale](docs/SYNTHESE.md). La version reste à confirmer sur les pièces.
-8. Avant une visite sans réseau, [préparer la copie publique](docs/HORS_LIGNE.md) et essayer une réouverture avant toute saisie. [Ajouter une icône à l’écran d’accueil](docs/INSTALLATION_WEB.md) reste facultatif.
+[Privacy, erasure and private reporting](docs/CONFIDENTIALITE.md)
 
-**Critère facultatif « CT favorable documenté avant déplacement ».** Seul un résultat favorable sur le dernier PV daté peut satisfaire ce critère personnel. Une contre-visite à effectuer ou un résultat manquant reste en attente. Un PV sans date, des résultats contradictoires le même jour ou une déclaration de contrôle plus récente demandent une clarification. L’ordre de saisie ne décide pas du dernier contrôle. Modifier ou supprimer un relevé recalcule ce statut. Le kilométrage est indépendant de ce critère. Aucune conclusion sur la validité juridique du CT.
+1. [Search](docs/RECHERCHE.md) for a make, an engine or a CNIT (the French type-approval code, field D.2.1 on the registration certificate). Try `Mégane dCi` or `M10ALFVP000G340`.
+2. Tick a version to open its record. Keep this selection and run a second search to compare two cars.
+3. Check the power in kW, the mass in running order and the type-approval data. The ch/t ratio (metric horsepower per tonne) uses the minimum mass. Type-approval values do not predict real consumption.
+4. Open "Mes dossiers" (my files) to record separately the advertised version and mileage of cars A and B. State where the statement came from. Browsing the catalogue remains independent and the listing's data never replaces a technical record.
+5. In each file, choose "Ajouter un contrôle" (add an inspection). For a simple "CT passé" (inspection passed) mention, keep "Déclaration" (statement) and "Non renseigné" (not provided). Choose "PV consulté" (report seen) only after reading the inspection report. Record the stated result, any re-inspection, the inspection date and the odometer reading with its unit. Unknown values can stay empty.
+6. In "Préparer ma visite" (prepare my visit), open the [timeline, odometer differences and questions for the seller](docs/VISITE.md).
+7. Associate a record if the variant seems plausible, then [review the summary and prepare a local printout](docs/SYNTHESE.md). The version remains to be confirmed against the documents.
+8. Before a visit without a network, [prepare the public copy](docs/HORS_LIGNE.md) and try reopening it before entering any data. [Adding an icon to the home screen](docs/INSTALLATION_WEB.md) is optional.
 
-**Relevés HistoVec.** Dans un dossier, recopier seulement les mentions visibles sur le rapport consulté. Conserver la date du fait et celle de consultation séparément, sans inventer de date. Chaque saisie reste à vérifier tant que sa transcription n’est pas confirmée. Une correction retire la confirmation. Le nombre de propriétaires doit être explicitement indiqué. Il ne se déduit pas des changements de titulaire. Un rapport partiel ne permet pas d’exclure un accident.
+**Optional criterion "CT favorable documenté avant déplacement"** (favourable inspection documented before travelling). Only a favourable result in the latest dated report can meet this personal criterion. A re-inspection still to be done or a missing result stays pending. An undated report, contradictory results on the same day or a more recent statement about an inspection call for clarification. The order of entry does not decide which inspection is the latest. Editing or deleting a record recalculates this status. Mileage is independent of this criterion. No conclusion is drawn about the legal validity of the inspection.
 
-Changer de dossier ou revenir au catalogue conserve la saisie en mémoire. Un rechargement complet réinitialise les dossiers. Les commandes d’effacement demandent confirmation et laissent les sélections publiques intactes. Ne pas saisir de coordonnées ni de lien de partage. Réserver le VIN ou la plaque à la [comparaison locale facultative](docs/IDENTIFIANTS.md).
+**HistoVec records.** In a file, copy only the entries visible on the report you viewed. Keep the date of the event and the date seen separate, without inventing a date. Each entry remains to be verified until its transcription is confirmed. A correction removes the confirmation. The number of owners must be stated explicitly. It is not inferred from changes of registered keeper. A partial report cannot rule out an accident.
 
-## Préparer une demande au vendeur
+Switching files or returning to the catalogue keeps the input in memory. A full reload resets the files. The erase commands ask for confirmation and leave the public selections intact. Do not enter contact details or a sharing link. Use the VIN or licence plate only in the [optional local comparison](docs/IDENTIFIANTS.md).
 
-« Demander les documents » ouvre un brouillon modifiable, même sans modèle identifié. Le texte demande HistoVec, le dernier contrôle technique et les justificatifs d’entretien. La copie nécessite une action volontaire. Si elle échoue, sélectionner le texte puis utiliser la copie manuelle. Fermer la page supprime le brouillon de l’application. Une copie déjà effectuée reste dans le presse-papiers de l’appareil.
+## Preparing a request to the seller
 
-Le [guide HistoVec acheteur](https://histovec.interieur.gouv.fr/histovec/acheteur) s’ouvre sur demande sans reprendre les valeurs saisies. Ne pas coller de lien de partage dans l’application. Un rapport manquant laisse l’historique à vérifier et un rapport consulté peut être incomplet.
+"Demander les documents" (ask for the documents) opens an editable draft, even without an identified model. The text asks for HistoVec, the latest roadworthiness inspection and service documents. Copying requires a deliberate action. If it fails, select the text and copy it manually. Closing the page deletes the draft from the app. A copy already made stays in the device's clipboard.
 
-## Couverture
+The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur) opens on request without carrying over the values entered. Do not paste a sharing link into the app. A missing report leaves the history to be verified, and a report you have viewed may be incomplete.
 
-Source [ADEME, données des véhicules commercialisés en France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), édition de mars 2015, [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Extraction de 11 champs et suppression des espaces en bordure, sans dédoublonnage. 20 880 lignes, 20 819 CNIT distincts. Un CNIT peut correspondre à plusieurs lignes. Cette date désigne l’édition du catalogue, pas l’année d’immatriculation du véhicule. Les codes d’énergie inconnus restent affichés tels quels.
+## Coverage
 
-Aucune consultation du SIV par plaque. Aucun historique nominatif, aucune garantie sur un exemplaire précis. La recherche et les sélections restent en mémoire, dans le navigateur. Les requêtes d’accès au site passent par son hébergeur. Aucune clé API ni service d’IA nécessaire.
+Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), March 2015 edition, [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) (French open licence). 11 fields extracted and leading and trailing spaces removed, without deduplication. 20,880 rows, 20,819 distinct CNIT codes. A CNIT can correspond to several rows. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
 
-Voir le [registre des sources et des vérifications restantes](docs/SOURCES.md).
+No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Requests to access the site go through its host. No API key or AI service is needed.
 
-## Développement
+See the [register of sources and remaining checks](docs/SOURCES.md).
 
-Flutter 3.50.4, Python 3, Git, curl, xz. Sur Linux x86_64, lancer depuis la racine du dépôt.
+## Development
+
+Flutter 3.50.4, Python 3, Git, curl, xz. On Linux x86_64, run from the repository root.
 
 ```bash
 bash tools/setup.sh
 bash tools/check.sh
 ```
 
-Avec Flutter déjà installé sur macOS ou Linux, exécuter `flutter pub get` puis `flutter run -d chrome`. La cible initiale est le Web. Les projets Android et iOS restent à générer et tester.
+With Flutter already installed on macOS or Linux, run `flutter pub get`, then `flutter run -d chrome`. The initial target is the Web. The Android and iOS projects still have to be generated and tested.
 
-`python3 tools/catalog.py` contrôle la structure du catalogue inclus. Le [schéma v1](docs/CATALOGUE.md) décrit les colonnes, les unités et les identifiants de provenance. Pour reconstruire le fichier depuis l’archive officielle, utiliser `python3 tools/catalog.py --download`. L’empreinte de l’archive est vérifiée avant traitement.
+`python3 tools/catalog.py` checks the structure of the bundled catalogue. [Schema v1](docs/CATALOGUE.md) describes the columns, units and provenance identifiers. To rebuild the file from the official archive, use `python3 tools/catalog.py --download`. The archive's checksum is verified before processing.
 
-[Mesures de chargement mobile et méthode de comparaison](docs/PERFORMANCES.md)
+[Mobile loading measurements and comparison method](docs/PERFORMANCES.md)
 
-## Publication et contribution
+## Publishing and contributing
 
-[Configuration de GitHub et de Codex](docs/SETUP.md) · [Instructions pour les contributions](AGENTS.md)
+[GitHub and Codex configuration](docs/SETUP.md) · [Instructions for contributions](AGENTS.md)
 
-Les [notes de version et la procédure de retour arrière](docs/LIVRAISON.md) décrivent le périmètre en revue. La cible v1.0 reste à valider. La licence des données ne s’applique pas au code.
+The [release notes and rollback procedure](docs/LIVRAISON.md) describe the scope under review. The v1.0 target still has to be approved. The data licence does not apply to the code.
 
-Pistes à évaluer selon les droits et la fiabilité des sources
+Options to assess, depending on the rights and reliability of the sources
 
-- Ajouter les autres millésimes ouverts en indiquant la date de chaque source et les ambiguïtés de correspondance.
-- Privilégier la transcription guidée des justificatifs. La [lecture locale de PDF](docs/LECTURE_PDF.md) reste expérimentale et désactivée.
-- Croiser les relevés kilométriques et afficher les rappels potentiels avec un lien vers la vérification constructeur.
-- Compléter les essais sur iPhone et Android physiques, y compris au lecteur d’écran.
+- Add the other open editions, stating the date of each source and any matching ambiguities.
+- Give priority to guided transcription of supporting documents. [Local PDF reading](docs/LECTURE_PDF.md) remains experimental and disabled.
+- Cross-check mileage readings and show potential recalls with a link to the manufacturer check.
+- Complete the tests on physical iPhone and Android devices, including with a screen reader.

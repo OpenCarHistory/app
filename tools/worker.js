@@ -1,5 +1,5 @@
-// VERSION et PUBLIC proviennent de tools/offline.py. Un cache par contenu
-// et par périmètre, y compris si plusieurs projets partagent la même origine.
+// VERSION and PUBLIC come from tools/offline.py. One cache per content and
+// scope, including when several projects share the same origin.
 const scope = self.registration.scope;
 const prefix = "och-public:" + scope + ":";
 const name = prefix + VERSION;
@@ -11,12 +11,12 @@ async function verified(url, expected) {
   const response = await fetch(url, {
     credentials: "omit", cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
   });
-  if (response.status !== 200) throw new Error("Ressource indisponible");
+  if (response.status !== 200) throw new Error("Resource unavailable");
   const bytes = await response.arrayBuffer();
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   const actual = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
-  if (actual !== expected) throw new Error("Édition incohérente");
-  // Ne pas conserver les en-têtes de la requête ou du serveur propres au client.
+  if (actual !== expected) throw new Error("Inconsistent edition");
+  // Do not keep client-specific request or server headers.
   const headers = new Headers();
   for (const key of ["content-type", "content-security-policy"]) {
     if (response.headers.has(key)) headers.set(key, response.headers.get(key));
@@ -30,6 +30,7 @@ async function availability() {
     const cache = await caches.open(name);
     for (const request of await cache.keys()) keys.add(request.url);
   }
+  // These names are shown in the French interface.
   const missing = new Set();
   for (const url of resources.keys()) {
     if (keys.has(url)) continue;
@@ -47,12 +48,12 @@ async function prepare() {
   for (const [url, hash] of resources) {
     if (!await cache.match(url)) await cache.put(url, await verified(url, hash));
   }
-  if (await availability() !== "ready") throw new Error("Cache incomplet");
+  if (await availability() !== "ready") throw new Error("Incomplete cache");
 }
 
 self.addEventListener("install", event => {
-  // Le navigateur garde le worker actif si l’installation de son successeur
-  // échoue. Pas de skipWaiting, même si une visite est en cours hors ligne.
+  // The browser keeps the active worker if installation of its successor
+  // fails. No skipWaiting, even if an offline visit is in progress.
   event.waitUntil(prepare().catch(async error => {
     await caches.delete(name);
     throw error;
@@ -74,7 +75,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || request.headers.has("range")) return;
   const url = request.url === scope ? scope + "index.html" : request.url;
   if (!resources.has(url)) return;
-  // Jamais d’écriture opportuniste, notamment pour les paramètres de recherche.
+  // Never write opportunistically, particularly for search parameters.
   event.respondWith(caches.match(url, {cacheName: name}).then(hit => hit || fetch(request)));
 });
 

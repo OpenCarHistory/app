@@ -1,10 +1,10 @@
-# Recette de confidentialité du dossier
+# Privacy acceptance test for files
 
-Cette vérification porte sur le build Web de production servi en boucle locale, sous `/app/`. Elle ne contacte ni le site public ni les organismes cités. Toutes les saisies sont fictives. Utiliser une machine de test sans extension et sans synchronisation. Ne pas activer les traces, les vidéos, les captures ou les journaux détaillés de Playwright.
+This check covers the production Web build served on the loopback interface, under `/app/`. It contacts neither the public site nor the organisations mentioned. All input is fictional. Use a test machine without extensions or synchronisation. Do not enable Playwright's traces, videos, screenshots or detailed logs.
 
-## Exécution
+## Running it
 
-Depuis la racine du dépôt préparé, utiliser Python 3 avec Playwright, Chromium et pypdf disponibles localement. La variable `CHROMIUM` peut désigner le binaire installé. Les outils de recette restent hors du build.
+From the root of the prepared repository, use Python 3 with Playwright, Chromium and pypdf available locally. The `CHROMIUM` variable can point to the installed binary. The acceptance tools stay outside the build.
 
 ```bash
 set -e
@@ -13,31 +13,31 @@ python3 -B tools/test_dossier_audit.py
 python3 -B tools/check_dossier.py
 ```
 
-Le premier script Python met le dispositif à l’épreuve avec quatre anomalies simulées, dont une réponse de cache différente à chemin inchangé. Le second lance un serveur temporaire sur 127.0.0.1 et un contexte Chromium vierge. Les commandes renvoient un code non nul en cas d’échec. La recette navigateur reste une étape explicite en plus du contrôle GitHub `verify`.
+The first Python script tests the tooling itself with four simulated anomalies, including a different cache response at an unchanged path. The second starts a temporary server on 127.0.0.1 and a blank Chromium context. The commands return a non-zero code on failure. The browser acceptance test remains an explicit step in addition to the GitHub `verify` check.
 
-**Décision avant publication.** Si un contrôle échoue ou manque, suspendre la validation. Reproduire localement avec les seules données synthétiques, corriger puis rejouer sur la révision candidate. En cas de suspicion de fuite, informer le mainteneur en privé. Ne publier aucune valeur, pièce, trace ou procédure de reproduction sensible. Aucun de ces scripts ne déploie le site.
+**Decision before release.** If a check fails or is missing, suspend approval. Reproduce it locally using only the synthetic data, fix it, then replay on the candidate revision. If a leak is suspected, inform the maintainer privately. Publish no sensitive value, document, trace or reproduction procedure. None of these scripts deploys the site.
 
-## Parcours et observations attendues
+## Journey and expected observations
 
-| Surface | Vérification |
+| Surface | Check |
 |---|---|
-| Saisie et correction | Modèle absent puis effacé, modification d’annonce, deux dossiers distincts, comparaison de deux pièces fictives en champs masqués. Date de contrôle impossible refusée puis corrigée. |
-| Navigation et retrait | Retour interne au dossier A, annulation puis confirmation de sa suppression. B conserve sa propre version. Effacement des deux, retour à chaque dossier, fermeture avec une nouvelle saisie puis réouverture sans réseau. Les champs et l’arbre d’accessibilité sont contrôlés. |
-| Réseau | Seuls les GET de ressources publiques prévues sont admis pendant le chargement et la préparation. Aucune requête de saisie, fenêtre spontanée, connexion WebSocket ou téléchargement. Nouvelle vérification au retour en ligne. |
-| Adresse, historique et journaux | Inspection de l’URL, du titre, de l’état de navigation, des entrées d’historique Chromium, de la console et des erreurs. Recherche des marqueurs après décodage et normalisation. |
-| Stockages | Aucun cookie, aucune base IndexedDB et aucun stockage local ou de session aux points de contrôle. Écoute des ajouts et modifications du stockage Web, même si un élément est supprimé ensuite. |
-| Copie publique | Préparation volontaire avec un dossier rempli. Contrôle du périmètre, des URL, des en-têtes et des empreintes de toutes les réponses du cache avant la coupure, après effacement et après reconnexion. |
-| Sorties volontaires | Presse-papiers simulé, refus puis copie du seul brouillon sur demande. Le guide HistoVec est intercepté et son adresse publique fixe contrôlée, sans ouverture effective. |
-| Synthèse et PDF | Relevé HistoVec confirmé hors réseau. Annulation puis confirmation de l’impression. Les dates et kilométrages attendus restent présents. Exclusion des marqueurs libres, des identifiants et du kilométrage de B. Vérification du titre, de l’auteur, des annotations, des pièces jointes et du retrait du document temporaire. Le PDF reste en mémoire. |
+| Input and correction | Missing model then cleared, listing edited, two separate files, comparison of two fictional documents in masked fields. Impossible inspection date rejected then corrected. |
+| Navigation and removal | Internal return to file A, cancellation then confirmation of its deletion. B keeps its own version. Both erased, return to each file, closing with new input then reopening without a network. The fields and accessibility tree are checked. |
+| Network | Only the expected GET requests for public resources are allowed during loading and preparation. No request carrying input, spontaneous window, WebSocket connection or download. Checked again when back online. |
+| Address, history and logs | Inspection of the URL, title, navigation state, Chromium history entries, console and errors. Search for markers after decoding and normalisation. |
+| Storage | No cookie, no IndexedDB database and no local or session storage at the checkpoints. Listening for additions and changes to Web storage, even if an item is later deleted. |
+| Public copy | Voluntary preparation with a file filled in. Check of the scope, URLs, headers and checksums of every cache response before the network is cut, after erasure and after reconnection. |
+| Voluntary outputs | Simulated clipboard, refusal then copy of only the draft on request. The HistoVec guide is intercepted and its fixed public address checked, without actually being opened. |
+| Summary and PDF | HistoVec record confirmed offline. Cancellation then confirmation of printing. The expected dates and mileages remain present. Free-form markers, identifiers and B's mileage are excluded. Check of the title, author, annotations, attachments and removal of the temporary document. The PDF stays in memory. |
 
-## Portée
+## Scope
 
-Les champs de saisie demandent la désactivation du remplissage automatique et de l’apprentissage personnalisé du clavier. Une application Web ne maîtrise pas le comportement de chaque système. Les dates et relevés exportés peuvent rester sensibles. Le fichier enregistré et le presse-papiers système survivent potentiellement à la fermeture.
+The input fields ask for autofill and personalised keyboard learning to be disabled. A Web app does not control the behaviour of every system. Exported dates and readings may still be sensitive. The saved file and system clipboard may outlive the page.
 
-Les observations portent sur les étapes et marqueurs testés. Elles ne prouvent ni l’effacement physique de la mémoire, ni l’absence de toute transformation possible des valeurs. La vérification du retour en ligne couvre une seconde d’observation puis une relecture du cache. Le cache HTTP interne, les journaux de l’hébergeur et la synchronisation du navigateur ne sont pas inspectés.
+The observations cover the steps and markers tested. They prove neither the physical erasure of memory nor the absence of every possible transformation of the values. The check when back online covers one second of observation, then a reread of the cache. The internal HTTP cache, the host's logs and browser synchronisation are not inspected.
 
-Compléter sur appareil réel avec un profil vierge, des valeurs fictives, le retour système et le clavier virtuel. Vérifier l’annulation de l’impression et l’enregistrement local sous un nom générique, sans en-tête de navigateur ni imprimante distante. Ne pas joindre le fichier au compte rendu.
+Complete the test on a real device with a blank profile, fictional values, system back navigation and the virtual keyboard. Check print cancellation and local saving under a generic name, without a browser header or remote printer. Do not attach the file to the report.
 
-## Résultat de référence
+## Reference result
 
-Sur Linux x86-64 avec Flutter 3.50.4, Python 3.12, Playwright 1.62, Chromium 156 et pypdf 6.21.4, les quatre anomalies simulées ont été détectées. Les huit surfaces du tableau ont passé le scénario local à 390 × 844 px sur la branche de recette. Aucun appareil physique testé. Rejouer cette procédure sur la cible intégrée avant toute décision de publication.
+On Linux x86-64 with Flutter 3.50.4, Python 3.12, Playwright 1.62, Chromium 156 and pypdf 6.21.4, the four simulated anomalies were detected. The eight surfaces in the table passed the local scenario at 390 × 844 px on the acceptance branch. No physical device tested. Replay this procedure on the integrated target before any release decision.

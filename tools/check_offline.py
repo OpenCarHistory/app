@@ -1,4 +1,4 @@
-"""Recette locale de la version Web. Vrai service worker, origine isolée, aucune capture."""
+"""Local acceptance test of the Web version. Real service worker, isolated origin, no screenshots."""
 import hashlib
 import mimetypes
 import os
@@ -46,20 +46,20 @@ class Handler(BaseHTTPRequestHandler):
         if not self.path.startswith(PREFIX) or name not in (*PUBLIC, "och-worker.js"):
             return self.send_error(404)
         data = (ROOT / name).read_bytes()
-        if server.edition == "coupure" and name == "main.dart.js":
+        if server.edition == "outage" and name == "main.dart.js":
             return self.send_error(503)
-        if server.edition == "retrait":
+        if server.edition == "retirement":
             if name == "och-worker.js":
                 data = Path(__file__).with_name("retire_worker.js").read_bytes()
         elif server.edition != "A":
             if name == "och-worker.js":
-                # Simuler une nouvelle livraison, avec une page différente et
-                # son empreinte attendue. La version brisée sert une page périmée.
+                # Simulate a new release, with a different page and its
+                # expected checksum. The broken version serves an outdated page.
                 index = (ROOT / "index.html").read_bytes()
                 old = hashlib.sha256(index).hexdigest().encode()
                 new = hashlib.sha256(updated(index)).hexdigest().encode()
                 data = data.replace(old, new).replace(b'VERSION = "', b'VERSION = "B', 1)
-            if name == "index.html" and server.edition != "incomplète":
+            if name == "index.html" and server.edition != "incomplete":
                 data = updated(data)
         self.send_response(200)
         self.send_header("Content-Type", mimetypes.guess_type(name)[0] or "application/octet-stream")
@@ -99,7 +99,7 @@ def run(browser, server):
         button(page, "Voir la fiche")
         page.get_by_text("Fiche technique", exact=True).first.wait_for()
 
-    neighbour = "och-public:" + home + "voisin/:témoin"
+    neighbour = "och-public:" + home + "neighbour/:control"
 
     def public_only(page):
         names = page.evaluate("""async neighbour => {
@@ -109,10 +109,10 @@ def run(browser, server):
           const cache = await caches.open(owned[0]);
           return (await cache.keys()).map(r => r.url);
         }""", neighbour)
-        require(sorted(names) == sorted(home + f for f in PUBLIC), "Périmètre du cache")
-        require(not server.leak, "Marqueur transmis")
+        require(sorted(names) == sorted(home + f for f in PUBLIC), "Cache scope")
+        require(not server.leak, "Marker transmitted")
         require(not page.evaluate("""async () => localStorage.length || sessionStorage.length
-                    || (await indexedDB.databases()).length"""), "Stockage privé")
+                    || (await indexedDB.databases()).length"""), "Private storage")
 
     connect(False)
     cold = context.new_page()
@@ -122,13 +122,13 @@ def run(browser, server):
         if "ERR_INTERNET_DISCONNECTED" not in str(exc):
             raise
     else:
-        raise RuntimeError("Démarrage à froid inattendu")
+        raise RuntimeError("Unexpected cold start")
     cold.close()
 
     connect(True)
     page = page_for_test()
-    require(status(page) == "absent", "Copie non sollicitée")
-    # Même origine et même convention de nommage, autre chemin.
+    require(status(page) == "absent", "Unsolicited copy")
+    # Same origin and naming convention, different path.
     page.evaluate("async key => {await caches.open(key)}", neighbour)
     button(page, "Hors ligne")
     button(page, "Préparer hors ligne")
@@ -139,34 +139,34 @@ def run(browser, server):
     field = page.get_by_role("textbox", name="Version annoncée").first
     field.click()
     page.keyboard.insert_text(MARKER)
-    require(field.input_value() == MARKER, "Saisie du marqueur")
+    require(field.input_value() == MARKER, "Marker input")
     public_only(page)
     page.close()
 
     connect(False)
     page = page_for_test()
-    require(status(page) == "ready", "Redémarrage hors connexion")
+    require(status(page) == "ready", "Offline restart")
     button(page, "Mes dossiers")
     field = page.get_by_role("textbox", name="Version annoncée").first
-    require(not field.input_value(), "Dossier retrouvé au redémarrage")
+    require(not field.input_value(), "File found after restart")
     button(page, "Back")
     open_sheet(page)
     public_only(page)
 
     connect(True)
-    for failure in ("incomplète", "coupure"):
+    for failure in ("incomplete", "outage"):
         server.edition = failure
-        result = page.evaluate("() => window.ochOffline('prepare').catch(() => 'échec')")
-        require(result == "échec", "Mise à jour incomplète acceptée")
-        require(status(page) == "ready", "Perte de la dernière version")
+        result = page.evaluate("() => window.ochOffline('prepare').catch(() => 'failed')")
+        require(result == "failed", "Incomplete update accepted")
+        require(status(page) == "ready", "Last version lost")
         public_only(page)
     page.close()
     connect(False)
     page = page_for_test()
-    require(status(page) == "ready", "Perte du catalogue après interruption")
+    require(status(page) == "ready", "Catalogue lost after interruption")
 
     connect(True)
-    # Observer les transitions sans maintenir de client dans le périmètre.
+    # Observe transitions without keeping a client in scope.
     observer = context.new_page()
     observer.goto(home.removesuffix("app/"))
 
@@ -182,19 +182,19 @@ def run(browser, server):
             if state == expected:
                 return
             time.sleep(0.1)
-        raise RuntimeError("Transition du service worker inachevée")
+        raise RuntimeError("Service worker transition not completed")
 
     def switch_edition(page, target):
         previous = server.edition
         server.edition = target
-        require(status(page, "prepare") == "waiting", "Activation en cours de visite")
-        require(("<!--B-->" in page.content()) == (previous == "B"), "Page remplacée")
+        require(status(page, "prepare") == "waiting", "Activated during a visit")
+        require(("<!--B-->" in page.content()) == (previous == "B"), "Page replaced")
         page.close()
         wait_for_transition("activated")
         connect(False)
         page = page_for_test()
-        require(("<!--B-->" in page.content()) == (target == "B"), "Mauvaise édition")
-        require(status(page) == "ready", "Copie indisponible après changement")
+        require(("<!--B-->" in page.content()) == (target == "B"), "Wrong edition")
+        require(status(page) == "ready", "Copy unavailable after the change")
         public_only(page)
         return page
 
@@ -208,33 +208,33 @@ def run(browser, server):
       const key = (await caches.keys()).find(n => n.startsWith('och-public:' + document.baseURI + ':'));
       await (await caches.open(key)).delete(new URL('assets/assets/ademe.json', document.baseURI));
     }""")
-    require(status(page) == "incomplete:catalogue ADEME", "Éviction non détectée")
-    require(status(page, "prepare") == "ready", "Réparation impossible")
+    require(status(page) == "incomplete:catalogue ADEME", "Eviction not detected")
+    require(status(page, "prepare") == "ready", "Repair failed")
     public_only(page)
-    require(status(page, "purge") == "absent", "Suppression impossible")
-    require(page.evaluate("caches.keys()") == [neighbour], "Purge hors périmètre")
+    require(status(page, "purge") == "absent", "Deletion failed")
+    require(page.evaluate("caches.keys()") == [neighbour], "Purge outside scope")
     page.close()
 
-    # Retour à une version antérieure à la prise en charge du hors ligne.
-    # Garder un autre onglet ouvert pour contrôler le retrait différé.
+    # Return to a version that predates offline support.
+    # Keep another tab open to check deferred retirement.
     page = page_for_test()
-    require(status(page, "prepare") == "ready", "Nouvelle préparation impossible")
+    require(status(page, "prepare") == "ready", "New preparation failed")
     other = page_for_test()
-    server.edition = "retrait"
+    server.edition = "retirement"
     page.evaluate("async () => {await (await navigator.serviceWorker.getRegistration()).update()}")
     wait_for_transition("waiting")
     page.close()
     connect(False)
-    require(status(other) == "waiting", "Retrait pendant une visite")
+    require(status(other) == "waiting", "Retired during a visit")
     open_sheet(other)
     public_only(other)
     other.close()
     wait_for_transition("absent")
-    require(observer.evaluate("caches.keys()") == [neighbour], "Retrait hors périmètre")
+    require(observer.evaluate("caches.keys()") == [neighbour], "Retirement outside scope")
     connect(True)
     page = page_for_test()
-    require(status(page) == "absent", "Copie retrouvée après retrait")
-    require(not server.leak, "Marqueur transmis")
+    require(status(page) == "absent", "Copy found after retirement")
+    require(not server.leak, "Marker transmitted")
     context.close()
 
 
@@ -250,7 +250,7 @@ if __name__ == "__main__":
                 )
                 try:
                     run(browser, server)
-                    print("Hors ligne, reprise, retour arrière, éviction, purge et retrait vérifiés.")
+                    print("Offline use, recovery, rollback, eviction, purge and retirement verified.")
                 finally:
                     browser.close()
         finally:

@@ -1,4 +1,4 @@
-"""Recette sans installation système, sur une origine temporaire en boucle locale."""
+"""Acceptance test without a system installation, on a temporary loopback origin."""
 import json
 import os
 import shutil
@@ -18,17 +18,17 @@ def manifest(home):
     data = json.loads((ROOT / "manifest.webmanifest").read_text())
     for key in ("id", "start_url", "scope"):
         require(urljoin(url, data[key]) == home, key)
-    require(data["display"] == "standalone", "Affichage autonome")
+    require(data["display"] == "standalone", "Standalone display")
     sizes = set()
     for item in data["icons"]:
         path = urljoin(url, item["src"])
-        require(path.startswith(home + "icons/"), "Périmètre des icônes")
+        require(path.startswith(home + "icons/"), "Icon scope")
         image = (ROOT / path.removeprefix(home)).read_bytes()
         width, height = struct.unpack(">II", image[16:24])
-        require(image.startswith(b"\x89PNG\r\n\x1a\n"), "Format PNG")
+        require(image.startswith(b"\x89PNG\r\n\x1a\n"), "PNG format")
         require(item["sizes"] == f"{width}x{height}", "Dimensions")
         sizes.add(width)
-    require({192, 512}.issubset(sizes), "Icônes manquantes")
+    require({192, 512}.issubset(sizes), "Missing icons")
     return url
 
 
@@ -44,9 +44,9 @@ def run(browser, server):
     page.locator("flt-semantics-placeholder").evaluate("node => node.click()")
     page.get_by_text("Comparer deux versions", exact=True).first.wait_for()
     info = session.send("Page.getAppManifest")
-    require(info["url"] == url and not info["errors"], "Lecture du manifeste")
+    require(info["url"] == url and not info["errors"], "Reading the manifest")
     require(page.locator("link[rel=apple-touch-icon]").evaluate("e => e.href")
-            == home + "icons/icon-180.png", "Icône tactile")
+            == home + "icons/icon-180.png", "Touch icon")
 
     def tap(label):
         page.get_by_role("button", name=label, exact=True).first.click()
@@ -73,13 +73,13 @@ def run(browser, server):
     page.wait_for_timeout(600)
     tap("Notice ADEME")
     tap("Annuler")
-    require(not page.evaluate("window.destination"), "Départ sans accord")
+    require(not page.evaluate("window.destination"), "Left without consent")
     tap("Notice ADEME")
     tap("Ouvrir le site")
     destination = page.evaluate("window.destination")
     require(destination[0].startswith("https://www.data.gouv.fr/datasets/")
-            and destination[1:] == ["_blank", "noopener,noreferrer"], "Lien public")
-    require(page.url == home, "Navigation hors de l’application")
+            and destination[1:] == ["_blank", "noopener,noreferrer"], "Public link")
+    require(page.url == home, "Navigation outside the app")
     page.close()
 
 
@@ -96,7 +96,7 @@ def standalone(chromium, server):
             page.locator("flt-semantics-placeholder").evaluate("node => node.click()")
             page.get_by_text("Comparer deux versions", exact=True).first.wait_for()
             require(page.evaluate("matchMedia('(display-mode: standalone)').matches"),
-                    "Démarrage autonome")
+                    "Standalone start")
             page.get_by_role("button", name="Mes dossiers", exact=True).first.click()
             page.get_by_role("button", name="Back", exact=True).first.click()
             page.get_by_text("Comparer deux versions", exact=True).first.wait_for()
@@ -117,7 +117,7 @@ if __name__ == "__main__":
                 )
                 try:
                     run(browser, server)
-                    print("Manifeste, zones système simulées et destination externe vérifiés.")
+                    print("Manifest, simulated system areas and external destination verified.")
                 finally:
                     browser.close()
         finally:

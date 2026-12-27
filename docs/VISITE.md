@@ -1,114 +1,114 @@
-# Préparer une visite
+# Preparing a visit
 
-**Avant de partir**, demander les documents au vendeur. Si la connexion risque de manquer, [préparer le mode hors ligne](HORS_LIGNE.md) et tester une réouverture dans le navigateur qui servira sur place. Commencer les dossiers après cet essai. Le rechargement efface la saisie.
+**Before leaving**, ask the seller for the documents. If the connection may be unavailable, [prepare offline mode](HORS_LIGNE.md) and test reopening in the browser you will use on site. Start the files after this test. Reloading erases the input.
 
-Depuis « Mes dossiers », consulter la chronologie de la voiture sélectionnée. Les dates complètes sont regroupées par jour. Les années, mois et dates absentes restent à part. La date de consultation ne remplace jamais la date du fait.
+From "Mes dossiers" (my files), view the timeline of the selected car. Full dates are grouped by day. Years, months and missing dates are kept apart. The date seen never replaces the date of the event.
 
-« Ajouter un entretien » permet de relever le compteur et son unité, la date, la source et un éventuel remplacement du compteur. Relire et confirmer la transcription après chaque modification. Une déclaration du vendeur reste à vérifier. Corriger les autres faits depuis leur rubrique du dossier.
+"Ajouter un entretien" (add a service entry) records the odometer reading and its unit, the date, the source and any odometer replacement. Reread and confirm the transcription after each change. A statement from the seller remains to be verified. Correct other facts from their section of the file.
 
-Deux mentions identiques datées peuvent être regroupées après confirmation pour alléger la lecture. Le regroupement est visuel et réversible. Les originaux restent séparés. Une correction, une suppression ou la fermeture de la page réinitialise ce choix.
+Two identical dated entries can be grouped after confirmation to make reading easier. The grouping is visual and reversible. The originals stay separate. A correction, a deletion or closing the page resets this choice.
 
-## Distinguer les opérations d’entretien
+## Distinguishing service work
 
-Dans « Ajouter un entretien », ouvre « Opérations » et coche les travaux indiqués sur la même pièce. Si deux pièces distinctes mentionnent des travaux différents, crée deux relevés. Laisse la liste vide en cas de doute. Les huit catégories sont facultatives. Elles ne précisent ni la pièce remplacée ni un intervalle de révision. Le remplacement du compteur garde son propre interrupteur.
+In "Ajouter un entretien", open "Opérations" (work done) and tick the work listed on the same document. If two separate documents mention different work, create two records. Leave the list empty if in doubt. The eight categories are optional. They specify neither the part replaced nor a service interval. Odometer replacement keeps its own switch.
 
-La chronologie et la synthèse imprimable reprennent les catégories choisies. Aucun champ libre pour le garage, la référence ou le contenu de la facture. Une mention du vendeur reste à vérifier. Une modification demande de confirmer à nouveau la transcription sur la pièce. Une opération cochée ne suffit pas à confirmer le kilométrage.
+The timeline and printable summary include the chosen categories. There is no free-form field for the garage, the reference or the contents of the invoice. An entry from the seller remains to be verified. A change requires confirming the transcription against the document again. Ticking an item of work is not enough to confirm the mileage.
 
-### Essai avec deux factures fictives
+### Test with two fictional invoices
 
-1. Dans A, ouvre « Préparer ma visite ». Ajoute une facture au `15/03/2024` à `65 000` km. Coche « Vidange » et « Filtres », confirme puis enregistre.
-2. Ajoute une deuxième facture à la même date et au même kilométrage avec « Freins » uniquement. Confirme et enregistre. Vérifie que les deux lignes restent distinctes, sans proposition de regroupement ni conflit de compteur.
-3. Modifie la deuxième ligne. Remplace « Freins » par « Filtres » et « Vidange » puis confirme à nouveau. Les mentions deviennent regroupables, quel que soit l’ordre des coches. Annule le regroupement.
-4. Passe la seconde ligne à la source « Vendeur ». Dans « Questions », retrouve la demande de justificatif. Relis la synthèse et vérifie que cette ligne reste à vérifier et que B reste vide.
+1. In A, open "Préparer ma visite" (prepare my visit). Add an invoice dated `15/03/2024` at `65 000` km. Tick "Vidange" (oil change) and "Filtres" (filters), confirm, then save.
+2. Add a second invoice with the same date and mileage and only "Freins" (brakes). Confirm and save. Check that the two lines stay separate, with no grouping suggested and no odometer conflict.
+3. Edit the second line. Replace "Freins" with "Filtres" and "Vidange", then confirm again. The entries can now be grouped, whatever the order of the ticks. Undo the grouping.
+4. Change the second line's source to "Vendeur" (seller). In "Questions", find the request for evidence. Review the summary and check that this line remains to be verified and that B is still empty.
 
-## Saisir un kilométrage
+## Entering a mileage
 
-Utiliser des chiffres seuls ou des groupes de trois séparés par des espaces. Par exemple, saisir `144000` ou `144 000`. Les espaces insécables et fines insécables conviennent aussi. Laisser le champ vide si la valeur est inconnue. Zéro est une lecture distincte. L’annonce et l’entretien acceptent jusqu’à sept chiffres, le contrôle technique jusqu’à neuf.
+Use digits alone or groups of three separated by spaces. For example, enter `144000` or `144 000`. Non-breaking and narrow non-breaking spaces also work. Leave the field empty if the value is unknown. Zero is a distinct reading. The listing and service entries accept up to seven digits, the roadworthiness inspection up to nine.
 
-**Essai fictif** — dans « Mes dossiers », coller `144 000,5` dans « Kilométrage annoncé ». Vérifier que la saisie reste visible avec une erreur et qu’aucune valeur n’apparaît dans la synthèse. Corriger en `144 000` après vérification. Dans « Préparer ma visite » puis « Questions », retrouver la demande de confirmation de la date et de la lecture. La synthèse et son aperçu imprimable reprennent cette demande et indiquent la valeur déclarée hors calcul. Effacer le champ retire la demande correspondante.
+**Fictional test** — in "Mes dossiers", paste `144 000,5` into "Kilométrage annoncé" (stated mileage). Check that the input stays visible with an error and that no value appears in the summary. Correct it to `144 000` after checking. In "Préparer ma visite", then "Questions", find the request to confirm the date and the reading. The summary and its printable preview include this request and show the stated value as excluded from calculations. Clearing the field removes the corresponding request.
 
-## Dater une déclaration
+## Dating a statement
 
-Dans « Mes dossiers », indique la date de l’annonce ou de l’échange avec le vendeur si tu la connais. Laisse le champ vide sinon. Une date complète classe la déclaration au jour indiqué. Un mois ou une année reste dans « Sans date précise ». La date seule ne crée aucun événement.
+In "Mes dossiers", enter the date of the listing or of the conversation with the seller if you know it. Otherwise leave the field empty. A full date places the statement on that day. A month or a year stays in "Sans date précise" (no precise date). The date alone creates no event.
 
-Cette date indique quand le kilométrage a été annoncé. La date de lecture du compteur peut être différente. Même daté, le kilométrage déclaré reste hors calcul. La synthèse et le PDF reprennent sa date valide et sa source, sans le texte libre de la version. Une date invalide ou future reste à corriger dans le champ et apparaît comme inconnue ailleurs.
+This date shows when the mileage was stated. The date of the odometer reading may be different. Even when dated, the stated mileage stays out of the calculation. The summary and PDF include its valid date and its source, without the free text of the version. An invalid or future date remains to be corrected in the field and appears as unknown elsewhere.
 
-### Essai avec une annonce fictive
+### Test with a fictional listing
 
-1. Dans A, saisis `144 000` km et `31/02/2024`. Vérifie le message d’erreur. Dans « Préparer ma visite », la date reste inconnue.
-2. Remplace la date par `02/2024`, puis par `29/02/2024`. Vérifie que seule la deuxième saisie rejoint les faits du jour. Dans « Compteur », la lecture reste hors calcul. Dans « Questions », retrouve la demande de justificatif.
-3. Choisis « Vendeur » comme origine et relis la synthèse. Vérifie la date et l’origine. Efface ensuite la date. La demande de précision revient, le kilométrage est conservé et B reste indépendant.
+1. In A, enter `144 000` km and `31/02/2024`. Check the error message. In "Préparer ma visite", the date remains unknown.
+2. Replace the date with `02/2024`, then with `29/02/2024`. Check that only the second entry joins the facts for that day. In "Compteur" (odometer), the reading stays out of the calculation. In "Questions", find the request for evidence.
+3. Choose "Vendeur" as the origin and review the summary. Check the date and origin. Then clear the date. The request for clarification returns, the mileage is kept and B stays independent.
 
-## Lire les écarts
+## Reading the differences
 
-« Compteur » compare deux jours distincts avec lectures documentées de même unité. Aucun calcul entre kilomètres et miles. Un désaccord le même jour interrompt la série concernée. Les valeurs identiques sur un jour comptent une seule fois. Une déclaration seule, un compteur sans unité ou une date partielle ne contribue pas au calcul.
+"Compteur" compares two different days with documented readings in the same unit. Nothing is calculated between kilometres and miles. A disagreement on the same day interrupts the series concerned. Identical values on one day count once. A statement alone, an odometer reading without a unit or a partial date does not contribute to the calculation.
 
-Un remplacement, même déclaré, sépare les séries et neutralise sa période. Sans date, toutes les comparaisons sont suspendues. Pour les écarts positifs ou nuls, le rythme indicatif est arrondi à partir de la différence multipliée par 365,25 et divisée par le nombre de jours écoulés. Une baisse demande de relire les pièces.
+A replacement, even if only stated, separates the series and neutralises its period. Without a date, all comparisons are suspended. For positive or zero differences, the indicative rate is rounded from the difference multiplied by 365.25 and divided by the number of days elapsed. A decrease calls for rereading the documents.
 
-## Vérifier le dernier contrôle
+## Checking the latest inspection
 
-Le critère « CT favorable documenté avant déplacement » est facultatif. Quand il est désactivé, la synthèse rapporte le résultat du PV sans évaluer ce choix personnel. La validité réglementaire reste à vérifier.
+The criterion "CT favorable documenté avant déplacement" (favourable inspection documented before travelling) is optional. When it is disabled, the summary reports the result in the inspection report without assessing this personal choice. Regulatory validity remains to be checked.
 
-1. Dans un dossier fictif, activer le critère et ajouter un « PV consulté » favorable du 12/04/2024. Laisser la contre-visite non précisée.
-2. Ajouter une « Déclaration » sans date avec une contre-visite « À effectuer ». Vérifier que le dernier PV reste visible et que le critère passe à « À clarifier ». Dans « Questions » puis dans la synthèse, relire les deux sources. Un résultat défavorable déclaré sans date appelle la même clarification.
-3. Dater la déclaration du 12/04/2024. La demande du PV après contre-visite doit citer les deux sources. Dater ensuite la déclaration du 10/04/2024. Le PV favorable est plus récent et le critère est satisfait. La demande HistoVec reste présente si le rapport manque.
-4. Retirer la déclaration. Désactiver le critère et corriger le résultat du PV en « Défavorable ». La synthèse indique le résultat et propose de demander les suites du contrôle. Elle ne présume aucune contre-visite.
+1. In a fictional file, enable the criterion and add a favourable "PV consulté" (report seen) dated 12/04/2024. Leave the re-inspection unspecified.
+2. Add an undated "Déclaration" (statement) with a re-inspection "À effectuer" (to be done). Check that the latest report stays visible and that the criterion changes to "À clarifier" (to be clarified). In "Questions", then in the summary, reread both sources. An undated stated unfavourable result calls for the same clarification.
+3. Date the statement 12/04/2024. The request for the report after re-inspection must cite both sources. Then date the statement 10/04/2024. The favourable report is more recent and the criterion is met. The HistoVec request remains if the report is missing.
+4. Remove the statement. Disable the criterion and correct the report's result to "Défavorable" (unfavourable). The summary gives the result and suggests asking what followed the inspection. It assumes no re-inspection.
 
-## Préparer les questions
+## Preparing the questions
 
-L’onglet « Questions » présente les écarts à clarifier, les pièces à demander puis les faits documentés. Les lignes évoluent avec les données. Le message au vendeur reste un brouillon générique à personnaliser. Aucune question ni donnée de dossier n’est envoyée. Même avec une fiche associée, vérifier la variante sur les pièces.
+The "Questions" tab shows the discrepancies to clarify, the documents to ask for, then the documented facts. The lines change with the data. The message to the seller remains a generic draft to personalise. No question or file data is sent. Even with an associated record, check the variant against the documents.
 
-## Terminer la visite
+## Finishing the visit
 
-Dans le dossier A ou B, choisir « Relire la synthèse ». Comparer chaque écart avec les justificatifs et corriger la saisie avant de rouvrir la synthèse. Un rapport incomplet ne permet jamais d’écarter un accident. Si une copie est nécessaire, [vérifier l’aperçu et la destination locale](SYNTHESE.md). Éviter les emplacements synchronisés.
+In file A or B, choose "Relire la synthèse" (review the summary). Compare each discrepancy with the supporting documents and correct the input before reopening the summary. An incomplete report can never rule out an accident. If a copy is needed, [check the preview and the local destination](SYNTHESE.md). Avoid synchronised locations.
 
-Sur un appareil partagé, effacer les dossiers et vérifier que les deux sont vides. Retirer séparément le brouillon copié du presse-papiers et les éventuels fichiers enregistrés. La copie hors ligne contient l’application et ses ressources publiques. Sa suppression ne vide pas un dossier en cours.
+On a shared device, erase the files and check that both are empty. Separately remove the copied draft from the clipboard and any saved documents. The offline copy contains the app and its public resources. Deleting it does not empty a file in progress.
 
-### Essai fictif
+### Fictional test
 
-1. Noter 144 000 km dans l’annonce de A. Vérifier que le dossier B est vide.
-2. Dans A, ajouter trois PV consultés avec l’unité km. Saisir 121 400 le 12/03/2022, 147 200 le 11/03/2024 et 143 800 le 09/03/2026. Indiquer « Favorable » pour le dernier et activer le critère CT.
-3. Vérifier le dernier résultat favorable et une baisse de 3 400 km avec ses deux sources. Le relevé de l’annonce reste hors calcul. Sans HistoVec, la demande du rapport est visible.
-4. Corriger le dernier compteur à 148 300 km. L’écart passe à +1 100 km et la question sur la baisse disparaît. La demande HistoVec subsiste.
-5. Ajouter un entretien confirmé sur facture le 09/03/2026 avec 148 500 km. Les deux lectures du jour restent visibles sans ordre supposé. Retirer cet entretien pour retrouver le calcul précédent.
+1. Record 144 000 km in A's listing. Check that file B is empty.
+2. In A, add three reports seen with the unit km. Enter 121 400 on 12/03/2022, 147 200 on 11/03/2024 and 143 800 on 09/03/2026. Set the last one to "Favorable" and enable the inspection criterion.
+3. Check the latest favourable result and a 3,400 km decrease with its two sources. The listing's reading stays out of the calculation. Without HistoVec, the request for the report is visible.
+4. Correct the last odometer reading to 148 300 km. The difference becomes +1,100 km and the question about the decrease disappears. The HistoVec request remains.
+5. Add a service entry confirmed by invoice on 09/03/2026 with 148 500 km. Both readings for that day stay visible with no assumed order. Remove this service entry to restore the previous calculation.
 
-## Relire la situation administrative
+## Reviewing the administrative status
 
-Dans « Relevés HistoVec », choisir « Situation administrative ». La date du constat correspond à la mention lue. La date de consultation indique quand tu as lu le rapport. Laisse vide toute date inconnue. Coche la confirmation après relecture uniquement.
+In "Relevés HistoVec" (HistoVec records), choose "Situation administrative" (administrative status). The observation date corresponds to the entry read. The date seen shows when you read the report. Leave any unknown date empty. Tick the confirmation only after rereading.
 
-« Questions » et la synthèse rapprochent les mentions confirmées du même jour de constat. Si elles diffèrent, relis les rapports avec le vendeur. Chaque jour reste distinct, même si les consultations ont eu lieu ensemble. Une mention incomplète ou à confirmer appelle une vérification séparée.
+"Questions" and the summary compare confirmed entries with the same observation day. If they differ, reread the reports with the seller. Each day stays separate, even if the reports were seen together. An incomplete or unconfirmed entry calls for a separate check.
 
-Si le dernier constat daté, confirmé et renseigné indique un gage ou une opposition, demande une situation actualisée. Un constat ultérieur différent laisse les précédents visibles. L’application ne déduit ni levée de mesure ni possibilité de vente.
+If the latest dated, confirmed and completed observation shows a lien or a transfer block, ask for an up-to-date status. A different later observation leaves the earlier ones visible. The app infers neither the lifting of a measure nor whether the car can be sold.
 
-### Essai avec deux mentions fictives
+### Test with two fictional entries
 
-1. Dans A, ajouter « Opposition mentionnée » puis « Aucun gage ni opposition signalé » pour le 05/04/2024. Utiliser le 08/04/2024 et le 06/04/2024 comme dates de consultation. Confirmer chaque transcription.
-2. Ouvrir « Préparer ma visite » puis « Questions ». Vérifier que les deux mentions et leurs dates figurent dans un seul écart. Revenir au dossier et retrouver cet écart dans « Relire la synthèse ».
-3. Corriger la date du second constat au 04/04/2024, confirmer à nouveau et rouvrir la synthèse. L’écart disparaît. Le dernier constat mentionne une opposition, la demande d’actualisation apparaît.
-4. Vérifier que le dossier B est resté vide. Ne saisir aucun lien ni identifiant.
+1. In A, add "Opposition mentionnée" (transfer block mentioned), then "Aucun gage ni opposition signalé" (no lien or transfer block reported) for 05/04/2024. Use 08/04/2024 and 06/04/2024 as the dates seen. Confirm each transcription.
+2. Open "Préparer ma visite", then "Questions". Check that both entries and their dates appear in a single discrepancy. Return to the file and find this discrepancy in "Relire la synthèse".
+3. Correct the date of the second observation to 04/04/2024, confirm again and reopen the summary. The discrepancy disappears. The latest observation mentions a transfer block, so the request for an update appears.
+4. Check that file B is still empty. Enter no link or identifier.
 
-## Comparer les nombres de propriétaires
+## Comparing the numbers of owners
 
-Dans « Mes dossiers », ouvre les relevés HistoVec de A et choisis « Nombre de propriétaires indiqué ». Recopie uniquement le chiffre explicite du rapport. Les changements de titulaire restent des événements séparés. L’application ne les additionne pas.
+In "Mes dossiers", open A's HistoVec records and choose "Nombre de propriétaires indiqué" (stated number of owners). Copy only the explicit figure in the report. Changes of registered keeper remain separate events. The app does not add them up.
 
-Deux nombres confirmés différents pour le même jour de constat appellent une vérification. La date de consultation ne remplace jamais celle du constat. Si le nombre ou la date manque, la demande de précision reste séparée des écarts. Les constats de jours différents ne permettent pas de déduire le nombre actuel.
+Two different confirmed numbers for the same observation day call for a check. The date seen never replaces the observation date. If the number or date is missing, the request for clarification stays separate from the discrepancies. Observations from different days cannot be used to infer the current number.
 
-### Essai avec deux relevés fictifs
+### Test with two fictional records
 
-1. Ajoute un relevé indiquant 2 propriétaires au 05/04/2024, consulté le 08/04/2024. Confirme la transcription. Ajoute et confirme un second relevé indiquant 3 propriétaires pour le même constat, consulté le 06/04/2024.
-2. Ouvre « Préparer ma visite » puis « Questions ». Vérifie qu’un seul écart cite les deux nombres et les dates. Dans « Relire la synthèse », retrouve le même écart et la demande du dernier PV si celui-ci manque.
-3. Remplace 3 par 2 et enregistre sans confirmer. L’écart disparaît et une demande de relecture apparaît. Confirme ensuite la correction. Seule cette demande disparaît.
-4. Vérifie que B reste vide. Utilise uniquement les valeurs fictives de cet essai, sans rapport réel ni lien personnel.
+1. Add a record showing 2 owners on 05/04/2024, seen on 08/04/2024. Confirm the transcription. Add and confirm a second record showing 3 owners for the same observation, seen on 06/04/2024.
+2. Open "Préparer ma visite", then "Questions". Check that a single discrepancy cites both numbers and the dates. In "Relire la synthèse", find the same discrepancy and the request for the latest inspection report if it is missing.
+3. Replace 3 with 2 and save without confirming. The discrepancy disappears and a request to reread appears. Then confirm the correction. Only this request disappears.
+4. Check that B is still empty. Use only this test's fictional values, with no real report or personal link.
 
-## Relire un rapport partiellement confirmé
+## Reviewing a partially confirmed report
 
-Une confirmation HistoVec vaut pour une seule transcription. Dans « Questions » et la synthèse, chaque mention non confirmée apparaît dans « À demander » avec le rappel « Transcription à vérifier ». Relis-la sur le rapport avant de cocher la confirmation. Laisse vide une date inconnue. La date de consultation ne remplace ni celle du rapport ni celle de l’événement.
+A HistoVec confirmation applies to a single transcription. In "Questions" and the summary, each unconfirmed entry appears in "À demander" (to ask for) with the reminder "Transcription à vérifier" (transcription to be checked). Reread it in the report before ticking the confirmation. Leave an unknown date empty. The date seen replaces neither the report date nor the event date.
 
-Le dossier demande le rapport tant qu’aucune transcription n’est confirmée. Pour un sinistre à réparation contrôlée, la demande de justificatifs de réparation apparaît après confirmation de la mention. Cette relecture ne certifie ni le contenu du rapport ni l’état du véhicule. Un historique partiel ne permet pas d’exclure un accident.
+The file asks for the report until at least one transcription is confirmed. For an accident subject to supervised repair, the request for repair documents appears after the entry is confirmed. This review certifies neither the contents of the report nor the vehicle's condition. A partial history cannot rule out an accident.
 
-### Essai avec un sinistre fictif
+### Test with a fictional accident
 
-1. Dans A, ouvre « Relevés HistoVec ». Ajoute « Consultation du rapport » avec la date du rapport au 08/04/2024, confirme et enregistre.
-2. Ajoute « Sinistre à réparation contrôlée » au 05/04/2024, consulté le 08/04/2024. Enregistre sans confirmer. Dans « Préparer ma visite » puis « Questions », vérifie que la relecture cite les deux dates. Retrouve-la dans la synthèse. Seule la consultation est documentée.
-3. Confirme la transcription du sinistre. Rouvre la synthèse et retrouve la demande de justificatifs de réparation à la place du rappel.
-4. Corrige la date de l’événement au 04/04/2024 sans confirmer à nouveau. Le rappel revient avec la nouvelle date. Supprime la mention et vérifie que la consultation reste documentée et que B est vide. Aucun rapport réel ni lien de partage n’est nécessaire.
+1. In A, open "Relevés HistoVec". Add "Consultation du rapport" (report viewing) with the report date 08/04/2024, confirm and save.
+2. Add "Sinistre à réparation contrôlée" (accident subject to supervised repair) dated 05/04/2024, seen on 08/04/2024. Save without confirming. In "Préparer ma visite", then "Questions", check that the reminder cites both dates. Find it in the summary. Only the viewing is documented.
+3. Confirm the accident transcription. Reopen the summary and find the request for repair documents in place of the reminder.
+4. Correct the event date to 04/04/2024 without confirming again. The reminder returns with the new date. Delete the entry and check that the viewing remains documented and that B is empty. No real report or sharing link is needed.

@@ -1,4 +1,4 @@
-"""Recette de l’archive privée avec un build miniature entièrement fictif."""
+"""Test of the private archive with an entirely fictional miniature build."""
 from io import BytesIO
 import os
 from pathlib import Path
@@ -24,7 +24,7 @@ class CandidateTests(unittest.TestCase):
         (self.root / "index.html").write_bytes(b'<base href="/app/">')
         (self.root / "assets/NOTICES").write_text(MARKER, encoding="utf-8")
         generate(self.root)
-        # Aucun chargement du vrai catalogue pour les tests unitaires.
+        # The real catalogue is not loaded for unit tests.
         data = patch("candidate.check_snapshot")
         self.check = data.start()
         self.addCleanup(data.stop)

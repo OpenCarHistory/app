@@ -1,4 +1,4 @@
-"""Essai hors application. Aucun document à fournir et aucun PDF écrit sur disque."""
+"""Test outside the app. No document to provide and no PDF written to disk."""
 import argparse
 import base64
 import gzip
@@ -29,7 +29,7 @@ def sample(pages=1, scan=False, protected=False, noise_side=0):
         if scan or noise_side:
             size = (noise_side, noise_side) if noise_side else (440, 90)
             if noise_side:
-                # Une page blanche se comprime trop bien pour éprouver la limite.
+                # A blank page compresses too well to test the limit.
                 noise = random.Random(23).randbytes(3 * size[0] * size[1])
                 image = Image.frombytes("RGB", size, noise)
             else:
@@ -48,19 +48,19 @@ def sample(pages=1, scan=False, protected=False, noise_side=0):
 
 def cases():
     text = sample()
-    yield "simple", text, "texte"
-    yield "image", sample(scan=True), "sans texte"
-    yield "protégé", sample(protected=True), "protégé"
-    yield "tronqué", text[:16], "invalide"
-    yield "cinq pages", sample(5), "texte"
+    yield "simple", text, "text"
+    yield "image", sample(scan=True), "no text"
+    yield "protected", sample(protected=True), "protected"
+    yield "truncated", text[:16], "invalid"
+    yield "five pages", sample(5), "text"
     yield "six pages", sample(6), "pages"
-    yield "image dense", sample(noise_side=720), "sans texte"
-    yield "volumineux", sample(noise_side=1024), "poids"
-    yield "attente simulée", text, "délai"
+    yield "dense image", sample(noise_side=720), "no text"
+    yield "oversized", sample(noise_side=1024), "size"
+    yield "simulated wait", text, "timeout"
 
 
 def rss():
-    # Somme indicative qui peut compter plusieurs fois des pages partagées.
+    # Indicative sum that may count shared pages several times.
     total = 0
     for child in psutil.Process().children(recursive=True):
         try:
@@ -73,7 +73,7 @@ def rss():
 
 def run(browser, assets, data, stall):
     if len(data) > 2 * MIB:
-        return {"result": "poids"}
+        return {"result": "size"}
     context = browser.new_context(viewport={"width": 360, "height": 740},
                                   is_mobile=True, has_touch=True, service_workers="block")
     unexpected = []
@@ -82,7 +82,7 @@ def run(browser, assets, data, stall):
     def serve(route):
         url = route.request.url
         if active or url not in assets or route.request.method != "GET":
-            unexpected.append("requête")
+            unexpected.append("request")
             route.abort()
             return
         route.fulfill(body=assets[url], content_type="text/html" if url == ORIGIN
@@ -90,11 +90,11 @@ def run(browser, assets, data, stall):
                       "default-src 'none'; script-src 'self'; worker-src 'self'"})
 
     context.route("**/*", serve)
-    context.on("weberror", lambda _: unexpected.append("erreur navigateur"))
+    context.on("weberror", lambda _: unexpected.append("browser error"))
     page = context.new_page()
     page.on("websocket", lambda _: unexpected.append("WebSocket"))
-    page.on("download", lambda _: unexpected.append("téléchargement"))
-    page.on("popup", lambda _: unexpected.append("fenêtre"))
+    page.on("download", lambda _: unexpected.append("download"))
+    page.on("popup", lambda _: unexpected.append("window"))
     page.goto(ORIGIN)
     page.wait_for_timeout(200)
     baseline = rss()
@@ -118,8 +118,8 @@ def run(browser, assets, data, stall):
         result = page.evaluate("params => window.probe(params)", {
             "encoded": base64.b64encode(data).decode("ascii"), "stall": stall})
         samples.append(rss())
-        result["pic_depuis_page_vide_Mio"] = round((max(samples) - baseline) / MIB, 1)
-        result["variation_lecture_Mio"] = round((max(samples[start:]) - loaded) / MIB, 1)
+        result["peak_from_empty_page_MiB"] = round((max(samples) - baseline) / MIB, 1)
+        result["reading_change_MiB"] = round((max(samples[start:]) - loaded) / MIB, 1)
     finally:
         stop.set()
         monitor.join()
@@ -131,26 +131,26 @@ def run(browser, assets, data, stall):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("pdfjs", type=Path, help="Répertoire local du paquet pdfjs-dist")
+    parser.add_argument("pdfjs", type=Path, help="Local directory of the pdfjs-dist package")
     args = parser.parse_args()
     if json.loads((args.pdfjs / "package.json").read_text())["version"] != "6.5.438":
-        raise ValueError("Version inattendue de PDF.js")
-    assets = {ORIGIN: b'<!doctype html><title>Essai</title>',
+        raise ValueError("Unexpected PDF.js version")
+    assets = {ORIGIN: b'<!doctype html><title>Test</title>',
               ORIGIN + "probe.mjs": Path(__file__).with_name("probe.mjs").read_bytes()}
     for name in MODULES:
         code = (args.pdfjs / "build" / name).read_bytes()
         assets[ORIGIN + name] = code
-        print(name, len(code), "octets, gzip", len(gzip.compress(code, mtime=0)))
+        print(name, len(code), "bytes, gzip", len(gzip.compress(code, mtime=0)))
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or
                                      shutil.which("chromium"), headless=True)
         print("Chromium", browser.version)
         try:
             for label, data, expected in cases():
-                result = run(browser, assets, data, label == "attente simulée")
+                result = run(browser, assets, data, label == "simulated wait")
                 print(label, len(data), result, flush=True)
                 if result["result"] != expected:
-                    raise RuntimeError("Résultat inattendu pour " + label)
+                    raise RuntimeError("Unexpected result for " + label)
         finally:
             browser.close()
 

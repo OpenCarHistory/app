@@ -1,27 +1,27 @@
-# Comparer deux documents dans un dossier
+# Comparing two documents in a file
 
-Dans « Mes dossiers », choisir la voiture puis « Comparer · VIN » ou « Comparer · Plaque ». Recopier le même type d’identifiant depuis deux pièces dans les champs masqués. Pour les essais, utiliser exclusivement les chaînes fictives du [test local](../tools/check_identifiers.py).
+In "Mes dossiers" (my files), choose the car, then "Comparer · VIN" (compare VIN) or "Comparer · Plaque" (compare plate). Copy the same type of identifier from two documents into the masked fields. For testing, use only the fictional strings in the [local test](../tools/check_identifiers.py).
 
-- **Concordance** signifie que les deux saisies se ressemblent à la casse, aux espaces ordinaires et aux tirets simples près. Elle ne prouve ni l’identité du véhicule ni l’authenticité des pièces.
-- **Écart** invite à relire les deux documents. Une erreur de transcription est possible.
-- **Comparaison impossible** signale une valeur vide ou hors format. Les formats couverts sont les VIN de 17 caractères alphanumériques sans I, O ou Q et les plaques au format français de deux lettres, trois chiffres et deux lettres sans I, O ou U. Les anciens formats et les caractères ambigus ne sont pas corrigés. La comparaison ne contrôle ni l’attribution ni les séries réservées.
+- **Concordance** (match) means that the two entries are the same apart from case, ordinary spaces and simple hyphens. It proves neither the vehicle's identity nor the authenticity of the documents.
+- **Écart** (difference) prompts the user to reread both documents. A transcription error is possible.
+- **Comparaison impossible** (comparison not possible) flags an empty or badly formatted value. The formats covered are 17-character alphanumeric VINs without I, O or Q, and plates in the French format of two letters, three digits and two letters without I, O or U. Older formats and ambiguous characters are not corrected. The comparison checks neither allocation nor reserved series.
 
-Chaque validation remplace le résultat précédent de ce type dans le dossier actif. Annuler le conserve. L’application ne garde que le résultat en mémoire, sans les deux valeurs. Retirer le résultat, effacer le dossier ou recharger la page le supprime. Aucun appel à un registre. Le clavier, le presse-papiers du système et les extensions du navigateur restent hors du contrôle de l’application.
+Each confirmation replaces the previous result of that type in the active file. Cancelling keeps it. The app keeps only the result in memory, without either value. Removing the result, erasing the file or reloading the page deletes it. No registry is called. The keyboard, the system clipboard and browser extensions remain outside the app's control.
 
-## Préparer la visite
+## Preparing the visit
 
-Dans « Préparer ma visite » puis « Questions », un écart invite à relire les deux pièces avant de demander une explication. Si la comparaison est impossible, vérifie le format et la lisibilité. Une concordance ou une comparaison non effectuée n’ajoute aucune question ni preuve au dossier.
+In "Préparer ma visite" (prepare my visit), then "Questions", a difference prompts the user to reread both documents before asking for an explanation. If the comparison is not possible, check the format and legibility. A match or a comparison that was not made adds neither a question nor evidence to the file.
 
-La synthèse et l’impression volontaire reprennent uniquement le type de comparaison à revoir, le motif et la démarche proposée. Aucune des deux valeurs ne figure dans le rapport. Le brouillon destiné au vendeur reste générique. Après correction ou retrait, rouvre les questions et la synthèse. Une copie déjà enregistrée reste inchangée.
+The summary and voluntary printout include only the type of comparison to review, the reason and the suggested next step. Neither value appears in the report. The draft for the seller remains generic. After a correction or removal, reopen the questions and the summary. A copy already saved does not change.
 
-### Essai fictif
+### Fictional test
 
-1. Dans A, ouvre « Comparer · Plaque » et utilise les valeurs fictives `SS-000-SS` et `SS-000-XX`. Vérifie que « Plaque · les deux saisies diffèrent » apparaît dans les écarts, puis dans la synthèse, sans les valeurs. B reste indépendant.
-2. Recommence avec le second champ vide. La comparaison passe dans « À demander ». Le premier écart disparaît.
-3. Utilise `SS-000-SS` et `ss 000 ss`. Vérifie que la question disparaît sans ajouter de fait documenté. Retire le résultat dans le dossier.
+1. In A, open "Comparer · Plaque" and use the fictional values `SS-000-SS` and `SS-000-XX`. Check that "Plaque · les deux saisies diffèrent" (plate, the two entries differ) appears among the discrepancies, then in the summary, without the values. B remains independent.
+2. Start again with the second field empty. The comparison moves to "À demander" (to ask for). The first discrepancy disappears.
+3. Use `SS-000-SS` and `ss 000 ss`. Check that the question disappears without adding a documented fact. Remove the result from the file.
 
-## Vérifier la confidentialité
+## Checking privacy
 
-Après `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`, lancer `python3 tools/check_identifiers.py` avec Playwright Python et Chromium disponibles localement. La variable `CHROMIUM` peut indiquer le chemin du navigateur.
+After `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`, run `python3 tools/check_identifiers.py` with Playwright for Python and Chromium available locally. The `CHROMIUM` variable can give the path to the browser.
 
-Le test utilise le build Web à 360 px en contexte vierge. Il intercepte les ressources sur la machine de test et refuse toute requête supplémentaire après chargement. Il surveille les marqueurs fictifs dans la console, les navigations et les champs après validation, les stockages Web et les téléchargements. Il teste le retrait de chaque résultat. Pour vérifier les questions et le PDF en mémoire hors connexion, lancer aussi `python3 -B tools/check_dossier.py`. Le comportement des claviers sur téléphones réels reste à tester.
+The test uses the Web build at 360 px in a blank context. It intercepts resources on the test machine and refuses any additional request after loading. It watches for the fictional markers in the console, navigations and fields after confirmation, Web storage and downloads. It tests the removal of each result. To check the questions and the in-memory PDF offline, also run `python3 -B tools/check_dossier.py`. Keyboard behaviour on real phones remains to be tested.
