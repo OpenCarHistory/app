@@ -23,7 +23,7 @@ check_source() {
   [[ -f "$1" && ! -L "$1" ]] || { echo "Missing file or symbolic link: $1" >&2; exit 1; }
 }
 # Refuse to publish new local files, including untracked documents.
-files=(.gitignore .github/workflows/pages.yml AGENTS.md README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart test/seller_request_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
+files=(.gitignore .github/workflows/pages.yml AGENTS.md LICENSE README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart test/seller_request_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
 files+=(tools/test_catalog.py)
 for f in "${files[@]}"; do
   check_source "$f"

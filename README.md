@@ -58,7 +58,7 @@ With Flutter already installed on macOS or Linux, run `flutter pub get`, then `f
 
 [GitHub and Codex configuration](docs/SETUP.md) · [Instructions for contributions](AGENTS.md)
 
-The [release notes and rollback procedure](docs/LIVRAISON.md) describe the scope under review. The v1.0 target still has to be approved. The data licence does not apply to the code.
+The [release notes and rollback procedure](docs/LIVRAISON.md) describe the scope under review. The v1.0 target still has to be approved.
 
 Options to assess, depending on the rights and reliability of the sources
 
@@ -66,3 +66,15 @@ Options to assess, depending on the rights and reliability of the sources
 - Give priority to guided transcription of supporting documents. [Local PDF reading](docs/LECTURE_PDF.md) remains experimental and disabled.
 - Cross-check mileage readings and show potential recalls with a link to the manufacturer check.
 - Complete the tests on physical iPhone and Android devices, including with a screen reader.
+
+## Licences
+
+| Part | Licence |
+|---|---|
+| Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`) |
+| ADEME data in `assets/ademe.json` | [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), with credit to ADEME. Not covered by the AGPL. |
+| Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
+
+Copyright (C) 2026 OpenCarHistory contributors. Anyone may use, change and redistribute the code under the AGPL, including commercially. Anyone who distributes it, modified or not, or lets people use a modified version over a network, must give them access to its source code under the same licence. The software comes without any warranty.
+
+By submitting a contribution, you agree to license it under `AGPL-3.0-only`. Only submit work that you have the right to license this way.
