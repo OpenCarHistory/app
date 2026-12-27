@@ -18,5 +18,6 @@ flutter --no-version-check build web --no-pub --release --base-href "$base" --no
 python3 -B tools/test_notices.py
 python3 -B tools/test_sample_sources.py
 python3 -B tools/test_candidate.py
+python3 -B tools/test_engine.py
 python3 -B tools/notices.py
 python3 -B tools/offline.py
