@@ -27,7 +27,7 @@ ALL_MARKERS = PRIVATE + [DECLARATION, DAY, INVALID, REPORT, MILEAGE, READING, OT
 
 # Explicit outputs are observed in memory, without touching the system.
 MOCKS = """
-window.calls = {copies: [], links: [], prints: 0};
+window.calls = {copies: [], links: [], prints: 0, updates: 0};
 window.print = () => { calls.prints++ };
 window.open = (...args) => { calls.links.push(args) };
 Object.defineProperty(navigator, 'clipboard', {value: {
@@ -36,6 +36,20 @@ Object.defineProperty(navigator, 'clipboard', {value: {
     if (calls.copies.length === 1) throw new Error('Simulated refusal');
   }
 }});
+for (const [type, name] of [[window.ServiceWorkerContainer, 'register'],
+                            [window.ServiceWorkerRegistration, 'update']]) {
+  const original = type?.prototype[name];
+  if (original) type.prototype[name] = function (...args) {
+    calls.updates++;
+    return original.apply(this, args);
+  };
+}
+// Flutter takes over a field a few milliseconds after DOM focus. It then writes its
+// configuration, the value and the cursor in one go. Only this step touches autocorrect.
+window.attached = null;
+addEventListener('focusout', () => { attached = null }, true);
+new MutationObserver(records => { attached = records.at(-1).target }).observe(
+  document, {subtree: true, attributeFilter: ['autocorrect']});
 """
 
 
@@ -57,16 +71,32 @@ class Visit:
     def field(self, label):
         return self.page.get_by_label(label).first
 
-    def fill(self, label, text, *, tab=False):
-        field = self.field(label)
+    def focus(self, field, *, tab=False):
         if tab:
             self.page.keyboard.press("Tab")
         else:
             field.click()
-        # Flutter attaches the editor after DOM focus, sometimes on a new element.
         expect(field).to_be_focused()
-        if field.get_attribute("type") == "password":
-            expect(field).to_have_attribute("autocapitalize", "off")
+        # Before this, the DOM field is empty whatever the file holds, and Flutter
+        # overwrites any key pressed or selection made.
+        self.page.wait_for_function("attached && attached === document.activeElement")
+
+    def value(self, label, expected):
+        field = self.field(label)
+        self.focus(field)
+        expect(field).to_have_value(expected)
+
+    def tab(self, name, fragment):
+        self.click(name, "tab")
+        self.wait(fragment)
+        # The previous panel stays in the page until the end of the transition.
+        panel = self.page.get_by_role("tabpanel")
+        expect(panel).to_have_count(1)
+        return panel.aria_snapshot()
+
+    def fill(self, label, text, *, tab=False):
+        field = self.field(label)
+        self.focus(field, tab=tab)
         self.page.keyboard.press("Control+a")
         self.page.keyboard.insert_text(text)
         require(field.input_value() == text, "input")
@@ -81,7 +111,7 @@ class Visit:
 
     def seller(self):
         search = self.page.get_by_role("textbox").first
-        search.click()
+        self.focus(search)
         search.press_sequentially(SEARCH, delay=45)
         self.wait("Aucune version trouvée")
         require(search.input_value() == SEARCH, "search")
@@ -127,16 +157,10 @@ class Visit:
         self.wait("Fiche candidate")
 
     def model(self, value):
-        field = self.field("Version annoncée")
-        field.click()
-        expect(field).to_have_value(value)
+        self.value("Version annoncée", value)
         if not value:
-            date = self.field("Date de déclaration")
-            date.click()
-            expect(date).to_have_value("")
-            mileage = self.field("Kilométrage annoncé")
-            mileage.click()
-            expect(mileage).to_have_value("")
+            self.value("Date de déclaration", "")
+            self.value("Kilométrage annoncé", "")
         self.check()
 
     def identifiers(self):
@@ -175,8 +199,7 @@ class Visit:
 
     def questions(self):
         self.click("Préparer ma visite")
-        self.click("Questions", "tab")
-        self.wait(MISMATCH)
+        self.tab("Questions", MISMATCH)
         self.absent(PRIVATE + ["Plaque ·", "Concordance"])
         self.click("Back")
 
@@ -267,6 +290,7 @@ def run(browser, server):
     visit.clear()
     require(page.evaluate("calls.copies.length === 2 && calls.links.length === 1 "
                           "&& calls.prints === 1"), "extra output")
+    require(page.evaluate("calls.updates") == 1, "update requested by the page")
     audit.public_cache(page)
     visit.fill("Version annoncée", FIRST)
     page.close()
@@ -279,6 +303,7 @@ def run(browser, server):
     context.set_offline(False)
     page.wait_for_timeout(1000)
     audit.public_cache(page)
+    require(page.evaluate("calls.updates") == 0, "update requested by the page")
     context.close()
     require(not audit.errors, ", ".join(sorted(audit.errors)))
 
