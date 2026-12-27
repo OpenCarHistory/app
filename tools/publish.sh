@@ -24,7 +24,8 @@ check_source() {
 }
 # Refuse to publish new local files, including untracked documents.
 files=(.gitignore .github/workflows/pages.yml AGENTS.md LICENSE README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart test/seller_request_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
-files+=(tools/test_catalog.py tools/test_workflow.py)
+files+=(tools/test_catalog.py tools/test_workflow.py tools/test_templates.py)
+files+=(CONTRIBUTING.md SECURITY.md docs/CONFIDENTIALITE.md docs/SOURCES.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/config.yml .github/ISSUE_TEMPLATE/1-bug.yml .github/ISSUE_TEMPLATE/2-feature.yml .github/ISSUE_TEMPLATE/3-data-source.yml)
 for f in "${files[@]}"; do
   check_source "$f"
 done
@@ -36,7 +37,7 @@ for f in web/manifest.webmanifest web/icons/icon-180.png web/icons/icon-192.png 
   check_source "$f"
   files+=("$f")
 done
-for f in docs/LIVRAISON.md tools/retire_worker.js tools/notices.py tools/test_notices.py web/offline.js tools/worker.js tools/offline.py tools/check_offline.py lib/offline.dart lib/offline_web.dart lib/offline_stub.dart test/offline_test.dart docs/HORS_LIGNE.md; do
+for f in docs/LIVRAISON.md tools/retire_worker.js tools/notices.py tools/test_notices.py tools/engine.py tools/test_engine.py tools/licences/emscripten.txt tools/licences/musl.txt docs/LICENCES.md web/offline.js tools/worker.js tools/offline.py tools/check_offline.py lib/offline.dart lib/offline_web.dart lib/offline_stub.dart test/offline_test.dart docs/HORS_LIGNE.md; do
   check_source "$f"
   files+=("$f")
 done

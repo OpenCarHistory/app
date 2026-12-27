@@ -11,9 +11,11 @@ if [[ ! -x "$root/flutter/bin/flutter" ]]; then
   mkdir -p "$root"
   tmp=$(mktemp -d "$root/download.XXXXXX")
   trap 'rm -rf "$tmp"' EXIT
-  curl -fsSL --retry 3 "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz" -o "$tmp/flutter.tar.xz"
+  # --retry alone gives up when a transfer is cut off (curl errors 18 and 56).
+  curl -fsSL --retry 3 --retry-all-errors "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz" -o "$tmp/flutter.tar.xz"
   echo "42e2c5ae1fb14b1653570b17d5f7b30d11cc3fb412d03e695ef8150bb8abf468  $tmp/flutter.tar.xz" | sha256sum -c -
-  tar -xf "$tmp/flutter.tar.xz" -C "$tmp"
+  # As root, tar would keep the archive's owner and Git would refuse the SDK.
+  tar --no-same-owner -xf "$tmp/flutter.tar.xz" -C "$tmp"
   mv "$tmp/flutter" "$root/flutter"
 fi
 export PATH="$root/flutter/bin:$PATH" FLUTTER_SUPPRESS_ANALYTICS=true

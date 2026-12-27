@@ -6,6 +6,7 @@ import 'package:opencarhistory/filters.dart';
 import 'package:opencarhistory/registration_guide.dart';
 
 import 'offline.dart';
+import 'licences.dart';
 import 'purchase.dart';
 import 'car.dart';
 import 'seller_request.dart';
@@ -318,6 +319,8 @@ class _CatalogState extends State<Catalog> {
                           ),
                           const SizedBox(height: 16),
                           const SellerRequestButton(),
+                          const SizedBox(height: 12),
+                          const AboutButton(),
                         ],
                       )
                     : cars == null
@@ -379,6 +382,8 @@ class _CatalogState extends State<Catalog> {
                           ),
                           const SizedBox(height: 20),
                           const SellerRequestButton(),
+                          const SizedBox(height: 12),
+                          const AboutButton(),
                         ],
                       )
                     : ListView.builder(
