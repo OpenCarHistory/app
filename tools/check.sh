@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="${XDG_CACHE_HOME:-$HOME/.cache}/opencarhistory/3.50.4/flutter/bin:$PATH" FLUTTER_SUPPRESS_ANALYTICS=true
+python3 -B tools/test_templates.py
 python3 -B tools/test_catalog.py
 python3 -B tools/test_workflow.py
 python3 -B tools/test_setup.py

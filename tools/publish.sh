@@ -24,7 +24,8 @@ check_source() {
 }
 # Refuse to publish new local files, including untracked documents.
 files=(.gitignore .github/workflows/pages.yml AGENTS.md LICENSE README.md assets/ademe.json docs/SETUP.md lib/car.dart lib/main.dart pubspec.lock pubspec.yaml test/car_test.dart test/seller_request_test.dart tools/catalog.py tools/setup.sh tools/check.sh tools/publish.sh web/flutter_bootstrap.js web/index.html)
-files+=(tools/test_catalog.py tools/test_workflow.py)
+files+=(tools/test_catalog.py tools/test_workflow.py tools/test_templates.py)
+files+=(CONTRIBUTING.md SECURITY.md docs/CONFIDENTIALITE.md docs/SOURCES.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/config.yml .github/ISSUE_TEMPLATE/1-bug.yml .github/ISSUE_TEMPLATE/2-feature.yml .github/ISSUE_TEMPLATE/3-data-source.yml)
 for f in "${files[@]}"; do
   check_source "$f"
 done
