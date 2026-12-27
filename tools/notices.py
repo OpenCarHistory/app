@@ -38,6 +38,13 @@ def verify_packages(notices, names, paths):
             raise ValueError(f"Missing or unreadable notice for {name}")
 
 
+def check_notices(notices, graph, paths):
+    names = runtime_packages(graph)
+    # The app shows the project's own licence from the same file.
+    verify_packages(notices, names.union(graph["roots"]), paths)
+    return names
+
+
 def supplement(notices, fonts):
     notices = notices.partition(MARKER)[0]
     icons = (fonts / "MaterialIcons_LICENSE.txt").read_text(encoding="utf-8").strip()
@@ -65,14 +72,13 @@ def prepare(root):
     graph = json.loads((config / "package_graph.json").read_text())
     packages = json.loads((config / "package_config.json").read_text())["packages"]
     paths = {p["name"]: config / unquote(urlparse(p["rootUri"]).path) for p in packages}
-    names = runtime_packages(graph)
     output = root / "build/web/assets/NOTICES"
     original = output.read_text(encoding="utf-8").partition(MARKER)[0]
-    verify_packages(original, names, paths)
+    names = check_notices(original, graph, paths)
     fonts = paths["flutter"].parents[1] / "bin/cache/artifacts/material_fonts"
     engine.check(paths["flutter"].parents[1])
     output.write_text(supplement(original, fonts), encoding="utf-8")
-    print(f"Notices for {len(names)} dependencies verified, two fonts credited.")
+    print(f"Notices for {len(names)} dependencies and the project verified, two fonts credited.")
 
 
 if __name__ == "__main__":
