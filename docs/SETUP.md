@@ -27,7 +27,7 @@ If the repository is already initialised, clone it first. Compare the existing f
 
 ## Publishing
 
-Pull requests and updates to main only run the checks. Nothing goes online until someone starts the workflow by hand.
+Pull requests and updates to main only run the checks. Nothing goes online until someone starts the workflow by hand. The [browser checks](LIVRAISON.md#browser-checks-in-verify) included in `verify` only support a repository named `app`.
 
 1. In Settings → Pages, check that the source is GitHub Actions.
 2. Open Actions → Vérification et Pages → Run workflow, keep the main branch and confirm. With GitHub CLI, run `gh workflow run pages.yml --ref main`.

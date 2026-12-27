@@ -5,6 +5,7 @@ export PATH="${XDG_CACHE_HOME:-$HOME/.cache}/opencarhistory/3.50.4/flutter/bin:$
 python3 -B tools/test_catalog.py
 python3 -B tools/test_workflow.py
 python3 tools/catalog.py
+python3 -B tools/test_browser_checks.py
 dart format --output=none --set-exit-if-changed lib test
 flutter --no-version-check analyze --no-pub
 flutter --no-version-check test --no-pub
