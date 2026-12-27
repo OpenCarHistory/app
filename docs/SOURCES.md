@@ -7,7 +7,8 @@ In short:
 - **Integrate** the ADEME archives only: March 2015 today, March 2014 next (#4).
 - **Only link** to HistoVec, RappelConso, Safety Gate and the manufacturers.
 - **Exclude** the SIV (the French vehicle registration system) and accident or registration statistics.
-- **Defer** ADEME Car Labelling and the European CO₂ data to #6, and any recall import to #20.
+- **Exclude** ADEME Car Labelling from imports, and **defer** the Dutch type-approval register and the European CO₂ data. See [Recent catalogues](CATALOGUES_RECENTS.md) (#6).
+- **Defer** any recall import to #20.
 
 ## Licence of the ADEME archives
 
@@ -75,8 +76,9 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | ADEME March 2015 | **Integrated**, keep | Rights confirmed, frozen file, CNIT and TVV. Keep every CNIT match |
 | ADEME March 2014 | **Integrate** in #4, as a separate edition | Same licence and same keys. See [the notes below](#march-2014-archive-for-4) |
 | ADEME 2001 to 2013 | **Defer** | Same licence, but the files were not examined. Decide after #4 |
-| ADEME Car Labelling | **Defer** to #6, never merge with the archives | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
-| European Environment Agency | **Defer** to #6 | Rights are clear. Rows are registrations, so size and grouping must be measured, and the columns checked. A European type-approval number is not a CNIT |
+| ADEME Car Labelling | **Do not import**, never merge with the archives. [Measured in #6](CATALOGUES_RECENTS.md) | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
+| RDW type-approval register (Netherlands) | **Defer**, first import [proposed in #6](CATALOGUES_RECENTS.md#proposed-first-import) | CC0. Power, engine speed at maximum power, mass, separate NEDC and WLTP. No torque. Needs a new schema and a search by type-approval number |
+| European Environment Agency | **Defer**, not measured in #6 | Rights are clear. Rows are registrations, so size and grouping must be measured, and the columns checked. A European type-approval number is not a CNIT |
 | RappelConso V2 | **Only link** for now, import decided in #20 | Rights are clear, but a name match is wrong most of the time (see below) and many notices contain VIN ranges, which must not enter the repository |
 | Safety Gate | **Only link** | Terms not confirmed. It overlaps RappelConso: every car notice there has an address ending in `/rapex` |
 | HistoVec | **Only link**, voluntary entry of the facts seen | Individual data shared by the seller. Never query, scrape or save a sharing link |
@@ -199,7 +201,7 @@ PY
 - **Légifrance and EUR-Lex** refused automated reading. The conditions of access to the SIV and the Commission's reuse decision were not read at the source.
 - **Safety Gate** · The home page opens, but its legal notice is on a site blocked by the network settings. The Commission's [general notice](https://commission.europa.eu/legal-notice_en) announces CC BY 4.0 according to search results. Its application to the alerts, their history and their corrections remain for #20.
 - **RappelConso website** · It refuses automated reading. The open dataset was read instead. No field reports a withdrawal or correction, and the version number is 0 on every car notice.
-- **European Environment Agency** · The table definition is on another site that was not opened. Columns, size, engine power and the share of French rows remain for #6.
+- **European Environment Agency** · The table definition is on another site that was not opened. Its data servers were down during #6, so columns, size, engine power and the share of French rows remain to be measured.
 - **UTAC-OTC, Service Public, CNIL, France Titres and the manufacturers** · Not opened. No address has been validated for a new link in the app.
 - **ADEME editions from 2001 to 2013** · Only their page and licence were checked.
 
@@ -207,4 +209,4 @@ PY
 
 1. **March 2014 edition (#4)** · Rights, file and columns are now documented. Static import, separate from March 2015.
 2. **Recalls (#20)** · Start from RappelConso alone, since the `/rapex` addresses suggest that its car notices come from the European system. Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
-3. **Recent catalogues (#6)** · Compare Car Labelling with the European data. Neither can be joined to the archives by CNIT.
+3. **Recent catalogues (#6)** · [Compared](CATALOGUES_RECENTS.md). Define a schema that keeps NEDC and WLTP apart before any import, and measure the European data once its servers are back.
