@@ -5,9 +5,10 @@
 In short:
 
 - **Integrate** the ADEME archives only: March 2015 today, March 2014 next (#4).
-- **Only link** to HistoVec, RappelConso, Safety Gate and the manufacturers.
+- **Only link** to HistoVec, Safety Gate and the manufacturers.
 - **Exclude** the SIV (the French vehicle registration system) and accident or registration statistics.
-- **Defer** ADEME Car Labelling and the European CO₂ data to #6, and any recall import to #20.
+- **Defer** ADEME Car Labelling and the European CO₂ data to #6.
+- **Import** recalls from RappelConso only, in #21, under the [conditions set in #20](RAPPELS.md#conditions-for-the-import).
 
 ## Licence of the ADEME archives
 
@@ -42,7 +43,7 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | ADEME · [Car Labelling](https://www.data.gouv.fr/datasets/ademe-car-labelling) | France, new cars currently on sale | A commercial version, 3,604 rows of which 2,309 are distinct | None. No CNIT, TVV or type-approval number | Page, file of 15 December 2026 |
 | European Environment Agency · [new-car CO₂ monitoring](https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b) | EU reporting countries, 2010 to 2025 (2025 provisional) | A new registration | Type-approval number, type, variant, version. No CNIT mentioned | Page only |
 | DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | France, declared from April 2021. Car notices dated from January 2018 | A recall notice, 1,870 for cars and motorcycles out of 19,571 | Make and model as free text, often an EU type-approval number. No CNIT | Page, dictionary, car notices |
-| European Commission · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | European single market | An alert | To be examined in #20 | Home page only |
+| European Commission · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | European single market, weekly reports from 2005 | An alert, 3,890 for vehicles from 2018 to 2026 | EU type-approval number for 85% of them. No CNIT | Weekly reports from 2018, a sample of alerts |
 | Ministry of the Interior · [HistoVec](https://histovec.interieur.gouv.fr/histovec/acheteur) | France, cars in the SIV | One car | None for the app: only the holder of the registration certificate can create a report | Public pages, help and legal notice. No report opened |
 | Ministry of the Interior · SIV | France | One car and its keeper | Plate, VIN | Not opened |
 | UTAC-OTC · roadworthiness inspections | France | One inspection | Plate, VIN | Not opened. No individual dataset found on data.gouv.fr |
@@ -59,7 +60,7 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | ADEME Car Labelling | Licence Ouverte 2.0 | Yes, with credit and date | Free download, no key | Quarterly according to the description, twice a year according to the metadata |
 | European Environment Agency | [CC BY](https://www.eea.europa.eu/en/legal-notice) unless stated otherwise | Yes, with credit, without distorting the meaning. Third-party content excluded | Free of charge. Quota not found | Yearly, provisional then final |
 | RappelConso V2 | Licence Ouverte 2.0 | Yes, with credit and date | Free, no key. The API announced 50,000 calls a day | Continuous |
-| Safety Gate | Terms for the alerts not confirmed | Not established | Free viewing | Alerts sent daily by the authorities |
+| Safety Gate | Reuse allowed by the portal's disclaimer, read through search results only | Yes, with credit, without distorting the meaning | Free XML reports, no key | A report every Friday |
 | HistoVec | Site protected by copyright, no open licence for the reports | No. Links allowed, but do not embed its pages in another site | Free | A few days' delay according to the help pages |
 | SIV | No open data. Reuse under a licence from the ministry | No | Fee, according to [the ministry's guide](https://interieur.gouv.fr/content/download/131721/1046651/file/Guide-reutilisation-donnees-siv-MAJ-30.05-2022.pdf) of 2022, found by search and not opened | Not applicable |
 | UTAC-OTC inspections | Unknown | Not established | Unknown | Unknown |
@@ -77,8 +78,8 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | ADEME 2001 to 2013 | **Defer** | Same licence, but the files were not examined. Decide after #4 |
 | ADEME Car Labelling | **Defer** to #6, never merge with the archives | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
 | European Environment Agency | **Defer** to #6 | Rights are clear. Rows are registrations, so size and grouping must be measured, and the columns checked. A European type-approval number is not a CNIT |
-| RappelConso V2 | **Only link** for now, import decided in #20 | Rights are clear, but a name match is wrong most of the time (see below) and many notices contain VIN ranges, which must not enter the repository |
-| Safety Gate | **Only link** | Terms not confirmed. It overlaps RappelConso: every car notice there has an address ending in `/rapex` |
+| RappelConso V2 | **Import** in #21, under [conditions](RAPPELS.md#conditions-for-the-import) | Rights are clear and 95% of car notices give a type-approval number. A name match is wrong most of the time (see below) and VIN ranges must be removed |
+| Safety Gate | **Only link** | RappelConso's car notices are its alerts concerning France, [under the same number](RAPPELS.md#measurements) |
 | HistoVec | **Only link**, voluntary entry of the facts seen | Individual data shared by the seller. Never query, scrape or save a sharing link |
 | SIV | **Exclude** | Restricted, paid and personal data. No search for a person or a plate |
 | UTAC-OTC inspections | **Only link**, voluntary entry of the report | No open individual data found. HistoVec shows inspection results and mileage |
@@ -197,7 +198,7 @@ PY
 ## What could not be checked
 
 - **Légifrance and EUR-Lex** refused automated reading. The conditions of access to the SIV and the Commission's reuse decision were not read at the source.
-- **Safety Gate** · The home page opens, but its legal notice is on a site blocked by the network settings. The Commission's [general notice](https://commission.europa.eu/legal-notice_en) announces CC BY 4.0 according to search results. Its application to the alerts, their history and their corrections remain for #20.
+- **Safety Gate** · The home page opens, but its legal notice is on a site blocked by the network settings. The Commission's [general notice](https://commission.europa.eu/legal-notice_en) announces CC BY 4.0 according to search results. The alerts, their history and their corrections were [examined in #20](RAPPELS.md).
 - **RappelConso website** · It refuses automated reading. The open dataset was read instead. No field reports a withdrawal or correction, and the version number is 0 on every car notice.
 - **European Environment Agency** · The table definition is on another site that was not opened. Columns, size, engine power and the share of French rows remain for #6.
 - **UTAC-OTC, Service Public, CNIL, France Titres and the manufacturers** · Not opened. No address has been validated for a new link in the app.
@@ -206,5 +207,5 @@ PY
 ## Recommended next steps
 
 1. **March 2014 edition (#4)** · Rights, file and columns are now documented. Static import, separate from March 2015.
-2. **Recalls (#20)** · Start from RappelConso alone, since the `/rapex` addresses suggest that its car notices come from the European system. Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
+2. **Recalls (#21)** · Import RappelConso alone, as [decided in #20](RAPPELS.md). Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
 3. **Recent catalogues (#6)** · Compare Car Labelling with the European data. Neither can be joined to the archives by CNIT.
