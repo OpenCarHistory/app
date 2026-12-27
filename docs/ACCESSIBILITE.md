@@ -33,6 +33,14 @@ Replay the tests with `flutter --no-version-check test --no-pub test/dialog_test
 
 Before the fix, at 640 × 320 px with a simulated 180 px keyboard, the first masked field stayed out of reach. At 320 × 260 px, the print and link confirmations overflowed by 52 and 12 px respectively. Deletion of the public copy is covered as a precaution. Widget tests validate neither system keyboards nor the browser's native dialogs.
 
+## Reading the licence
+
+Replay the tests with `flutter --no-version-check test --no-pub test/licences_test.dart`. They use synthetic notices, a width of 320 px and text at 200%.
+
+1. On the home screen, clear the search and scroll to "Licence et code source" (licence and source code). The licence, the absence of warranty and the separate licence of the ADEME data must be readable without a network.
+2. Using only Tab and Enter, open "Code source sur GitHub" (source code on GitHub). The warning must appear before anything opens. Escape closes it.
+3. Open "Voir les mentions" (view the notices), choose a component, then scroll its text with Page Down. If the notices cannot be read within 30 seconds, a message is announced and "Réessayer" (try again) starts a new attempt.
+
 ## Contrast
 
 sRGB relative luminance ratios calculated on the catalogue's opaque colours, rounded to two decimals. The reference threshold for normal text is 4.5 to 1.
