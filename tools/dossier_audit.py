@@ -40,6 +40,7 @@ class Audit:
         self.errors = set()
         self.markers = [normalized(v) for v in markers]
         self.loading = True
+        self.prepared = False
         self.allowed = {PREFIX + name for name in (*PUBLIC, "och-worker.js", "")}
 
     def inspect(self, data, surface):
@@ -49,6 +50,11 @@ class Audit:
 
     def request(self, path, headers):
         self.inspect((path, headers), "request")
+        # Once a worker is installed, Chromium rereads its script a few seconds after
+        # each navigation, even offline. The page does not ask for it (see calls.updates).
+        if (self.prepared and path == PREFIX + "och-worker.js"
+                and headers.get("Sec-Fetch-Dest") == "serviceworker"):
+            return
         if not self.loading or path not in self.allowed:
             self.errors.add("unexpected request")
 
@@ -128,4 +134,5 @@ class Audit:
                     for name in PUBLIC}
         require(len(resources) == len(expected)
                 and {url: digest for url, digest, *_ in resources} == expected, "modified cache")
+        self.prepared = True
         self.check(page)
