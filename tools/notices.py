@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+import engine
+
 SEPARATOR = "\n" + "-" * 80 + "\n"
 # The credits added below ship with the app, whose interface is in French.
 MARKER = SEPARATOR + "Polices distribuées avec OpenCarHistory\n"
@@ -55,7 +57,7 @@ Sous-ensemble des glyphes généré par Flutter à partir de MaterialIcons-Regul
 Licence fournie par le SDK · https://creativecommons.org/licenses/by/4.0/
 
 {icons}
-"""
+""" + engine.extra_notices()
 
 
 def prepare(root):
@@ -68,6 +70,7 @@ def prepare(root):
     original = output.read_text(encoding="utf-8").partition(MARKER)[0]
     verify_packages(original, names, paths)
     fonts = paths["flutter"].parents[1] / "bin/cache/artifacts/material_fonts"
+    engine.check(paths["flutter"].parents[1])
     output.write_text(supplement(original, fonts), encoding="utf-8")
     print(f"Notices for {len(names)} dependencies verified, two fonts credited.")
 
