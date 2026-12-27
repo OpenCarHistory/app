@@ -75,6 +75,8 @@ Options to assess, depending on the rights and reliability of the sources
 | ADEME data in `assets/ademe.json` | [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), with credit to ADEME. Not covered by the AGPL. |
 | Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
 
+In the app, "Licence et code source" (licence and source code), at the bottom of the home screen, names the licence, states that there is no warranty and links to this repository. The full licence text and the notices of the components are read from the build, so they stay available offline.
+
 Copyright (C) 2026 OpenCarHistory contributors. Anyone may use, change and redistribute the code under the AGPL, including commercially. Anyone who distributes it, modified or not, or lets people use a modified version over a network, must give them access to its source code under the same licence. The software comes without any warranty.
 
 By submitting a contribution, you agree to license it under `AGPL-3.0-only`. Only submit work that you have the right to license this way.
