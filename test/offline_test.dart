@@ -37,7 +37,7 @@ void main() {
       }
 
       expect(calls, ['status']);
-      expect(find.textContaining('Mars 2015'), findsOneWidget);
+      expect(find.textContaining('Mars 2015 et 2014'), findsOneWidget);
       await tap('Préparer hors ligne');
       expect(find.textContaining('Prêt hors ligne'), findsOneWidget);
       await tap('Rechercher une mise à jour');

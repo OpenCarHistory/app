@@ -4,7 +4,7 @@
 
 In short:
 
-- **Integrate** the ADEME archives only: March 2015 today, March 2014 next (#4).
+- **Integrate** the ADEME archives only: March 2015 and March 2014, as separate editions.
 - **Only link** to HistoVec, RappelConso, Safety Gate and the manufacturers.
 - **Exclude** the SIV (the French vehicle registration system) and accident or registration statistics.
 - **Defer** ADEME Car Labelling and the European CO₂ data to #6, and any recall import to #20.
@@ -25,7 +25,9 @@ Credit to keep with every copy of the data:
 
 > Source: ADEME, "Emissions de CO2 et de polluants des véhicules commercialisés en France", edition 40, March 2015, Licence Ouverte 1.0. Eleven fields extracted, leading and trailing spaces removed.
 
-Keep the link to the dataset page with it. Each record in the app already shows "ADEME · Mars 2015", "Licence Ouverte" and a link to that page. The file inside the archive is dated 31 March 2015 and was published on 15 October 2015. The page now shows an update on 15 December 2025, but the archive downloaded on 27 December 2026 still has the SHA-256 expected by the [converter](../tools/catalog.py), `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. The data has not changed, so the date to credit remains March 2015.
+> Source: ADEME, "Emissions de CO2 et de polluants des véhicules commercialisés en France", March 2014, Licence Ouverte 1.0. Eleven fields extracted, leading and trailing spaces removed, rounding noise removed from decimals.
+
+Keep the link to the dataset page with them. Each record in the app shows its edition, such as "ADEME · Mars 2015", "Licence Ouverte" and a link to that page. The file inside the March 2015 archive is dated 31 March 2015 and was published on 15 October 2015. The page now shows an update on 15 December 2025, but the archive downloaded on 27 December 2026 still has the SHA-256 expected by the [converter](../tools/catalog.py), `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. The data has not changed, so the date to credit remains March 2015.
 
 This is a reading of the published terms, not legal advice. It gives no licence for the code.
 
@@ -73,8 +75,8 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | Source | Decision | Reason |
 |---|---|---|
 | ADEME March 2015 | **Integrated**, keep | Rights confirmed, frozen file, CNIT and TVV. Keep every CNIT match |
-| ADEME March 2014 | **Integrate** in #4, as a separate edition | Same licence and same keys. See [the notes below](#march-2014-archive-for-4) |
-| ADEME 2001 to 2013 | **Defer** | Same licence, but the files were not examined. Decide after #4 |
+| ADEME March 2014 | **Integrated**, as a separate edition | Same licence and same keys. See [the notes below](#march-2014-archive) |
+| ADEME 2001 to 2013 | **Defer** | Same licence, but the files were not examined |
 | ADEME Car Labelling | **Defer** to #6, never merge with the archives | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
 | European Environment Agency | **Defer** to #6 | Rights are clear. Rows are registrations, so size and grouping must be measured, and the columns checked. A European type-approval number is not a CNIT |
 | RappelConso V2 | **Only link** for now, import decided in #20 | Rights are clear, but a name match is wrong most of the time (see below) and many notices contain VIN ranges, which must not enter the repository |
@@ -155,7 +157,9 @@ print(sum(not (r[4] or r[7] or r[8]) for r in rows))
 PY
 ```
 
-## March 2014 archive, for #4
+## March 2014 archive
+
+Integrated by #4 with the [converter](../tools/catalog.py), which freezes its address, checksums and columns. The [schema](CATALOGUE.md) gives the mapping and the report.
 
 - **File** · `mars-2014-complete.csv`, dated 19 June 2014, published on 7 July 2014. Windows-1252, semicolons, decimal commas. 55,044 rows, 54,982 distinct CNIT codes, 62 of them on two rows, and 7 exact repeats.
 - **Columns** · The [dictionary](https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/e4ed13fe-a8c3-41fb-b9a6-73f73da6dc2b/20140707-092807/carlab-annuaire-variable.xlsx) describes the 2014 names, which differ from 2015. `lib_mrq` replaces `lib_mrq_doss`, `cod_cbr` replaces `energ` and `co2` replaces `co2_mixte`. The other eight fields keep their names. The last four columns are empty and unnamed.
@@ -205,6 +209,5 @@ PY
 
 ## Recommended next steps
 
-1. **March 2014 edition (#4)** · Rights, file and columns are now documented. Static import, separate from March 2015.
-2. **Recalls (#20)** · Start from RappelConso alone, since the `/rapex` addresses suggest that its car notices come from the European system. Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
-3. **Recent catalogues (#6)** · Compare Car Labelling with the European data. Neither can be joined to the archives by CNIT.
+1. **Recalls (#20)** · Start from RappelConso alone, since the `/rapex` addresses suggest that its car notices come from the European system. Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
+2. **Recent catalogues (#6)** · Compare Car Labelling with the European data. Neither can be joined to the archives by CNIT.

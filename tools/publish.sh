@@ -48,7 +48,7 @@ for f in lib/history.dart lib/history_ui.dart lib/observation_date.dart test/his
   check_source "$f"
   files+=("$f")
 done
-for f in docs/RAPPELS.md lib/recalls.dart test/recalls_test.dart docs/RECHERCHE.md lib/filters.dart test/filters_test.dart lib/public_page.dart lib/public_link.dart lib/public_link_web.dart lib/public_link_stub.dart test/public_link_test.dart; do
+for f in assets/ademe-2014-03.json docs/RAPPELS.md lib/recalls.dart test/recalls_test.dart docs/RECHERCHE.md lib/filters.dart test/filters_test.dart lib/public_page.dart lib/public_link.dart lib/public_link_web.dart lib/public_link_stub.dart test/public_link_test.dart; do
   [[ -f "$f" && ! -L "$f" ]] || exit 1
   files+=("$f")
 done

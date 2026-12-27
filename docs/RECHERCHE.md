@@ -2,7 +2,9 @@
 
 In "Marque et modèle" (make and model), search for `Mégane dCi`, for example. In "CNIT (D.2.1)", enter all or part of the type code. Exact matches come before partial ones and every row stays available. A shared code can cover several variants. Do not enter a licence plate or VIN in the search.
 
-The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The March 2015 edition is the only one loaded. The edition date dates neither manufacture nor registration.
+The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The edition date dates neither manufacture nor registration.
+
+Two ADEME editions are searched together, March 2015 then March 2014, and each result shows its own. They are never merged: a type present in both gives one row for each, with the values of its edition. In the comparison, a difference between two editions may come from an update of the data. March 2015 is usable while March 2014 loads. If one edition cannot be read, the other still works and a message names the missing one.
 
 Changing mode clears the input. The filters stay active. Resetting the filters keeps the text entered and the ticked records. "Vider" (empty) removes the selections. An unsuccessful search does not prove that a model does not exist.
 
