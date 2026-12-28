@@ -11,6 +11,7 @@ PUBLIC = (
     "assets/AssetManifest.bin.json", "assets/FontManifest.json", "assets/NOTICES",
     "assets/assets/ademe.json", "assets/fonts/MaterialIcons-Regular.otf",
     "assets/fonts/fallback/Roboto-Regular.ttf",
+    "assets/assets/recalls.json",
     "assets/packages/material_ui/shaders/ink_sparkle.frag",
     "assets/shaders/ink_sparkle.frag", "assets/shaders/stretch_effect.frag",
     "canvaskit/canvaskit.js", "canvaskit/canvaskit.wasm",

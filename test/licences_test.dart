@@ -80,7 +80,11 @@ void main() {
     await tap(tester, entry);
     expect(find.textContaining('AGPL-3.0-only'), findsOneWidget);
     expect(find.textContaining('sans aucune garantie'), findsOneWidget);
-    expect(find.textContaining('Licence Ouverte'), findsOneWidget);
+    expect(
+      find.textContaining('ADEME · Mars 2015, sous Licence Ouverte'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('DGCCRF, RappelConso V2'), findsOneWidget);
     expect(find.textContaining('pas couvertes par l’AGPL'), findsOneWidget);
     await tester.binding.setSurfaceSize(const Size(640, 320));
     await tester.pumpAndSettle();
@@ -118,6 +122,9 @@ void main() {
     await tap(tester, 'Notice ADEME');
     await tap(tester, 'Ouvrir le site');
     expect(calls.last, PublicPage.ademe.url);
+    await tap(tester, 'RappelConso');
+    await tap(tester, 'Ouvrir le site');
+    expect(calls.last, PublicPage.rappelConso.url);
     for (final url in calls.map(Uri.parse)) {
       expect((url.hasQuery, url.hasFragment), (false, false));
     }
@@ -209,6 +216,7 @@ void main() {
       await press(tester, LogicalKeyboardKey.escape);
       expect(find.text('Ouvrir un site externe ?'), findsNothing);
       await focus(tester, 'Notice ADEME');
+      await focus(tester, 'RappelConso');
       await focus(tester, 'Voir les mentions');
       for (final label in [
         'Code source sur GitHub',

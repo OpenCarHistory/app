@@ -82,10 +82,7 @@ void main() {
         find.textContaining('Fictive Étoile · Variante B'),
         selection.length == 2 ? findsOneWidget : findsNothing,
       );
-      expect(
-        find.textContaining('Aucune campagne n’est chargée'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('un rappel peut concerner'), findsOneWidget);
       expect(
         find.textContaining('Demande la date de fabrication'),
         findsOneWidget,

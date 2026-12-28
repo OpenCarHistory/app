@@ -28,6 +28,9 @@ class CandidateTests(unittest.TestCase):
         data = patch("candidate.check_snapshot")
         self.check = data.start()
         self.addCleanup(data.stop)
+        recalls = patch("candidate.check_recalls")
+        self.recalls = recalls.start()
+        self.addCleanup(recalls.stop)
 
     def build(self):
         return archive(self.root, b"Guide fictif")
@@ -36,6 +39,7 @@ class CandidateTests(unittest.TestCase):
         (self.root / "brouillon.txt").write_bytes(b"hors perimetre")
         result = self.build()
         self.check.assert_called_once_with(b"fictif")
+        self.recalls.assert_called_once_with(b"fictif")
         with ZipFile(BytesIO(result)) as bundle:
             self.assertEqual(bundle.namelist(),
                              ["ESSAIS.md"] + ["app/" + n for n in (*PUBLIC, "och-worker.js")])
@@ -67,6 +71,11 @@ class CandidateTests(unittest.TestCase):
         self.check.side_effect = ValueError("catalogue")
         generate(self.root)
         with self.assertRaisesRegex(ValueError, "catalogue"):
+            self.build()
+
+    def test_invalid_recalls(self):
+        self.recalls.side_effect = ValueError("recalls")
+        with self.assertRaisesRegex(ValueError, "recalls"):
             self.build()
 
     def test_links_and_missing_files(self):

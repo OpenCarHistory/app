@@ -85,6 +85,14 @@ class AboutPage extends StatelessWidget {
                   const SizedBox(height: 12),
                   link(PublicPage.ademe),
                   const Divider(height: 32),
+                  Text('Avis de rappel', style: title),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Source DGCCRF, RappelConso V2, sous Licence Ouverte 2.0. L’application en reprend huit champs, avec les numéros de réception et les dates de fabrication extraits du texte. La date de la copie est affichée dans « Vérifier les rappels ».',
+                  ),
+                  const SizedBox(height: 12),
+                  link(PublicPage.rappelConso),
+                  const Divider(height: 32),
                   Text('Composants tiers', style: title),
                   const SizedBox(height: 8),
                   const Text(

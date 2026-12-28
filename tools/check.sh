@@ -7,6 +7,8 @@ python3 -B tools/test_catalog.py
 python3 -B tools/test_workflow.py
 python3 -B tools/test_setup.py
 python3 tools/catalog.py
+python3 -B tools/test_recalls.py
+python3 -B tools/recalls.py
 dart format --output=none --set-exit-if-changed lib test
 flutter --no-version-check analyze --no-pub
 flutter --no-version-check test --no-pub

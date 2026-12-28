@@ -34,6 +34,8 @@ Content bytes, without HTTP headers. One entry per requested path, gzip level 6 
 | assets/assets/ademe.json | 2,754,744 | 271,737 |
 | **Total** | **11,097,355** | **3,241,973** |
 
+The recall notices (`assets/recalls.json`, 418,796 bytes raw, about 70,400 with gzip) are not in this table. They are requested only when "Vérifier les rappels" (check recalls) opens, and by the offline copy.
+
 ## Reproducing without telemetry
 
 From the [prepared root](../README.md), use Chromium and the Playwright Python package installed in the test environment. The `CHROMIUM` variable can give the executable. The measurement needs no external service and no change to the Flutter dependencies.

@@ -8,7 +8,7 @@ In short:
 - **Only link** to HistoVec, Safety Gate and the manufacturers.
 - **Exclude** the SIV (the French vehicle registration system) and accident or registration statistics.
 - **Defer** ADEME Car Labelling and the European CO₂ data to #6.
-- **Import** recalls from RappelConso only, in #21, under the [conditions set in #20](RAPPELS.md#conditions-for-the-import).
+- **Import** recalls from RappelConso only, under the [conditions set in #20](RAPPELS.md#conditions-for-the-import). Done in #21, with a [dated edition](RAPPELS.md#the-bundled-edition).
 
 ## Licence of the ADEME archives
 
@@ -78,7 +78,7 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | ADEME 2001 to 2013 | **Defer** | Same licence, but the files were not examined. Decide after #4 |
 | ADEME Car Labelling | **Defer** to #6, never merge with the archives | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
 | European Environment Agency | **Defer** to #6 | Rights are clear. Rows are registrations, so size and grouping must be measured, and the columns checked. A European type-approval number is not a CNIT |
-| RappelConso V2 | **Import** in #21, under [conditions](RAPPELS.md#conditions-for-the-import) | Rights are clear and 95% of car notices give a type-approval number. A name match is wrong most of the time (see below) and VIN ranges must be removed |
+| RappelConso V2 | **Integrated** in #21, under [conditions](RAPPELS.md#conditions-for-the-import) | Rights are clear and 95% of car notices give a type-approval number. A name match is wrong most of the time (see below) and VIN ranges must be removed |
 | Safety Gate | **Only link** | RappelConso's car notices are its alerts concerning France, [under the same number](RAPPELS.md#measurements) |
 | HistoVec | **Only link**, voluntary entry of the facts seen | Individual data shared by the seller. Never query, scrape or save a sharing link |
 | SIV | **Exclude** | Restricted, paid and personal data. No search for a person or a plate |
@@ -207,5 +207,5 @@ PY
 ## Recommended next steps
 
 1. **March 2014 edition (#4)** · Rights, file and columns are now documented. Static import, separate from March 2015.
-2. **Recalls (#21)** · Import RappelConso alone, as [decided in #20](RAPPELS.md). Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
+2. **Recalls (#22)** · RappelConso is [imported](RAPPELS.md#the-bundled-edition) without its VIN ranges. Compare the EU type-approval number and production dates, never the name alone.
 3. **Recent catalogues (#6)** · Compare Car Labelling with the European data. Neither can be joined to the archives by CNIT.
