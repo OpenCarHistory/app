@@ -29,7 +29,7 @@ Switching files or returning to the catalogue keeps the input in memory. A full 
 
 "Demander les documents" (ask for the documents) opens an editable draft, even without an identified model. The text asks for HistoVec, the latest roadworthiness inspection and service documents. Copying requires a deliberate action. If it fails, select the text and copy it manually. Closing the page deletes the draft from the app. A copy already made stays in the device's clipboard.
 
-The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur) opens on request without carrying over the values entered. Do not paste a sharing link into the app. A missing report leaves the history to be verified, and a report you have viewed may be incomplete.
+The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur) opens on request without carrying over the values entered. Do not paste a sharing link into the app. Only the holder of the registration certificate can create the report, and some vehicles are not covered, so a missing report proves nothing. A report you have viewed may be incomplete. HistoVec lists accidents that went through the supervised repair procedure, without the repair details. Other accidents may not appear. Address and wording checked against the official [buyer page](https://histovec.interieur.gouv.fr/histovec/acheteur) and [help pages](https://histovec.interieur.gouv.fr/histovec/faq) on 27 December 2026.
 
 ## Coverage
 
@@ -56,7 +56,7 @@ With Flutter already installed on macOS or Linux, run `flutter pub get`, then `f
 
 ## Publishing and contributing
 
-[GitHub and Codex configuration](docs/SETUP.md) · [Instructions for contributions](AGENTS.md)
+[GitHub and Codex configuration](docs/SETUP.md) · [How to contribute](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Project rules](AGENTS.md)
 
 The [release notes and rollback procedure](docs/LIVRAISON.md) describe the scope under review. The v1.0 target still has to be approved.
 
@@ -74,6 +74,8 @@ Options to assess, depending on the rights and reliability of the sources
 | Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`) |
 | ADEME data in `assets/ademe.json` | [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), with credit to ADEME. Not covered by the AGPL. |
 | Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
+
+In the app, "Licence et code source" (licence and source code), at the bottom of the home screen, names the licence, states that there is no warranty and links to this repository. The full licence text and the notices of the components are read from the build, so they stay available offline.
 
 Copyright (C) 2026 OpenCarHistory contributors. Anyone may use, change and redistribute the code under the AGPL, including commercially. Anyone who distributes it, modified or not, or lets people use a modified version over a network, must give them access to its source code under the same licence. The software comes without any warranty.
 

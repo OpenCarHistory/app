@@ -2,8 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="${XDG_CACHE_HOME:-$HOME/.cache}/opencarhistory/3.50.4/flutter/bin:$PATH" FLUTTER_SUPPRESS_ANALYTICS=true
+python3 -B tools/test_templates.py
 python3 -B tools/test_catalog.py
 python3 -B tools/test_workflow.py
+python3 -B tools/test_setup.py
 python3 tools/catalog.py
 dart format --output=none --set-exit-if-changed lib test
 flutter --no-version-check analyze --no-pub
@@ -17,6 +19,8 @@ flutter --no-version-check build web --no-pub --release --base-href "$base" --no
 python3 -B tools/test_notices.py
 python3 -B tools/test_sample_sources.py
 python3 -B tools/test_sample_recent.py
+python3 -B tools/test_compare_recalls.py
 python3 -B tools/test_candidate.py
+python3 -B tools/test_engine.py
 python3 -B tools/notices.py
 python3 -B tools/offline.py

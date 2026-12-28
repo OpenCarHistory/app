@@ -89,4 +89,40 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'Without a report, the page explains why and draws no conclusion',
+    (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: SellerRequest()));
+      expect(
+        find.text('Si le vendeur ne partage pas HistoVec'),
+        findsOneWidget,
+      );
+      // Only the certificate holder creates the report; some cars are not covered.
+      expect(
+        find.textContaining('titulaire de la carte grise'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('immatriculation provisoire'), findsOneWidget);
+      expect(find.textContaining('ne prouve rien'), findsOneWidget);
+      expect(find.textContaining('autres pièces'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Accidents listed by HistoVec are not a full history at 320 px', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 740));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const MaterialApp(home: SellerRequest()));
+    expect(find.text('Accidents et HistoVec'), findsOneWidget);
+    expect(find.textContaining('peut être incomplet'), findsOneWidget);
+    expect(find.textContaining('réparation contrôlée'), findsOneWidget);
+    expect(find.textContaining('rapport d’expertise'), findsOneWidget);
+    expect(
+      find.textContaining('ne prouve pas l’absence d’accident'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

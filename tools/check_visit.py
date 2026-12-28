@@ -14,7 +14,7 @@ FIRST, LAST = "11/03/2024", "09/03/2026"
 class Buyer(Visit):
     def search(self):
         box = self.page.get_by_role("textbox").first
-        box.click()
+        self.focus(box)
         box.press_sequentially(MISSING, delay=45)
         self.wait("Aucune version trouvée")
         self.wait("Cette archive couvre")
@@ -24,7 +24,7 @@ class Buyer(Visit):
         self.click("Back")
         self.click("Effacer")
         self.click("CNIT (D.2.1)")
-        box.click()
+        self.focus(box)
         box.press_sequentially(CNIT, delay=45)
         self.wait("2 résultat(s)")
         choices = self.page.get_by_role("checkbox", name="LEXUS RC F")
@@ -58,13 +58,6 @@ class Buyer(Visit):
         self.click("km", "menuitem")
         self.click("Enregistrer le contrôle")
         self.wait(value + " km")
-
-    def tab(self, name, fragment):
-        self.click(name, "tab")
-        self.wait(fragment)
-        panel = self.page.get_by_role("tabpanel")
-        expect(panel).to_have_count(1)
-        return panel.aria_snapshot()
 
     def readings(self, corrected):
         self.click("Préparer ma visite")
@@ -113,8 +106,7 @@ class Buyer(Visit):
         self.page.get_by_role("switch", name="Critère satisfait").first.wait_for()
         self.readings(False)
         self.click("Modifier")
-        self.field("Date du contrôle").click()
-        expect(self.field("Date du contrôle")).to_have_value(LAST)
+        self.value("Date du contrôle", LAST)
         self.fill("Relevé du compteur", "148300")
         self.click("Enregistrer le contrôle")
         self.wait("148300 km")
@@ -152,12 +144,14 @@ def run(browser, server):
     buyer.click("Préparer hors ligne")
     page.get_by_text("Prêt hors ligne", exact=False).first.wait_for(timeout=90000)
     audit.public_cache(page)
+    require(page.evaluate("calls.updates") == 1, "update requested by the page")
     page.close()
     server.online = False
     context.set_offline(True)
     page = audit.page(context)
     Buyer(audit, page).scenario()
     audit.public_cache(page)
+    require(page.evaluate("calls.updates") == 0, "update requested by the page")
     context.close()
     require(not audit.errors, ", ".join(sorted(audit.errors)))
 
