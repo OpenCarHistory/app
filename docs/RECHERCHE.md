@@ -14,7 +14,23 @@ Each record and the comparison give the provenance, declared licence and public 
 
 Open the guide from the empty search, a search with no result, a record or the comparison. With only the plate, ask for the make and model, then possibly the D.2.1 code. Do not ask for a photo of the certificate. The guide has no input field and makes no request.
 
-The fictional box shows only the "D.2.1 · CNIT" marker already used in the search. The other indications in the comparison describe the [catalogue](CATALOGUE.md) columns. Before extending the schema, check the definitions and applicability of the fields in the [order of 9 February 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020237165/) and [Directive 1999/37/EC](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:31999L0037). Both references still have to be consulted, as access to them was refused in the preparation environment.
+The guide shows a fictional, simplified diagram of the six fields that match a catalogue column. Each box carries its own legend and example, so the meaning depends on neither colour nor position. D.2.1 is the one to ask for first. The comparison names the field to check when another one is needed.
+
+| Field | Official wording | [Catalogue](CATALOGUE.md) column |
+|---|---|---|
+| D.1 | Marque | lib_mrq_doss |
+| D.2 | Type, variante (si disponible), version (si disponible) | tvv |
+| D.2.1 | Code national d'identification du type (en cas de réception CE) | cnit |
+| D.3 | Dénomination commerciale | dscom |
+| P.2 | Puissance nette maximale (en kW) (si disponible) | puiss_max |
+| P.3 | Type de carburant ou source d'énergie | energ |
+
+**Source of the definitions.** Annex III of the [order of 9 February 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020237165/), "Liste des rubriques renseignées sur le certificat d'immatriculation", version in force since 30 June 2024 ([LEGIARTI000049860510](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049860510)).
+
+- **How it was read** — Légifrance refuses automated reading, so the text was read on 27 December 2026 in [LEGI](https://www.data.gouv.fr/datasets/legi-codes-lois-et-reglements-consolides), the official open-data edition of the same texts, under the Licence Ouverte. Full archive of 8 November 2026, then the 52 updates up to 26 December 2026, none of which changes this annex.
+- **Scope** — the wording covers certificates issued in France under this order. Some fields are only filled in "si disponible" (if available), and D.2.1 only for an EC type approval, so an empty field is possible and proves nothing about the car.
+- **Limits** — matching a field to a catalogue column is the project's own reading. The codes and units printed on a given certificate may differ from the March 2015 and March 2014 files. The mass (G) and CO₂ (V.7) fields are left out because the comparison never asks for them. [Directive 1999/37/EC](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:31999L0037), which harmonises the field codes in Europe, has not been read, as EUR-Lex returned an empty page.
+- **Update** — nothing is imported or downloaded by the app. Read annex III again before changing the diagram.
 
 **Test with the March 2015 catalogue.** Search for the public type CNIT `M10LEXVP000Y688`, tick both rows and open "Comparer les 2" (compare the 2). The comma and the full stop in the variants do not prove a mechanical difference. Swap the columns, then open and close the guide. Both rows stay in the chosen order and the status remains "Version à confirmer" (version to be confirmed).
 

@@ -1,0 +1,61 @@
+name: Data source
+description: Suggest a dataset or an official service to use or link to.
+labels: ["area: data", "type: research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Write it in English and use made-up examples only.
+        For a security problem or a possible leak of personal data, stop here and follow the [security policy](https://github.com/OpenCarHistory/app/blob/main/SECURITY.md).
+  - type: markdown
+    attributes:
+      value: Check the [register of sources](https://github.com/OpenCarHistory/app/blob/main/docs/SOURCES.md) first. Write "unknown" for anything you could not confirm on the provider's site. Do not attach the data.
+  - type: input
+    id: source
+    attributes:
+      label: Provider and official address
+      placeholder: ADEME, https://www.data.gouv.fr/datasets/...
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Territory, period, what one row describes, and what is missing. Say whether it contains data about individual cars or people.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Edition or publication date, and the date you checked it.
+    validations:
+      required: true
+  - type: textarea
+    id: licence
+    attributes:
+      label: Licence
+      description: Name, version and address of the licence, required credit, and whether it allows changing and redistributing the data.
+    validations:
+      required: true
+  - type: textarea
+    id: update
+    attributes:
+      label: Update method
+      description: How often the provider updates it, the file format, and how the project would fetch and verify a new version. Mention any key, quota or price.
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Use for buyers
+      description: What would it help a buyer check, and what must it not be taken to prove?
+    validations:
+      required: true
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: No personal data
+      options:
+        - label: This issue contains no real VIN, licence plate, sharing link, invoice, inspection report or other personal document, in the text or in a screenshot.
+          required: true

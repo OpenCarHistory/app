@@ -22,6 +22,25 @@ class AuditTest(unittest.TestCase):
         self.audit.request("/app/index.html", {})
         self.assertIn("unexpected request", self.audit.errors)
 
+    def test_browser_update(self):
+        # Only the browser can send this destination. A page script cannot forge it.
+        script, browser = "/app/och-worker.js", {"Sec-Fetch-Dest": "serviceworker"}
+        cases = (
+            ("not prepared", False, script, browser, {"unexpected request"}),
+            ("prepared", True, script, browser, set()),
+            ("page script", True, script, {"Sec-Fetch-Dest": "empty"}, {"unexpected request"}),
+            ("other path", True, "/app/index.html", browser, {"unexpected request"}),
+            ("parameter", True, script + "?a=b", browser, {"unexpected request"}),
+            ("marker", True, script, {**browser, "Referer": "FICTIF%20xyz"}, {"request"}),
+        )
+        self.audit.loading = False
+        for name, prepared, path, headers, errors in cases:
+            with self.subTest(name):
+                self.audit.errors.clear()
+                self.audit.prepared = prepared
+                self.audit.request(path, headers)
+                self.assertEqual(self.audit.errors, errors)
+
     def test_history(self):
         self.audit.session.send.return_value = {"entries": [{"url": "/app/#FICTIF%20xyz"}]}
         self.page.evaluate.side_effect = [[], False]
