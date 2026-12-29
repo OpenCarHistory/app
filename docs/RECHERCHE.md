@@ -4,6 +4,11 @@ In "Marque et modèle" (make and model), search for `Mégane dCi`, for example. 
 
 The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The edition date dates neither manufacture nor registration.
 
+**A plate or a VIN typed by mistake.** The app cannot find a car from either, and never repeats, stores or sends what was typed.
+
+- **Current plate** — two letters, three digits, two letters, as in the fictional `SS-000-SS`, with dashes, spaces or nothing between the groups, in either case. Both modes show "Recherche par plaque impossible", list no car and offer the guide below. I, O and U are never used on these plates, so `iQ 100ch` stays a normal search. A trim and a power typed on their own, such as `SE 211ch`, have the same shape and show the message too. Add the make or model to search for them.
+- **Older plate** (as in `123 ABC 75`) **or 17-character VIN** — the search runs as usual, because `308 SW 110` has the same shape and some type codes are as long. A hint about plates and VINs appears only when nothing matches without the filters. An older plate can therefore still list unrelated cars when its pieces happen to match.
+
 Two ADEME editions are searched together, March 2015 then March 2014, and each result shows its own. They are never merged: a type present in both gives one row for each, with the values of its edition. In the comparison, a difference between two editions may come from an update of the data. March 2015 is usable while March 2014 loads. If one edition cannot be read, the other still works and a message names the missing one.
 
 Changing mode clears the input. The filters stay active. Resetting the filters keeps the text entered and the ticked records. "Vider" (empty) removes the selections. An unsuccessful search does not prove that a model does not exist.
