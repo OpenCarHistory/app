@@ -52,6 +52,7 @@ class _CatalogState extends State<Catalog> {
   List<Car> results = [];
   bool plateTyped = false;
   bool identifierSuspected = false;
+  ({List<String> words, String rest})? unusable;
   final selected = <Car>[];
   late final waiting = [...widget.editions];
   final unavailable = <CatalogEdition>[];
@@ -121,6 +122,9 @@ class _CatalogState extends State<Catalog> {
         : '${labels(waiting)} en cours de chargement…';
   }
 
+  String quoted(List<String> words) =>
+      [for (final word in words) '« $word »'].join(' ni ');
+
   void search(String value) {
     setState(() {
       final all = cars ?? <Car>[];
@@ -130,6 +134,10 @@ class _CatalogState extends State<Catalog> {
       identifierSuspected =
           mayBeOlderPlateOrVin(value) &&
           candidates(all, value, mode, const Filters()).isEmpty;
+      // An edition still loading may hold the word.
+      unusable = results.isEmpty && waiting.isEmpty
+          ? unusableWords(all, value, mode, filters)
+          : null;
     });
   }
 
@@ -489,6 +497,26 @@ class _CatalogState extends State<Catalog> {
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                             const SizedBox(height: 10),
+                            if (unusable case (:final words, :final rest)) ...[
+                              Semantics(
+                                liveRegion: true,
+                                child: Text(
+                                  'Le catalogue ne contient pas ${quoted(words)} pour cette recherche. Il indique rarement la génération ou l’année d’une voiture.',
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: OutlinedButton(
+                                  onPressed: () {
+                                    query.text = rest;
+                                    search(rest);
+                                  },
+                                  child: Text('Chercher sans ${quoted(words)}'),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                            ],
                             if (identifierSuspected) ...[
                               Semantics(
                                 liveRegion: true,

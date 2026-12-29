@@ -10,6 +10,21 @@ In "Marque et modèle" (make and model), search for `Mégane dCi`, for example. 
 
 Within a group, the catalogue order is kept. A size such as `1.6` or `1,6` is one term: a name that gives another size is left out, and `1` and `6` are never searched separately. A size typed alone lists only the names or codes that contain it.
 
+**Usual model names.** The catalogue writes `A 160` and `320d`, never "Classe A" or "Série 3". Two families of names are understood, in any case, with or without accents, alone or with other words (`classe a 180`, `série 3 touring`). Nothing else is translated.
+
+| Typed | Rows listed |
+|---|---|
+| `classe` + A, B, C, CL, CLA, CLS, E, G, GL, GLA, GLK, R, S, SL, SLK or V | Mercedes names that start with exactly those letters, such as `A 160`, `E63 AMG` or `B ELECTRIC DRIVE` |
+| `classe m` or `classe ml` | Mercedes names that start with `ML`, the M-Class |
+| `série` + 1 to 7 | BMW names that start with that digit and two more, such as `320d`, `M135i` or `M550d`, and `ActiveHybrid` + that digit |
+
+A model sold under its own name is never listed as another: `classe c` leaves out the CLA and CLS, `classe v` the Viano, `série 3` the M3 and X3. Search for those by name. The [test](../test/usual_names_test.dart) compares each entry with every row of both editions. Run it again when an edition is added.
+
+**A generation or a year.** The names rarely hold either. When such a word is the only reason for an empty result, as in `megane iii` or `renault clio 2012`, the app names it, says that the catalogue does not hold it for this search, and offers the search without it. It never drops the word by itself. The recognised words are `ii` to `ix`, `mk7`, `phase 2` or `ph2`, and the years 1900 to 2099. Names that do hold one, such as `LAGUNA III`, are found as usual. Two limits remain:
+
+- A digit alone, as in `clio 4` or `golf 7`, is not treated as a generation. It matches any name or code that contains it.
+- A year can also appear by chance in a type code. The few rows that hold it are then listed, without the message.
+
 The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The edition date dates neither manufacture nor registration.
 
 **A plate or a VIN typed by mistake.** The app cannot find a car from either, and never repeats, stores or sends what was typed.
