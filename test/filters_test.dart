@@ -72,6 +72,8 @@ void main() {
         isEmpty,
       );
       expect(normalize('Citroën · ÉTOILE'), 'citroen etoile');
+      expect(normalize(' --Œil ÇA ñ1/2ò. '), 'oeil ca 1 2o');
+      expect(normalize(' · '), '');
     },
   );
 
@@ -144,7 +146,10 @@ void main() {
     await tester.enterText(find.byType(TextField), 'abc');
     await tester.pumpAndSettle();
     for (final i in [0, 1]) {
-      await tester.tap(find.byType(CheckboxListTile).at(i));
+      final tile = find.byType(CheckboxListTile).at(i);
+      await tester.ensureVisible(tile);
+      await tester.pumpAndSettle();
+      await tester.tap(tile);
       await tester.pumpAndSettle();
     }
     await tester.tap(find.text('Comparer les 2'));

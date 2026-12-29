@@ -10,6 +10,7 @@ import 'licences.dart';
 import 'purchase.dart';
 import 'car.dart';
 import 'seller_request.dart';
+import 'mileage.dart' show number;
 
 const ink = Color(0xff112f35);
 const teal = Color(0xff006857);
@@ -37,7 +38,8 @@ void main() => runApp(
 );
 
 class Catalog extends StatefulWidget {
-  const Catalog({super.key});
+  const Catalog({super.key, this.editions = catalogEditions});
+  final List<CatalogEdition> editions;
   @override
   State<Catalog> createState() => _CatalogState();
 }
@@ -48,7 +50,10 @@ class _CatalogState extends State<Catalog> {
   List<Car>? cars;
   List<Car> results = [];
   final selected = <Car>[];
-  bool failed = false;
+  late final waiting = [...widget.editions];
+  final unavailable = <CatalogEdition>[];
+  int codes = 0;
+  bool get failed => cars == null && waiting.isEmpty;
   SearchMode mode = SearchMode.model;
   Filters filters = const Filters();
 
@@ -77,14 +82,40 @@ class _CatalogState extends State<Catalog> {
   }
 
   Future<void> load() async {
-    try {
-      final json = await rootBundle.loadString(march2015.asset);
+    for (final edition in widget.editions) {
+      List<Car>? rows;
+      try {
+        rows = edition.decode(
+          await rootBundle.loadString(edition.asset, cache: false),
+        );
+      } catch (_) {
+        // Une édition illisible ne retire pas les autres.
+      }
       if (!mounted) return;
-      cars = march2015.decode(json);
+      waiting.remove(edition);
+      if (rows == null) {
+        unavailable.add(edition);
+      } else {
+        cars = [...?cars, ...rows];
+        codes = {for (final car in cars!) car.cnit}.length;
+      }
       search(query.text);
-    } catch (_) {
-      if (mounted) setState(() => failed = true);
+      // Afficher cette édition avant de décoder la suivante.
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
     }
+  }
+
+  /// Ce qui manque aux résultats affichés, ou null si tout est chargé.
+  String? get gap {
+    String labels(List<CatalogEdition> editions) =>
+        editions.map((e) => e.label).join(', ');
+    if (unavailable.isNotEmpty) {
+      return '${labels(unavailable)} indisponible. Recharge la page pour réessayer.';
+    }
+    return waiting.isEmpty
+        ? null
+        : '${labels(waiting)} en cours de chargement…';
   }
 
   void search(String value) {
@@ -196,7 +227,7 @@ class _CatalogState extends State<Catalog> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Catalogue ${march2015.label}',
+                        catalogLabel,
                         style: const TextStyle(
                           color: mint,
                           fontWeight: FontWeight.w500,
@@ -336,9 +367,10 @@ class _CatalogState extends State<Catalog> {
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(height: 10),
-                          const Text(
-                            'Recherche locale dans 20 819 CNIT. Cette archive couvre les types référencés en mars 2015. Elle ne contient ni plaques ni historiques individuels.',
+                          Text(
+                            'Recherche locale dans ${number(codes)} CNIT. Cette archive couvre les types référencés en mars 2015 et en mars 2014. Elle ne contient ni plaques ni historiques individuels.',
                           ),
+                          if (gap case final text?) Text(text),
                           if (mode == SearchMode.cnit)
                             const Text(
                               'Sur la carte grise, demande le code de la case D.2.1. Si tu ne le connais pas, repasse à la recherche par modèle.',
@@ -404,6 +436,7 @@ class _CatalogState extends State<Catalog> {
                                     '${results.length} résultat(s) · choisis jusqu’à 2 versions',
                                   ),
                                   const SellerRequestButton(),
+                                  if (gap case final text?) Text(text),
                                 ],
                               ),
                             );
@@ -423,7 +456,7 @@ class _CatalogState extends State<Catalog> {
                                 ),
                               ),
                               subtitle: Text(
-                                '${display(c.fuel)} · ${display(c.hp?.round(), "ch")} · ${display(c.weight, "kg")}\n${c.cnit} · ${display(c.gearbox)}',
+                                '${display(c.fuel)} · ${display(c.hp?.round(), "ch")} · ${display(c.weight, "kg")}\n${c.cnit} · ${display(c.gearbox)}\n${c.edition.label}',
                               ),
                               onChanged: !active && selected.length == 2
                                   ? null
@@ -499,6 +532,10 @@ class _TechnicalSheetState extends State<TechnicalSheet> {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         if (cars.length == 2) Text(versionQuestion(cars.first, cars.last)),
+        if (cars.length == 2 && cars.first.edition.id != cars.last.edition.id)
+          const Text(
+            'Deux éditions du catalogue. Un écart peut venir de la mise à jour des données. L’édition ne date pas la voiture.',
+          ),
         const SizedBox(height: 8),
         const RegistrationGuideButton(),
         const SizedBox(height: 8),
@@ -576,10 +613,10 @@ class _TechnicalSheetState extends State<TechnicalSheet> {
         ],
         for (final edition in {
           for (final car in cars) car.edition.id: car.edition,
-        }.values) ...[
+        }.values)
           Text('${edition.label} · ${edition.license ?? "Licence à vérifier"}'),
-          if (edition.publicNotice case final page?) PublicLink(page),
-        ],
+        for (final page in {for (final car in cars) ?car.edition.publicNotice})
+          PublicLink(page),
         const SizedBox(height: 8),
         const Text(
           'Calculs · ch = kW × 1,3596216173. Le rapport ch/t utilise la masse minimale en ordre de marche (ch × 1 000 / kg).\n\nValeurs du type homologué. L’édition ne donne ni la date de fabrication, ni l’année d’immatriculation, ni l’historique individuel. Pour les hybrides, la puissance indiquée peut concerner un seul moteur.',

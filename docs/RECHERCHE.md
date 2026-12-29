@@ -2,7 +2,9 @@
 
 In "Marque et modèle" (make and model), search for `Mégane dCi`, for example. In "CNIT (D.2.1)", enter all or part of the type code. Exact matches come before partial ones and every row stays available. A shared code can cover several variants. Do not enter a licence plate or VIN in the search.
 
-The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The March 2015 edition is the only one loaded. The edition date dates neither manufacture nor registration.
+The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The edition date dates neither manufacture nor registration.
+
+Two ADEME editions are searched together, March 2015 then March 2014, and each result shows its own. They are never merged: a type present in both gives one row for each, with the values of its edition. In the comparison, a difference between two editions may come from an update of the data. March 2015 is usable while March 2014 loads. If one edition cannot be read, the other still works and a message names the missing one.
 
 Changing mode clears the input. The filters stay active. Resetting the filters keeps the text entered and the ticked records. "Vider" (empty) removes the selections. An unsuccessful search does not prove that a model does not exist.
 
@@ -27,7 +29,7 @@ The guide shows a fictional, simplified diagram of the six fields that match a c
 
 - **How it was read** — Légifrance refuses automated reading, so the text was read on 27 December 2026 in [LEGI](https://www.data.gouv.fr/datasets/legi-codes-lois-et-reglements-consolides), the official open-data edition of the same texts, under the Licence Ouverte. Full archive of 8 November 2026, then the 52 updates up to 26 December 2026, none of which changes this annex.
 - **Scope** — the wording covers certificates issued in France under this order. Some fields are only filled in "si disponible" (if available), and D.2.1 only for an EC type approval, so an empty field is possible and proves nothing about the car.
-- **Limits** — matching a field to a catalogue column is the project's own reading. The codes and units printed on a given certificate may differ from the March 2015 file. The mass (G) and CO₂ (V.7) fields are left out because the comparison never asks for them. [Directive 1999/37/EC](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:31999L0037), which harmonises the field codes in Europe, has not been read, as EUR-Lex returned an empty page.
+- **Limits** — matching a field to a catalogue column is the project's own reading. The codes and units printed on a given certificate may differ from the March 2015 and March 2014 files. The mass (G) and CO₂ (V.7) fields are left out because the comparison never asks for them. [Directive 1999/37/EC](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:31999L0037), which harmonises the field codes in Europe, has not been read, as EUR-Lex returned an empty page.
 - **Update** — nothing is imported or downloaded by the app. Read annex III again before changing the diagram.
 
 **Test with the March 2015 catalogue.** Search for the public type CNIT `M10LEXVP000Y688`, tick both rows and open "Comparer les 2" (compare the 2). The comma and the full stop in the variants do not prove a mechanical difference. Swap the columns, then open and close the guide. Both rows stay in the chosen order and the status remains "Version à confirmer" (version to be confirmed).
