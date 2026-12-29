@@ -174,12 +174,14 @@ Checked on 29 December 2026 for #106. **No table is used.** The app shows the fo
 
 | Candidate | What was found | Verdict |
 |---|---|---|
-| [Francoplaque](https://francoplaque.fr/site_html/f_new3.html), [Transbus](https://www.transbus.org/dossiers/date-immatriculation.html), [Car Verif](https://carverif.fr/pages/quelle-immatriculation-quelle-date) | Private compilations, some to the day. No licence found | Do not copy. Without a licence, reuse is not allowed by default, and a compilation can be protected even when each date is a fact |
-| [French Wikipedia](https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise) | Cites Francoplaque for the dates | Rights unclear: the encyclopaedia's own licence does not settle those of its source |
+| [Francoplaque](https://francoplaque.fr/site_html/f_new3.html) | A date for each series since April 2009, compiled by an association. "© Copyright (depuis 1998)" on the home page, no reuse terms found on the two pages read | Do not copy without a written permission |
+| [Transbus](https://www.transbus.org/dossiers/date-immatriculation.html) | A tool that dates one plate. Its [legal notice](https://www.transbus.org/privacy.html) asks to be contacted before any copy | Do not copy without a written permission |
+| [Car Verif](https://carverif.fr/pages/quelle-immatriculation-quelle-date) | A table on a commercial site, read through search results only. No licence found | Do not copy |
+| [French Wikipedia](https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise) | No table of dates. It links to Francoplaque | Nothing to import |
 | data.gouv.fr | No dataset of series dates found. [One dataset](https://www.data.gouv.fr/datasets/plaques-dimmatriculation-francaises) describes plate types, without dates of series | Nothing to import |
 | [SDES registrations](https://www.data.gouv.fr/datasets/immatriculations-de-vehicules-routiers) | Totals, Licence Ouverte | They count registrations, not plate numbers. A series date worked out from them would be a guess |
 
-These private sites and Wikipedia are blocked by the network settings, so they were read **through search results only**. Their legal notices still have to be opened. To go further, get a written permission or find a table under an open licence, then record its version, licence and update method here. Published tables differ by several weeks, so show a period and never a day, and answer "unknown" after the last series.
+Each date is a fact, but a compilation can be protected as a whole. To go further, get a written permission or find a table under an open licence, then record its version, licence and update method here. Published tables differ by several weeks, so show a period and never a day, and answer "unknown" after the last series.
 
 **Source of the formats.** Annex VII of the [order of 9 February 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020237165/), "Composition des numéros d'immatriculation", version in force since 29 June 2015 (LEGIARTI000030801732), and the order of 23 March 2009, which sets the start at 15 April 2009. Read in [LEGI](https://www.data.gouv.fr/datasets/legi-codes-lois-et-reglements-consolides), full archive of 8 November 2026, without the later updates, under the Licence Ouverte.
 
