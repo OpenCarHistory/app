@@ -2,6 +2,14 @@
 
 In "Marque et modèle" (make and model), search for `Mégane dCi`, for example. In "CNIT (D.2.1)", enter all or part of the type code. Exact matches come before partial ones and every row stays available. A shared code can cover several variants. Do not enter a licence plate or VIN in the search.
 
+**Order of the results** in "Marque et modèle". An exact CNIT comes first, then:
+
+1. Every word is in the make, the name or the fuel. `208 essence` starts with the petrol Peugeot 208s.
+2. The only thing missing is an engine size, and the name gives none. The size of these versions is unknown, not confirmed. Most Renault and Citroën names are in this case, so `Mégane 1.5 dCi` lists the Mégane dCi versions.
+3. One word is found only in the CNIT or in the type, variant and version, then two words, and so on. `208` also appears inside unrelated codes.
+
+Within a group, the catalogue order is kept. A size such as `1.6` or `1,6` is one term: a name that gives another size is left out, and `1` and `6` are never searched separately. A size typed alone lists only the names or codes that contain it.
+
 The "Filtres" (filters) button to the right of the input combines fuel, gearbox code, power range in kW (bounds included) and edition. Unknown codes are left raw. An active criterion excludes versions where the value is missing. The edition date dates neither manufacture nor registration.
 
 **A plate or a VIN typed by mistake.** The app cannot find a car from either, and never repeats, stores or sends what was typed.
