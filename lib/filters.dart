@@ -83,7 +83,7 @@ List<Car> candidates(
   final text = normalize(query);
   if (text.isEmpty && (filters.empty || query.trim().isNotEmpty)) return [];
   final code = text.replaceAll(' ', '');
-  final terms = normalize(query, decimals: true).split(' ');
+  final terms = searchTerms(query);
   final exact = <Car>[];
   final ranked = List.generate(terms.length + 2, (_) => <Car>[]);
   for (final car in cars) {
@@ -100,6 +100,46 @@ List<Car> candidates(
     if (rank != null) ranked[rank].add(car);
   }
   return [...exact, for (final cars in ranked) ...cars];
+}
+
+final _generationOrYear = RegExp(
+  r'(?<![\p{L}\p{N}])(?:ph(?:ase)? ?(?:[1-9]|i{1,3})|mk ?[1-9]|i{2,3}|iv|vi{1,3}|ix|(?:19|20)[0-9]{2})(?![\p{L}\p{N}])',
+  caseSensitive: false,
+  unicode: true,
+);
+
+/// The generation or year words without which [query] has results, and that
+/// shorter query. Null if [query] has results or if they change nothing.
+///
+/// Only an offer: the app must name these words, never drop them by itself.
+({List<String> words, String rest})? unusableWords(
+  List<Car> cars,
+  String query,
+  SearchMode mode,
+  Filters filters,
+) {
+  if (mode != SearchMode.model || isPlate(query)) return null;
+  final found = _generationOrYear.allMatches(query).toList();
+  // Without the filters, so that hiding a car does not blame its name.
+  if (found.isEmpty ||
+      candidates(cars, query, mode, const Filters()).isNotEmpty) {
+    return null;
+  }
+  // One word at a time first, the last one before: 2008 is also a model.
+  for (final removed in [
+    for (final match in found.reversed) [match],
+    if (found.length > 1) found,
+  ]) {
+    var rest = query;
+    for (final match in removed.reversed) {
+      rest = rest.replaceRange(match.start, match.end, ' ');
+    }
+    rest = rest.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (rest.isNotEmpty && candidates(cars, rest, mode, filters).isNotEmpty) {
+      return (words: [for (final match in removed) match[0]!], rest: rest);
+    }
+  }
+  return null;
 }
 
 class FilterForm extends StatefulWidget {
