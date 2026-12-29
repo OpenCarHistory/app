@@ -189,4 +189,102 @@ void main() {
     file.services.clear();
     expect(report().changes.first.difference, -50);
   });
+
+  group('Kilométrage annoncé sous un relevé antérieur', () {
+    void announce(String mileage, String date) => file
+      ..mileage = mileage
+      ..declarationDate = date;
+
+    test('L’écart cite les deux lectures et reste hors calcul', () {
+      add(2024, 140000);
+      add(2025, 148321);
+      announce('90 000', '01/06/2026');
+      for (final seller in [false, true]) {
+        file.fromSeller = seller;
+        final result = report();
+        final gap = result.announcedBelow!;
+        expect(gap.before.date, '11/03/2025');
+        expect(gap.before.reading, 148321);
+        expect(gap.after.date, '01/06/2026');
+        expect(gap.after.reading, 90000);
+        expect(result.changes.single.difference, 8321);
+        expect(result.excluded.single.$1.announced, isTrue);
+      }
+    });
+    test('Le relevé antérieur le plus élevé sert de référence', () {
+      add(2024, 147200);
+      add(2026, 143800);
+      announce('144000', '01/06/2026');
+      expect(report().announcedBelow!.before.reading, 147200);
+    });
+    test('Une valeur égale ou supérieure ne crée aucun écart', () {
+      add(2025, 148321);
+      for (final value in ['148321', '150000', '']) {
+        announce(value, '01/06/2026');
+        expect(report().announcedBelow, isNull, reason: value);
+      }
+    });
+    test('Seul un relevé d’un jour antérieur est comparé', () {
+      add(2025, 148321);
+      for (final date in ['10/03/2025', '11/03/2025']) {
+        announce('90000', date);
+        expect(report().announcedBelow, isNull, reason: date);
+      }
+      announce('90000', '12/03/2025');
+      expect(report().announcedBelow, isNotNull);
+    });
+    test('Sans date précise, la date est demandée sans écart', () {
+      add(2025, 148321);
+      for (final date in ['', '06/2026', '2026', '31/02/2026']) {
+        announce('90000', date);
+        final result = report();
+        expect(result.announcedBelow, isNull, reason: date);
+        expect(result.excluded.single.$2, 'Date à préciser', reason: date);
+      }
+    });
+    test('Une autre unité ou un relevé non confirmé n’est pas comparé', () {
+      add(2023, 148321, unit: ReadingUnit.miles);
+      add(2024, 148321, unit: ReadingUnit.unknown);
+      add(2025, 148321, confirmed: false);
+      announce('90000', '01/06/2026');
+      expect(report().announcedBelow, isNull);
+    });
+    test('Un jour de lectures différentes ne sert pas de référence', () {
+      add(2024, 160000);
+      add(2024, 165000);
+      announce('90000', '01/06/2026');
+      expect(report().announcedBelow, isNull);
+      add(2022, 150000);
+      expect(report().announcedBelow!.before.reading, 150000);
+    });
+    test('Un changement de compteur sépare l’annonce des relevés', () {
+      add(2024, 148321);
+      announce('90000', '01/06/2026');
+      for (final date in ['01/06/2025', '06/2025', '2025', '01/06/2026', '']) {
+        file.services
+          ..clear()
+          ..add(
+            ServiceRecord(
+              source: ServiceSource.seller,
+              date: date,
+              confirmed: false,
+              replacement: true,
+            ),
+          );
+        expect(report().announcedBelow, isNull, reason: date);
+      }
+      // Un changement plus ancien que le relevé ne masque rien.
+      file.services
+        ..clear()
+        ..add(
+          ServiceRecord(
+            source: ServiceSource.invoice,
+            date: '01/06/2023',
+            confirmed: true,
+            replacement: true,
+          ),
+        );
+      expect(report().announcedBelow!.before.reading, 148321);
+    });
+  });
 }

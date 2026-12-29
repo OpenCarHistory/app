@@ -57,6 +57,13 @@ class Checklist {
         );
       }
     }
+    if (report.announcedBelow case final gap?) {
+      add(
+        Category.conflict,
+        'Kilométrage annoncé inférieur à un relevé antérieur\n${evidence(gap.before)}\n${evidence(gap.after)}',
+        'Pouvez-vous vérifier ces deux valeurs et fournir un justificatif si le compteur a été remplacé ?',
+      );
+    }
     for (final group in report.conflicts) {
       add(
         Category.conflict,

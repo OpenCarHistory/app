@@ -31,7 +31,7 @@ Use digits alone or groups of three separated by spaces. For example, enter `144
 
 In "Mes dossiers", enter the date of the listing or of the conversation with the seller if you know it. Otherwise leave the field empty. A full date places the statement on that day. A month or a year stays in "Sans date précise" (no precise date). The date alone creates no event.
 
-This date shows when the mileage was stated. The date of the odometer reading may be different. Even when dated, the stated mileage stays out of the calculation. The summary and PDF include its valid date and its source, without the free text of the version. An invalid or future date remains to be corrected in the field and appears as unknown elsewhere.
+This date shows when the mileage was stated. The date of the odometer reading may be different. Even when dated, the stated mileage stays out of the calculation. It is only [compared with earlier documented readings](#comparing-the-stated-mileage). The summary and PDF include its valid date and its source, without the free text of the version. An invalid or future date remains to be corrected in the field and appears as unknown elsewhere.
 
 ### Test with a fictional listing
 
@@ -50,6 +50,18 @@ A replacement, even if only stated, separates the series and neutralises its per
 1. In A, add four reports seen with the unit km. Enter 150 000 on 04/05/2019, 160 000 and 165 000 on 04/05/2021, then 90 000 on 04/05/2023.
 2. Open "Préparer ma visite", then "Questions". Check that two discrepancies appear: the different readings of 2021, and a 60,000 km decrease citing 04/05/2019 and 04/05/2023. Find both in "Relire la synthèse".
 3. Add a service entry dated 01/06/2022 with the odometer replacement switched on. The decrease disappears, because the readings no longer belong to the same period. The 2021 discrepancy remains.
+
+## Comparing the stated mileage
+
+A stated mileage lower than a documented reading from an earlier day appears in "Questions" and in the summary as a discrepancy to clarify, with both values and their dates. If several earlier readings are higher, the highest one is cited. The wording asks for a check: a typing error or an odometer replacement can explain the gap.
+
+The comparison needs a full statement date and a confirmed reading in kilometres, the unit of the stated mileage. With a missing or partial date, the app asks for the date instead. A reading in miles, a day of conflicting readings, a reading from the same day as the statement or a reading separated from it by an odometer replacement is not compared. The stated mileage still never contributes to a difference or a yearly rate.
+
+### Test with a stated mileage that is too low
+
+1. In A, add a report seen dated 04/05/2025 with 148 321 km. Enter `90 000` as "Kilométrage annoncé" and `01/06/2026` as the date of the statement.
+2. Open "Préparer ma visite", then "Questions". Check that a discrepancy cites both values and both dates. The request for evidence of the stated mileage remains. In "Compteur", the stated value stays out of the calculation. Find the discrepancy in "Relire la synthèse".
+3. Clear the date of the statement. The discrepancy disappears and the request to confirm the date appears. Enter the date again, then replace the mileage with `149 000`. No discrepancy appears.
 
 ## Checking the latest inspection
 
