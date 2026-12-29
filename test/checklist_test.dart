@@ -171,6 +171,34 @@ void main() {
       expect(lines(Category.conflict), isNot(contains('Baisse')));
     },
   );
+  test('Une baisse reste signalée malgré un jour de lectures différentes', () {
+    record(2019, 150000);
+    record(2021, 160000);
+    record(2021, 165000);
+    record(2023, 90000);
+    final reasons = lines(Category.conflict);
+    expect(reasons, contains('Baisse de compteur · −60 000 km'));
+    expect(reasons, contains('/2019 · PV consulté · 150 000 km'));
+    expect(reasons, contains('/2023 · PV consulté · 90 000 km'));
+    expect(reasons, contains('Lectures différentes le même jour'));
+    expect(reasons, contains('Pouvez-vous vérifier ces deux lectures'));
+    expect(reasons.toLowerCase(), isNot(contains('fraude')));
+  });
+  test('Une annonce sous un relevé antérieur demande une vérification', () {
+    record(2025, 148321);
+    file
+      ..mileage = '90 000'
+      ..declarationDate = '01/06/2026';
+    final reasons = lines(Category.conflict);
+    expect(reasons, contains('Kilométrage annoncé inférieur'));
+    expect(reasons, contains('09/03/2025 · PV consulté · 148 321 km'));
+    expect(reasons, contains('01/06/2026 · Annonce · 90 000 km'));
+    expect(reasons, contains('Pouvez-vous vérifier ces deux valeurs'));
+    expect(reasons.toLowerCase(), isNot(contains('fraude')));
+    expect(lines(Category.request), contains('justificatif du kilométrage'));
+    file.mileage = '149 000';
+    expect(lines(Category.conflict), isEmpty);
+  });
   testWidgets('320 px · passer des faits aux écarts et à la question', (
     tester,
   ) async {

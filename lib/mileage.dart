@@ -39,8 +39,13 @@ class MileageReport {
   final conflicts = <List<Observation>>[];
   final replacements = <Observation>[];
 
+  /// A stated mileage below an earlier reliable reading. Kept apart from
+  /// [changes], because a statement never enters the calculation.
+  MileageChange? announcedBelow;
+
   MileageReport(Timeline data) {
     final previous = <ReadingUnit, Observation>{};
+    final reliable = <Observation>[];
     for (final item in data.events) {
       if (item.replacement) {
         replacements.add(item);
@@ -64,8 +69,9 @@ class MileageReport {
         final unit = group.key;
         final items = group.value;
         if (items.map((v) => v.reading).toSet().length > 1) {
+          // No value of the day can be trusted: keep the last reliable reading
+          // as the reference, so that a later drop is not hidden.
           conflicts.add(items);
-          previous.remove(unit);
           continue;
         }
         final next = items.first;
@@ -79,8 +85,31 @@ class MileageReport {
           changes.add(MileageChange(last, next));
         }
         previous[unit] = next;
+        reliable.add(next);
       }
     }
+    for (final item in data.events) {
+      if (item.announced) announcedBelow = _below(item, reliable);
+    }
+  }
+
+  // The highest earlier reading shows the widest gap to clarify. Without a
+  // full date, nothing proves that the statement came after the reading.
+  MileageChange? _below(Observation stated, List<Observation> reliable) {
+    final day = stated.day;
+    final value = stated.reading;
+    if (day == null || value == null) return null;
+    Observation? highest;
+    for (final item in reliable) {
+      if (item.unit != stated.unit ||
+          !item.day!.isBefore(day) ||
+          item.reading! <= value ||
+          _crossesReplacement(item.day!, day)) {
+        continue;
+      }
+      if (highest == null || item.reading! >= highest.reading!) highest = item;
+    }
+    return highest == null ? null : MileageChange(highest, stated);
   }
 
   // Une période imprécise bloque les intervalles qui la croisent.
