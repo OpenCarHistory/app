@@ -14,7 +14,7 @@ The initial version is a Flutter Web comparison tool. It searches two separate A
 |---|---|---|
 | I only have the listing | Search for a model, keep several candidates and prepare questions | The year of first registration is not enough to choose a version |
 | The seller knows the CNIT | Search for the code and compare the variants | A single value can lead to several rows |
-| I only have the licence plate | Explain which fields and supporting documents to ask for | The site does not reconstruct the registration certificate from the plate |
+| I only have the licence plate | Show its format, then explain which fields and supporting documents to ask for | The site does not reconstruct the registration certificate from the plate |
 | The seller shares a report | Record the useful facts with their date and origin | Sharing remains voluntary and coverage may be partial |
 | I am unsure whether to travel | See the missing documents and the discrepancies to clarify | The buyer keeps the final decision |
 

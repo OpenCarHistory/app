@@ -168,13 +168,33 @@ Integrated by #4 with the [converter](../tools/catalog.py), which freezes its ad
 - **Error in the dictionary** · The descriptions of `conso_exurb` and `conso_mixte` are swapped. In the data, `conso_mixte` lies between the urban and extra-urban values in 54,959 of the 55,001 complete rows. Trust the column names.
 - **Values** · Decimals carry rounding noise, such as `11,30000019` for 11.3. Combined consumption and CO₂ are missing on the same 34 electric rows. Makes are not spelled as in 2015 (`ALFA-ROMEO`, `ALFA ROMEO`). A few accented characters are damaged in the source, and `date_maj` is empty on 51,797 rows.
 
+## Dates of the plate series
+
+Checked on 29 December 2026 for #106. **No table is used.** The app shows the format of a plate, not the period of its series.
+
+| Candidate | What was found | Verdict |
+|---|---|---|
+| [Francoplaque](https://francoplaque.fr/site_html/f_new3.html), [Transbus](https://www.transbus.org/dossiers/date-immatriculation.html), [Car Verif](https://carverif.fr/pages/quelle-immatriculation-quelle-date) | Private compilations, some to the day. No licence found | Do not copy. Without a licence, reuse is not allowed by default, and a compilation can be protected even when each date is a fact |
+| [French Wikipedia](https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise) | Cites Francoplaque for the dates | Rights unclear: the encyclopaedia's own licence does not settle those of its source |
+| data.gouv.fr | No dataset of series dates found. [One dataset](https://www.data.gouv.fr/datasets/plaques-dimmatriculation-francaises) describes plate types, without dates of series | Nothing to import |
+| [SDES registrations](https://www.data.gouv.fr/datasets/immatriculations-de-vehicules-routiers) | Totals, Licence Ouverte | They count registrations, not plate numbers. A series date worked out from them would be a guess |
+
+These private sites and Wikipedia are blocked by the network settings, so they were read **through search results only**. Their legal notices still have to be opened. To go further, get a written permission or find a table under an open licence, then record its version, licence and update method here. Published tables differ by several weeks, so show a period and never a day, and answer "unknown" after the last series.
+
+**Source of the formats.** Annex VII of the [order of 9 February 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020237165/), "Composition des numéros d'immatriculation", version in force since 29 June 2015 (LEGIARTI000030801732), and the order of 23 March 2009, which sets the start at 15 April 2009. Read in [LEGI](https://www.data.gouv.fr/datasets/legi-codes-lois-et-reglements-consolides), full archive of 8 November 2026, without the later updates, under the Licence Ouverte.
+
+- **Scope** — two letters, three digits and two letters for a permanent number, the same shape starting with WW for a provisional one. Article 8 of the same order lists the reasons for a WW number, including imports being processed. Field B of the certificate comes from annex III.
+- **Former format** — the note under [article R322-2 of the Code de la route](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032401205) quotes the order of 23 March 2009: cars already registered kept the former rules until 14 October 2009. The date a given plate changed is not known.
+- **Limits** — the shape of the former plates and the absence of I, O and U were not found in these texts. Both come from common knowledge already used by the search.
+- **Update** — nothing is imported or downloaded by the app. Read annex VII again before changing the formats.
+
 ## Which evidence should you ask for?
 
 "Missing" refers to the eleven columns of March 2015. Any other source still has to be qualified before being presented as open. A statement from the seller and a document you have seen are two distinct origins.
 
 | Information | Local catalogue or calculation | To ask the seller | Limit, restricted access or unknown |
 |---|---|---|---|
-| Licence plate | Missing | Useful technical fields from the certificate | No SIV lookup by plate |
+| Licence plate | Missing. [Format only](#dates-of-the-plate-series), read on the device | Useful technical fields from the certificate | No SIV lookup by plate. The series is not dated |
 | VIN | Missing | Visual check on site that it matches | No transmission or storage in the app |
 | CNIT | Type code | Field D.2.1 if filled in | Several rows possible |
 | Variant | TVV, make, name | Type, variant and version on the certificate | Trim level and options to be confirmed |
