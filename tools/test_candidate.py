@@ -4,10 +4,11 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 from zipfile import ZipFile
 
 from candidate import archive, save
+from catalog import EDITIONS
 from notices import MARKER
 from offline import PUBLIC, generate
 
@@ -24,7 +25,7 @@ class CandidateTests(unittest.TestCase):
         (self.root / "index.html").write_bytes(b'<base href="/app/">')
         (self.root / "assets/NOTICES").write_text(MARKER, encoding="utf-8")
         generate(self.root)
-        # The real catalogue is not loaded for unit tests.
+        # The real catalogues are not loaded for unit tests.
         data = patch("candidate.check_snapshot")
         self.check = data.start()
         self.addCleanup(data.stop)
@@ -38,7 +39,7 @@ class CandidateTests(unittest.TestCase):
     def test_content(self):
         (self.root / "brouillon.txt").write_bytes(b"hors perimetre")
         result = self.build()
-        self.check.assert_called_once_with(b"fictif")
+        self.assertEqual(self.check.mock_calls, [call(e, b"fictif") for e in EDITIONS])
         self.recalls.assert_called_once_with(b"fictif")
         with ZipFile(BytesIO(result)) as bundle:
             self.assertEqual(bundle.namelist(),

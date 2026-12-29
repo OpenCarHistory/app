@@ -4,6 +4,7 @@ import json
 import mimetypes
 import os
 import platform
+import re
 import shutil
 import statistics
 import threading
@@ -61,15 +62,20 @@ def measure(page, url):
     page.locator("flt-semantics-placeholder").evaluate("el => el.click()")
     page.get_by_text("Comparer deux versions", exact=True).wait_for()
     page.get_by_role("checkbox", name="Mégane dCi", exact=True).click()
-    page.get_by_text("20 résultat(s)", exact=False).wait_for()
-    return page.evaluate("""() => ({
+    # March 2015 alone gives 20 results, both editions give 40.
+    # Flutter exposes the counter as the name of a group.
+    page.get_by_label(re.compile(r"^[24]0 résultat\(s\)")).first.wait_for()
+    result = page.evaluate("Math.round(performance.now())")
+    page.get_by_label(re.compile(r"^40 résultat\(s\)")).first.wait_for()
+    return page.evaluate("""result => ({
         frame_ms: Math.round(window.firstFrame),
-        result_ms: Math.round(performance.now()),
+        result_ms: result,
+        all_editions_ms: Math.round(performance.now()),
         transfers: performance.getEntriesByType('resource').concat(
           performance.getEntriesByType('navigation')).filter(r =>
             r.name.startsWith(location.origin + '/app/') && r.transferSize > 0
           ).length
-    })""")
+    })""", result)
 
 
 def run(url):
@@ -104,7 +110,7 @@ def run(url):
         browser.close()
     for mode in ("cold", "warm"):
         print(mode, {key: statistics.median(r[mode][key] for r in results)
-                     for key in ("frame_ms", "result_ms", "transfers")})
+                     for key in ("frame_ms", "result_ms", "all_editions_ms", "transfers")})
     print(json.dumps(SIZES, indent=2, sort_keys=True))
     print("Raw total, gzip", [sum(values) for values in zip(*SIZES.values())])
 

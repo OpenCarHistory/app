@@ -4,7 +4,7 @@ On the reference build `57a71cd` of 24 December 2026, the first search for "Még
 
 ## What is measured
 
-Both durations start at the beginning of navigation. The first stops at the Flutter event `flutter-first-frame`, which may still show the loading state. The second includes the display of the catalogue, an automated click on the "Mégane dCi" suggestion and the appearance of the 20-result counter in the accessibility tree. It includes Playwright's waiting time. **This is not the isolated computation time of the filter.**
+Both durations start at the beginning of navigation. The first stops at the Flutter event `flutter-first-frame`, which may still show the loading state. The second includes the display of the catalogue, an automated click on the "Mégane dCi" suggestion and the appearance of the result counter in the accessibility tree, 20 results with March 2015 alone and 40 with both editions. It includes Playwright's waiting time. **This is not the isolated computation time of the filter.**
 
 | Pair | First render, cold (ms) | Result, cold (ms) | First render, warm (ms) | Result, warm (ms) |
 |---|---:|---:|---:|---:|
@@ -34,7 +34,37 @@ Content bytes, without HTTP headers. One entry per requested path, gzip level 6 
 | assets/assets/ademe.json | 2,754,744 | 271,737 |
 | **Total** | **11,097,355** | **3,241,973** |
 
-The recall notices (`assets/recalls.json`, 418,796 bytes raw, about 70,400 with gzip) are not in this table. They are requested only when "Vérifier les rappels" (check recalls) opens, and by the offline copy.
+## With the March 2014 edition
+
+Measured on 27 December 2026 for [#4](https://github.com/OpenCarHistory/app/issues/4), on the same machine and with the same settings, before and after adding the 55,044 rows of March 2014. Medians of five pairs with headless Chromium 159.0.8154.112, on four processors, so the times do not compare with the table above.
+
+| Median | One edition | Two editions | Difference |
+|---|---:|---:|---:|
+| First render, cold (ms) | 7,401 | 7,377 | −0.3% |
+| First result, cold (ms) | 8,293 | 8,283 | −0.1% |
+| Results from both editions, cold (ms) | — | 9,789 | — |
+| First render, warm (ms) | 589 | 600 | +1.9% |
+| First result, warm (ms) | 1,293 | 1,566 | +21.1% |
+| Initial size, gzip (bytes) | 3,368,120 | 3,930,468 | +16.7% |
+
+- **Deferred loading** — March 2015 is shown first, then March 2014 is read. On a slow connection the first result does not wait for the second file. The screen says when an edition is still loading.
+- **First result, warm** — just above the 20% threshold, by 273 ms. Both files are then local, so the first search covers 3.6 times as many rows. It was 1,828 ms (+41%) before text normalisation was rewritten as a single pass. Individual values, one edition: 1,293, 1,219, 1,322, 1,304 and 1,216 ms. Two editions: 1,494, 1,605, 1,441, 1,566 and 1,568 ms.
+- **Size** — `ademe-2014-03.json` adds 6,894,471 bytes, 561,383 with gzip. The total is 1.0% above the threshold of 3,890,368 bytes set from the December 2026 reference. The version with one edition was already 3.9% above that reference. The offline copy grows from about 20 to 27 MB.
+
+## With the recall notices
+
+Measured on 29 December 2026 for [#21](https://github.com/OpenCarHistory/app/issues/21), before and after adding `assets/recalls.json`, one after the other on the same machine and with the same settings as the two editions above. Medians of five pairs.
+
+| Median | Without the notices | With the notices | Difference |
+|---|---:|---:|---:|
+| First render, cold (ms) | 7,321 | 7,305 | −0.2% |
+| First result, cold (ms) | 8,188 | 8,122 | −0.8% |
+| Results from both editions, cold (ms) | 9,700 | 9,412 | −3.0% |
+| First render, warm (ms) | 501 | 504 | +0.6% |
+| First result, warm (ms) | 1,319 | 1,316 | −0.2% |
+| Initial size, gzip (bytes) | 3,935,945 | 3,937,590 | +0.04% |
+
+The notices, 418,796 bytes raw and about 70,400 with gzip, are requested only when "Vérifier les rappels" (check recalls) opens. Only the code that reads them adds to the initial size, which is 1.2% above the threshold of 3,890,368 bytes. It was already 1.2% above without them. The offline copy grows from 27.3 to 27.7 MB.
 
 ## Reproducing without telemetry
 

@@ -35,7 +35,7 @@ async function availability() {
   for (const url of resources.keys()) {
     if (keys.has(url)) continue;
     const path = url.slice(scope.length);
-    if (path === "assets/assets/ademe.json") missing.add("catalogue ADEME");
+    if (path.startsWith("assets/assets/ademe")) missing.add("catalogue ADEME");
     else if (path.startsWith("canvaskit/")) missing.add("moteur graphique");
     else if (path.startsWith("assets/fonts/")) missing.add("polices");
     else if (path === "assets/assets/recalls.json") missing.add("avis RappelConso");
