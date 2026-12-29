@@ -79,7 +79,7 @@ The form opens from the guide, or from the message shown when a plate is typed (
 | D.1 | One make holds all the words of the other, so `MERCEDES` agrees with `MERCEDES BENZ` |
 | D.2 | The catalogue code contains what was typed, separators aside |
 | D.2.1 | Same rule as the CNIT search. Alone, it lists the same rows in the same order |
-| D.3 | Every word is in the commercial name. If only some are, as in `MEGANE III`, it agrees in part ("Correspond en partie") |
+| D.3 | Every word is in the commercial name. If only some are, as in `MEGANE III`, it agrees in part ("Correspond en partie"). `CLASSE A` and `SERIE 3` are understood as in the search |
 | P.2 | The two values are less than 1 kW apart, because one document may round `172,5` |
 | P.3 | The fuels are the same once translated ([codes](#fuel-codes-p3)). One fuel out of two agrees in part |
 
@@ -91,7 +91,7 @@ The form opens from the guide, or from the message shown when a plate is typed (
 
 The app never ticks a record. Even with a single one left, the status stays "Version à confirmer". Ticking one here is the same selection as in the catalogue.
 
-**Limits.** These rules are the project's own reading, tested on catalogue rows and fictional values, not on real certificates. A Mercedes or BMW whose D.3 gives a usual name such as `CLASSE A` differs from the catalogue's `A 160`. The power on a hybrid's certificate may cover a single engine.
+**Limits.** These rules are the project's own reading, tested on catalogue rows and fictional values, not on real certificates. The power on a hybrid's certificate may cover a single engine.
 
 ### Fuel codes (P.3)
 

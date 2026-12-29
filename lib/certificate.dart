@@ -151,15 +151,20 @@ class CertificateQuery {
   }
 
   static Fit Function(Car) _name(String value) {
-    final typed = _words(value);
+    // "CLASSE A" is one term with a space: no catalogue name spells it out.
+    final terms = searchTerms(value);
+    final families = [...terms.where((term) => term.contains(' '))];
+    final typed = _words(terms.where((term) => !term.contains(' ')).join(' '));
     final compact = _compact(value);
     return (car) {
+      if (families.isNotEmpty && car.rank(families) == null) return Fit.differs;
       final name = _words(car.name);
       final own = typed.difference(_words(car.make));
       if (name.containsAll(own) || _hasRun(car.name, compact)) {
         return Fit.agrees;
       }
-      return own.any((word) => word.length > 1 && name.contains(word))
+      return families.isNotEmpty ||
+              own.any((word) => word.length > 1 && name.contains(word))
           ? Fit.partly
           : Fit.differs;
     };

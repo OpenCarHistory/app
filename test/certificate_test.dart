@@ -103,8 +103,23 @@ void main() {
     expect(fit(name, '320 D', {1: '320d Berline'}), Fit.agrees);
     expect(fit(name, 'MEG'), Fit.differs);
     // A lone digit is too little to say that two names are related.
-    expect(fit(name, 'SERIE 3', {1: 'ActiveHybrid 3'}), Fit.differs);
+    expect(fit(name, 'PANDA 3', {1: 'MAZDA 3'}), Fit.differs);
     expect(fit(name, 'MINI', {0: 'MINI', 1: 'COOPER D'}), Fit.agrees);
+  });
+
+  test('D.3 understands the usual names of Mercedes and BMW models', () {
+    const mercedes = {0: 'MERCEDES BENZ', 1: 'A 160 CDI BVM6'};
+    const bmw = {0: 'BMW', 1: '320d Touring'};
+    expect(fit(name, 'CLASSE A', mercedes), Fit.agrees);
+    expect(fit(name, 'MERCEDES CLASSE A 160', mercedes), Fit.agrees);
+    expect(fit(name, 'CLASSE A EDITION', mercedes), Fit.partly);
+    expect(fit(name, 'CLASSE C', mercedes), Fit.differs);
+    expect(fit(name, 'CLASSE C 160', mercedes), Fit.differs);
+    expect(fit(name, 'Série 3', bmw), Fit.agrees);
+    expect(fit(name, 'SERIE 3 TOURING', bmw), Fit.agrees);
+    expect(fit(name, 'SERIE 5', bmw), Fit.differs);
+    expect(fit(name, 'SERIE 3', {0: 'BMW', 1: 'X3 xDrive20d'}), Fit.differs);
+    expect(fit(name, 'CLASSE A', {0: 'AUDI', 1: 'A 160'}), Fit.differs);
   });
 
   test('P.2 allows for a rounded value, never for a missing one', () {
