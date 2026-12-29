@@ -37,7 +37,7 @@ Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datase
 
 No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Requests to access the site go through its host. No API key or AI service is needed.
 
-See the [register of sources and remaining checks](docs/SOURCES.md).
+See the [register of sources and remaining checks](docs/SOURCES.md) and the [comparison of recent catalogues](docs/CATALOGUES_RECENTS.md).
 
 ## Development
 
