@@ -57,6 +57,14 @@ class TemplateTests(unittest.TestCase):
         for text in ("## Linked issue", "## Checks run", "bash tools/check.sh", "## Failures"):
             self.assertIn(text, template)
 
+    def test_contributors_accept_the_project_licence(self):
+        self.assertIn("GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3", read("LICENSE"))
+        self.assertIn("## Licence of your contribution", read("CONTRIBUTING.md"))
+        self.assertIn("CONTRIBUTING.md#licence-of-your-contribution", read("README.md"))
+        template = ".github/pull_request_template.md"
+        for path in ("README.md", "CONTRIBUTING.md", template):
+            self.assertIn("`AGPL-3.0-only`", read(path), path)
+
     def test_private_reporting_matches_the_privacy_page(self):
         for path in ("SECURITY.md", "docs/CONFIDENTIALITE.md"):
             text = read(path)

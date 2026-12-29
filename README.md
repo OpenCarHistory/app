@@ -79,4 +79,6 @@ In the app, "Licence et code source" (licence and source code), at the bottom of
 
 Copyright (C) 2026 OpenCarHistory contributors. Anyone may use, change and redistribute the code under the AGPL, including commercially. Anyone who distributes it, modified or not, or lets people use a modified version over a network, must give them access to its source code under the same licence. The software comes without any warranty.
 
-By submitting a contribution, you agree to license it under `AGPL-3.0-only`. Only submit work that you have the right to license this way.
+These licences also apply to the versions published in this repository before the `LICENSE` file was added on 27 December 2026.
+
+By submitting a contribution, you agree to license it under `AGPL-3.0-only`. Only submit work that you have the right to license this way. You keep your copyright. See [the licence of your contribution](CONTRIBUTING.md#licence-of-your-contribution).
