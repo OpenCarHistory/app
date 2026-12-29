@@ -5,6 +5,7 @@ import 'package:opencarhistory/recalls.dart';
 import 'package:opencarhistory/filters.dart';
 import 'package:opencarhistory/registration_guide.dart';
 
+import 'certificate_ui.dart';
 import 'offline.dart';
 import 'licences.dart';
 import 'purchase.dart';
@@ -138,14 +139,112 @@ class _CatalogState extends State<Catalog> {
     super.dispose();
   }
 
-  void compare() {
+  void openFiles() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          PurchasePage(session: purchases, candidates: selected.toList()),
+    ),
+  );
+
+  void openCertificate() {
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CertificatePage(
+          CertificateHost(
+            cars: () => cars!,
+            gap: () => gap,
+            openFiles: openFiles,
+            tile: (car, notes, refresh) =>
+                versionTile(car, notes: notes, refresh: refresh),
+            // The form is already open below: its guide does not offer it.
+            selection: (refresh) => selected.isEmpty
+                ? null
+                : selectionBar(() => compare(form: false), refresh: refresh),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Both pages that list versions share this tile and the same selection.
+  Widget versionTile(Car c, {String? notes, VoidCallback? refresh}) {
+    final active = selected.contains(c);
+    return Card(
+      elevation: 0,
+      color: active ? mint : Colors.white,
+      child: CheckboxListTile(
+        value: active,
+        activeColor: teal,
+        title: Text(
+          '${c.make} ${c.name}',
+          style: const TextStyle(color: ink, fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(
+          [
+            '${display(c.fuel)} · ${display(c.hp?.round(), "ch")} · ${display(c.weight, "kg")}\n${c.cnit} · ${display(c.gearbox)}\n${c.edition.label}',
+            ?notes,
+          ].join('\n'),
+        ),
+        onChanged: !active && selected.length == 2
+            ? null
+            : (_) {
+                setState(() {
+                  if (active) {
+                    selected.remove(c);
+                  } else {
+                    selected.add(c);
+                  }
+                });
+                refresh?.call();
+              },
+      ),
+    );
+  }
+
+  Widget selectionBar(VoidCallback onCompare, {VoidCallback? refresh}) =>
+      Container(
+        color: Colors.white,
+        padding: const EdgeInsets.all(12),
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            TextButton(
+              onPressed: () {
+                setState(selected.clear);
+                refresh?.call();
+              },
+              child: const Text('Vider'),
+            ),
+            FilledButton(
+              onPressed: onCompare,
+              style: FilledButton.styleFrom(backgroundColor: teal),
+              child: Text(
+                selected.length == 1 ? 'Voir la fiche' : 'Comparer les 2',
+              ),
+            ),
+          ],
+        ),
+      );
+
+  void compare({bool form = true}) {
     final cars = selected.toList();
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (context) => TechnicalSheet(cars),
+      builder: (context) => TechnicalSheet(
+        cars,
+        openForm: form
+            ? () {
+                Navigator.pop(context);
+                openCertificate();
+              }
+            : null,
+      ),
     );
   }
 
@@ -175,14 +274,7 @@ class _CatalogState extends State<Catalog> {
         children: [
           Expanded(
             child: TextButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => PurchasePage(
-                    session: purchases,
-                    candidates: selected.toList(),
-                  ),
-                ),
-              ),
+              onPressed: openFiles,
               icon: const Icon(Icons.folder_open_outlined),
               label: const Text('Mes dossiers'),
             ),
@@ -416,9 +508,21 @@ class _CatalogState extends State<Catalog> {
                               'Sur la carte grise, demande le code de la case D.2.1. Si tu ne le connais pas, repasse à la recherche par modèle.',
                             ),
                           const SizedBox(height: 12),
-                          const Align(
+                          if (plateTyped) ...[
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: FilledButton(
+                                onPressed: openCertificate,
+                                child: const Text('Remplir les cases'),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                          ],
+                          Align(
                             alignment: Alignment.centerLeft,
-                            child: RegistrationGuideButton(),
+                            child: RegistrationGuideButton(
+                              openForm: openCertificate,
+                            ),
                           ),
                           if (!plateTyped &&
                               (query.text.isNotEmpty || !filters.empty))
@@ -481,64 +585,13 @@ class _CatalogState extends State<Catalog> {
                                 ],
                               ),
                             );
-                          final c = results[index - 1];
-                          final active = selected.contains(c);
-                          return Card(
-                            elevation: 0,
-                            color: active ? mint : Colors.white,
-                            child: CheckboxListTile(
-                              value: active,
-                              activeColor: teal,
-                              title: Text(
-                                '${c.make} ${c.name}',
-                                style: const TextStyle(
-                                  color: ink,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              subtitle: Text(
-                                '${display(c.fuel)} · ${display(c.hp?.round(), "ch")} · ${display(c.weight, "kg")}\n${c.cnit} · ${display(c.gearbox)}\n${c.edition.label}',
-                              ),
-                              onChanged: !active && selected.length == 2
-                                  ? null
-                                  : (_) => setState(() {
-                                      if (active) {
-                                        selected.remove(c);
-                                      } else {
-                                        selected.add(c);
-                                      }
-                                    }),
-                            ),
-                          );
+                          return versionTile(results[index - 1]);
                         },
                       ),
               ),
               if (selected.isNotEmpty &&
                   MediaQuery.viewInsetsOf(context).bottom == 0)
-                Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.all(12),
-                  width: double.infinity,
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      TextButton(
-                        onPressed: () => setState(selected.clear),
-                        child: const Text('Vider'),
-                      ),
-                      FilledButton(
-                        onPressed: compare,
-                        style: FilledButton.styleFrom(backgroundColor: teal),
-                        child: Text(
-                          selected.length == 1
-                              ? 'Voir la fiche'
-                              : 'Comparer les 2',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                selectionBar(compare),
             ],
           ),
         ),
@@ -548,8 +601,11 @@ class _CatalogState extends State<Catalog> {
 }
 
 class TechnicalSheet extends StatefulWidget {
-  const TechnicalSheet(this.cars, {super.key});
+  const TechnicalSheet(this.cars, {super.key, this.openForm});
   final List<Car> cars;
+
+  /// Opens the form for the certificate fields, null where there is none.
+  final VoidCallback? openForm;
   @override
   State<TechnicalSheet> createState() => _TechnicalSheetState();
 }
@@ -578,7 +634,7 @@ class _TechnicalSheetState extends State<TechnicalSheet> {
             'Deux éditions du catalogue. Un écart peut venir de la mise à jour des données. L’édition ne date pas la voiture.',
           ),
         const SizedBox(height: 8),
-        const RegistrationGuideButton(),
+        RegistrationGuideButton(openForm: widget.openForm),
         const SizedBox(height: 8),
         if (cars.length == 2) ...[
           OutlinedButton.icon(

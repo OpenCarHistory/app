@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opencarhistory/car.dart';
+import 'package:opencarhistory/certificate.dart';
 import 'package:opencarhistory/main.dart';
 import 'package:opencarhistory/registration_guide.dart';
 
@@ -90,7 +91,7 @@ void main() {
         ),
         findsNothing,
       );
-      expect(registrationFields.map((field) => field.code), [
+      expect(CertificateField.values.map((field) => field.code), [
         'D.1',
         'D.2',
         'D.2.1',
@@ -98,7 +99,7 @@ void main() {
         'P.2',
         'P.3',
       ]);
-      for (final field in registrationFields) {
+      for (final field in CertificateField.values) {
         final legend = find.text('${field.code} · ${field.label}');
         await tester.ensureVisible(legend);
         await tester.pumpAndSettle();
