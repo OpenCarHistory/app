@@ -171,6 +171,19 @@ void main() {
       expect(lines(Category.conflict), isNot(contains('Baisse')));
     },
   );
+  test('Une baisse reste signalée malgré un jour de lectures différentes', () {
+    record(2019, 150000);
+    record(2021, 160000);
+    record(2021, 165000);
+    record(2023, 90000);
+    final reasons = lines(Category.conflict);
+    expect(reasons, contains('Baisse de compteur · −60 000 km'));
+    expect(reasons, contains('/2019 · PV consulté · 150 000 km'));
+    expect(reasons, contains('/2023 · PV consulté · 90 000 km'));
+    expect(reasons, contains('Lectures différentes le même jour'));
+    expect(reasons, contains('Pouvez-vous vérifier ces deux lectures'));
+    expect(reasons.toLowerCase(), isNot(contains('fraude')));
+  });
   testWidgets('320 px · passer des faits aux écarts et à la question', (
     tester,
   ) async {
