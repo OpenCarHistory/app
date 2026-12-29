@@ -49,6 +49,8 @@ class _CatalogState extends State<Catalog> {
   final query = TextEditingController();
   List<Car>? cars;
   List<Car> results = [];
+  bool plateTyped = false;
+  bool identifierSuspected = false;
   final selected = <Car>[];
   late final waiting = [...widget.editions];
   final unavailable = <CatalogEdition>[];
@@ -120,7 +122,13 @@ class _CatalogState extends State<Catalog> {
 
   void search(String value) {
     setState(() {
-      results = candidates(cars ?? [], value, mode, filters);
+      final all = cars ?? <Car>[];
+      results = candidates(all, value, mode, filters);
+      plateTyped = isPlate(value);
+      // Without the filters, so that hiding a car does not raise the suspicion.
+      identifierSuspected =
+          mayBeOlderPlateOrVin(value) &&
+          candidates(all, value, mode, const Filters()).isEmpty;
     });
   }
 
@@ -360,18 +368,50 @@ class _CatalogState extends State<Catalog> {
                     ? ListView(
                         padding: const EdgeInsets.all(22),
                         children: [
-                          Text(
-                            query.text.isEmpty && filters.empty
-                                ? 'Comparer deux versions'
-                                : 'Aucune version trouvée',
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'Recherche locale dans ${number(codes)} CNIT. Cette archive couvre les types référencés en mars 2015 et en mars 2014. Elle ne contient ni plaques ni historiques individuels.',
-                          ),
+                          if (plateTyped)
+                            MergeSemantics(
+                              child: Semantics(
+                                liveRegion: true,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Recherche par plaque impossible',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineSmall,
+                                    ),
+                                    const SizedBox(height: 10),
+                                    const Text(
+                                      'L’application ne peut pas retrouver une voiture à partir de sa plaque. Cherche plutôt la marque et le modèle, ou le code D.2.1 de la carte grise.',
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          else ...[
+                            Text(
+                              query.text.isEmpty && filters.empty
+                                  ? 'Comparer deux versions'
+                                  : 'Aucune version trouvée',
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            const SizedBox(height: 10),
+                            if (identifierSuspected) ...[
+                              Semantics(
+                                liveRegion: true,
+                                child: const Text(
+                                  'Si tu as saisi une ancienne plaque ou un VIN, l’application ne peut pas s’en servir pour retrouver une voiture.',
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                            ],
+                            Text(
+                              'Recherche locale dans ${number(codes)} CNIT. Cette archive couvre les types référencés en mars 2015 et en mars 2014. Elle ne contient ni plaques ni historiques individuels.',
+                            ),
+                          ],
                           if (gap case final text?) Text(text),
-                          if (mode == SearchMode.cnit)
+                          if (mode == SearchMode.cnit && !plateTyped)
                             const Text(
                               'Sur la carte grise, demande le code de la case D.2.1. Si tu ne le connais pas, repasse à la recherche par modèle.',
                             ),
@@ -380,7 +420,8 @@ class _CatalogState extends State<Catalog> {
                             alignment: Alignment.centerLeft,
                             child: RegistrationGuideButton(),
                           ),
-                          if (query.text.isNotEmpty || !filters.empty)
+                          if (!plateTyped &&
+                              (query.text.isNotEmpty || !filters.empty))
                             const Text(
                               '0 candidat · essaie une autre recherche ou retire les filtres.',
                             ),
