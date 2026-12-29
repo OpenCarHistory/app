@@ -2,17 +2,42 @@ import 'dart:convert';
 
 import 'public_page.dart';
 
-String normalize(String text) => text
-    .toLowerCase()
-    .replaceAll(RegExp('[éèêë]'), 'e')
-    .replaceAll(RegExp('[àâä]'), 'a')
-    .replaceAll(RegExp('[îïìí]'), 'i')
-    .replaceAll(RegExp('[ôöòó]'), 'o')
-    .replaceAll(RegExp('[ûüùú]'), 'u')
-    .replaceAll('ç', 'c')
-    .replaceAll('œ', 'oe')
-    .replaceAll(RegExp('[^a-z0-9]+'), ' ')
-    .trim();
+const _folded = {
+  'éèêë': 'e',
+  'àâä': 'a',
+  'îïìí': 'i',
+  'ôöòó': 'o',
+  'ûüùú': 'u',
+  'ç': 'c',
+  'œ': 'oe',
+};
+final _letters = {
+  for (final MapEntry(:key, :value) in _folded.entries)
+    for (final unit in key.codeUnits) unit: value,
+};
+
+/// Un seul passage, car la première recherche prépare chaque fiche chargée.
+String normalize(String text) {
+  final result = StringBuffer();
+  var gap = false;
+  for (final unit in text.toLowerCase().codeUnits) {
+    final plain =
+        (unit >= 0x61 && unit <= 0x7a) || (unit >= 0x30 && unit <= 0x39);
+    final folded = plain ? null : _letters[unit];
+    if (!plain && folded == null) {
+      gap = true;
+      continue;
+    }
+    if (gap && result.isNotEmpty) result.write(' ');
+    gap = false;
+    if (plain) {
+      result.writeCharCode(unit);
+    } else {
+      result.write(folded);
+    }
+  }
+  return result.toString();
+}
 
 const march2015 = CatalogEdition(
   sourceId: 'ademe',
@@ -23,6 +48,20 @@ const march2015 = CatalogEdition(
   publicNotice: PublicPage.ademe,
   license: 'Licence Ouverte',
 );
+
+const march2014 = CatalogEdition(
+  sourceId: 'ademe',
+  editionId: '2014-03',
+  label: 'ADEME · Mars 2014',
+  asset: 'assets/ademe-2014-03.json',
+  schemaVersion: 1,
+  publicNotice: PublicPage.ademe,
+  license: 'Licence Ouverte',
+);
+
+/// Ordre de chargement et d’affichage, de la plus récente à la plus ancienne.
+const catalogEditions = [march2015, march2014];
+const catalogLabel = 'Catalogue ADEME · Mars 2015 et 2014';
 
 /// Le format historique n'a pas d'en-tête. Le descripteur fixe son contrat.
 class CatalogEdition {
