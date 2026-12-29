@@ -83,19 +83,23 @@ List<Car> candidates(
   final text = normalize(query);
   if (text.isEmpty && (filters.empty || query.trim().isNotEmpty)) return [];
   final code = text.replaceAll(' ', '');
-  final terms = text.split(' ');
-  final exact = <Car>[], other = <Car>[];
+  final terms = normalize(query, decimals: true).split(' ');
+  final exact = <Car>[];
+  final ranked = List.generate(terms.length + 2, (_) => <Car>[]);
   for (final car in cars) {
     if (!filters.accepts(car)) continue;
     if (car.code == code) {
       exact.add(car);
-    } else if (mode == SearchMode.cnit
-        ? car.code.contains(code)
-        : car.matches(terms)) {
-      other.add(car);
+      continue;
     }
+    final rank = mode == SearchMode.model
+        ? car.rank(terms)
+        : car.code.contains(code)
+        ? 0
+        : null;
+    if (rank != null) ranked[rank].add(car);
   }
-  return exact..addAll(other);
+  return [...exact, for (final cars in ranked) ...cars];
 }
 
 class FilterForm extends StatefulWidget {

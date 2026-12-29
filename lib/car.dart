@@ -17,15 +17,23 @@ final _letters = {
 };
 
 /// Un seul passage, car la première recherche prépare chaque fiche chargée.
-String normalize(String text) {
+///
+/// With [decimals], `1.6` and `1,6` both become `1.6` instead of `1 6`.
+String normalize(String text, {bool decimals = false}) {
   final result = StringBuffer();
+  final units = text.toLowerCase().codeUnits;
   var gap = false;
-  for (final unit in text.toLowerCase().codeUnits) {
+  for (var i = 0; i < units.length; i++) {
+    final unit = units[i];
     final plain =
         (unit >= 0x61 && unit <= 0x7a) || (unit >= 0x30 && unit <= 0x39);
     final folded = plain ? null : _letters[unit];
     if (!plain && folded == null) {
-      gap = true;
+      if (decimals && _isDecimalMark(units, i)) {
+        result.write('.');
+      } else {
+        gap = true;
+      }
       continue;
     }
     if (gap && result.isNotEmpty) result.write(' ');
@@ -37,6 +45,16 @@ String normalize(String text) {
     }
   }
   return result.toString();
+}
+
+/// One digit only before the mark, so that `208,1.6` stays two terms.
+bool _isDecimalMark(List<int> units, int i) {
+  bool digit(int at) =>
+      at >= 0 && at < units.length && units[at] >= 0x30 && units[at] <= 0x39;
+  return (units[i] == 0x2e || units[i] == 0x2c) &&
+      digit(i - 1) &&
+      !digit(i - 2) &&
+      digit(i + 1);
 }
 
 const march2015 = CatalogEdition(
@@ -165,8 +183,29 @@ class Car {
   }
 
   late final String code = normalize(cnit).replaceAll(' ', '');
-  late final String searchKey = normalize('$make $name $cnit $fuel $tvv');
-  bool matches(List<String> terms) => terms.every(searchKey.contains);
+  late final String _words = normalize('$make $name $fuel', decimals: true);
+  late final String _codes = normalize('$cnit $tvv', decimals: true);
+
+  /// How well this row answers [terms], lowest first, or null if it does not.
+  ///
+  /// 0: every term is in the make, name or fuel. 1: so is every term except an
+  /// engine size, and the name gives no size at all. From 2: one more for each
+  /// term found only in a code.
+  int? rank(List<String> terms) {
+    var inCodes = 0, sizes = 0;
+    for (final term in terms) {
+      if (_words.contains(term)) continue;
+      if (_codes.contains(term)) {
+        inCodes++;
+      } else if (term.contains('.') && !_words.contains('.')) {
+        sizes++;
+      } else {
+        return null;
+      }
+    }
+    if (sizes == 0) return inCodes == 0 ? 0 : inCodes + 1;
+    return inCodes == 0 && sizes < terms.length ? 1 : null;
+  }
 }
 
 /// Le schéma v1 n’identifie pas le cycle de mesure de la consommation et du CO₂.
