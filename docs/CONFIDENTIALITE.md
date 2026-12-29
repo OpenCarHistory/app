@@ -14,6 +14,14 @@ Search runs inside the page. To try the app, use a commercial name or a public t
 
 The page's memory may be restored when navigating back. Released objects may persist until garbage collection. The app guarantees neither physical erasure of memory nor removal of traces left by the keyboard, browser or extensions. On a shared device, close the private session and delete local copies after use.
 
+**Reload and exit.** While at least one file holds an entry or a choice, the app asks the browser to show its own confirmation before a reload, a close or an exit. The app checks this in memory at that moment and stores nothing. The browser receives no input and writes the question itself. Without data, or after erasure, nothing is asked. A form that has not been saved yet and the draft message to the seller do not count. This is a warning, not a backup:
+
+- **iPhone and iPad.** Safari does not support this confirmation ([WebKit bug 219102](https://webkit.org/b/219102), still marked as unsupported in MDN's browser compatibility data 8.1.14 of December 2026). Reloading or leaving erases the files without a question.
+- **Android.** Chrome, Firefox and Samsung Internet support it. Closing the browser from the list of recent apps, or the system stopping it to free memory, may skip it.
+- **Everywhere.** The browser asks only after a tap or a key press in the page. It may offer to stop asking. A crash or a power cut gives no warning.
+
+Only desktop Chromium has been tested. The behaviour on a real iPhone and a real Android phone remains to be checked.
+
 **Offline.** After loading, search needs no remote access. Never queue input to be sent when the network returns. Offline restart remains to be tested when the application cache is added. Allow only identified public resources in it. An update or outage must not export the file.
 
 **External services.** Open only a verified official destination, after an explicit action, with no personal parameter, referrer or access to the originating window. Announce the change of site. Do not import the report from a personal URL. Missing information does not prove the absence of an accident.
@@ -28,6 +36,12 @@ python3 tools/check_privacy.py
 ```
 
 [The script](../tools/check_privacy.py) reads the local build and intercepts the test context's resources. It refuses unexpected requests, uses a fictional marker and checks navigations, history, the console and storage. It replays the input and its erasure with the network simulated as unavailable, then checks the reset after a reload. Service workers are blocked to isolate this test. It validates neither the host's logs, nor a start without a network, nor future features. The additional test below remains necessary, particularly on a phone.
+
+[A second script](../tools/check_exit.py) uses a real local server and fictional values. It checks that Chromium asks before a reload, an exit and a close when a file holds data, that refusing keeps the input, and that nothing is asked with empty or erased files. Storage and requests stay under watch.
+
+```bash
+python3 -B tools/check_exit.py
+```
 
 ## Reproducible review checklist
 

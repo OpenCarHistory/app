@@ -23,7 +23,7 @@ The app is made for buying a used car in France, and its interface is in French.
 
 **HistoVec records.** In a file, copy only the entries visible on the report you viewed. Keep the date of the event and the date seen separate, without inventing a date. Each entry remains to be verified until its transcription is confirmed. A correction removes the confirmation. The number of owners must be stated explicitly. It is not inferred from changes of registered keeper. A partial report cannot rule out an accident.
 
-Switching files or returning to the catalogue keeps the input in memory. A full reload resets the files. The erase commands ask for confirmation and leave the public selections intact. Do not enter contact details or a sharing link. Use the VIN or licence plate only in the [optional local comparison](docs/IDENTIFIANTS.md).
+Switching files or returning to the catalogue keeps the input in memory. A full reload resets the files. The browser asks for confirmation first when a file holds data, except on iPhone and iPad ([details and limits](docs/CONFIDENTIALITE.md)). The erase commands ask for confirmation and leave the public selections intact. Do not enter contact details or a sharing link. Use the VIN or licence plate only in the [optional local comparison](docs/IDENTIFIANTS.md).
 
 ## Preparing a request to the seller
 

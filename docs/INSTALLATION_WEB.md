@@ -19,7 +19,7 @@ The app remains usable in the browser. No app store and no account. The icon ope
 
 After [preparing offline use](HORS_LIGNE.md), close every window before entering any data and launch the icon again without a network. Check a search, then open a record. If the device is short of space or an update is pending, repeat the check online. Official links need a connection and a confirmation before opening.
 
-Reloading or closing the app loses the files. Leaving a page does not guarantee that its memory is physically erased. Use the erase commands before leaving a shared device. Uninstalling does not delete PDFs already saved.
+Reloading or closing the app loses the files. The browser asks for confirmation first when a file holds data, except on iPhone and iPad ([details and limits](CONFIDENTIALITE.md)). Leaving a page does not guarantee that its memory is physically erased. Use the erase commands before leaving a shared device. Uninstalling does not delete PDFs already saved.
 
 ## Development checks
 

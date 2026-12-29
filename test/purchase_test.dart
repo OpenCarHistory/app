@@ -1,6 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opencarhistory/history.dart';
+import 'package:opencarhistory/identifiers.dart';
+import 'package:opencarhistory/inspection.dart';
+import 'package:opencarhistory/timeline.dart';
 import 'package:opencarhistory/purchase.dart';
+
+import 'car_test.dart' show readCar, sample;
 
 void main() {
   test('Nouvelle session sans reprise des déclarations', () {
@@ -13,6 +19,47 @@ void main() {
     expect(other.current.model, isEmpty);
     expect(other.current.mileage, isEmpty);
     expect(other.current.fromSeller, isFalse);
+  });
+
+  test('Data in either file is reported until it is erased', () {
+    final entries = <String, void Function(PurchaseFile)>{
+      'model': (file) => file.model = 'Fictive',
+      'mileage': (file) => file.mileage = '80000',
+      'invalid mileage': (file) => file.mileage = '12 34',
+      'date': (file) => file.declarationDate = '2024',
+      'origin': (file) => file.fromSeller = true,
+      'candidate': (file) => file.candidate = readCar(sample),
+      'comparison': (file) =>
+          file.matches[Identifier.values.first] = MatchResult.values.first,
+      'history': (file) => file.history.add(
+        const HistoryFact(kind: HistoryKind.transfer, confirmed: false),
+      ),
+      'service': (file) => file.services.add(
+        ServiceRecord(
+          source: ServiceSource.values.first,
+          date: '',
+          confirmed: false,
+        ),
+      ),
+      'inspection': (file) => file.inspections.entries.add(
+        const Inspection(source: InspectionSource.declaration),
+      ),
+      'criterion': (file) => file.inspections.requireFavorable = true,
+    };
+    for (final MapEntry(key: name, value: enter) in entries.entries) {
+      for (final index in [0, 1]) {
+        final session = PurchaseSession()..active = index;
+        expect(session.hasData, isFalse, reason: name);
+        enter(session.current);
+        session.active = 1 - index;
+        expect(session.hasData, isTrue, reason: '$name, other file shown');
+        session.clear(all: false);
+        expect(session.hasData, isTrue, reason: '$name, other file erased');
+        session.active = index;
+        session.clear(all: false);
+        expect(session.hasData, isFalse, reason: '$name, erased');
+      }
+    }
   });
 
   testWidgets('Deux dossiers indépendants à 360 px, annulation et effacement', (

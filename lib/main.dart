@@ -6,6 +6,7 @@ import 'package:opencarhistory/filters.dart';
 import 'package:opencarhistory/registration_guide.dart';
 
 import 'offline.dart';
+import 'exit_stub.dart' if (dart.library.js_interop) 'exit_web.dart';
 import 'licences.dart';
 import 'purchase.dart';
 import 'car.dart';
@@ -44,6 +45,7 @@ class Catalog extends StatefulWidget {
 
 class _CatalogState extends State<Catalog> {
   final purchases = PurchaseSession();
+  late final void Function() stopConfirming;
   final query = TextEditingController();
   List<Car>? cars;
   List<Car> results = [];
@@ -73,6 +75,7 @@ class _CatalogState extends State<Catalog> {
   @override
   void initState() {
     super.initState();
+    stopConfirming = confirmExit(() => purchases.hasData);
     load();
   }
 
@@ -95,6 +98,7 @@ class _CatalogState extends State<Catalog> {
 
   @override
   void dispose() {
+    stopConfirming();
     query.dispose();
     super.dispose();
   }
