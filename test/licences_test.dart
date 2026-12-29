@@ -80,6 +80,7 @@ void main() {
     );
     await tap(tester, entry);
     expect(find.textContaining('AGPL-3.0-only'), findsOneWidget);
+    expect(find.textContaining('boutiques d’applications'), findsOneWidget);
     expect(find.textContaining('sans aucune garantie'), findsOneWidget);
     expect(find.textContaining('Licence Ouverte'), findsOneWidget);
     expect(find.textContaining('pas couvertes par l’AGPL'), findsOneWidget);
