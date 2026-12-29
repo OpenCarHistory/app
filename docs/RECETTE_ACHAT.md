@@ -14,7 +14,7 @@ python3 -B tools/check_dossier.py
 python3 -B tools/check_visit.py
 ```
 
-The last script plays the same scenario twice. The first pass uses the online server. After preparing the public copy, the script closes the page, makes the server unavailable, cuts the network in Chromium and opens a new page. The second pass must start from empty files. Both journeys check requests, storage and the contents of the public cache. The script stops as soon as a step fails. Standard CI does not replace these browser tests.
+The last script plays the same scenario twice. The first pass uses the online server. After preparing the public copy, the script closes the page, makes the server unavailable, cuts the network in Chromium and opens a new page. The second pass must first find the saved files, then erases them and starts from empty ones. Both journeys check requests, storage and the contents of the public cache. The script stops as soon as a step fails. Standard CI does not replace these browser tests.
 
 ## Expected results in both modes
 

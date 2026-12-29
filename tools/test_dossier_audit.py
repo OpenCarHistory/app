@@ -4,12 +4,12 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
 
-from dossier_audit import Audit, AuditFailure, PUBLIC, ROOT
+from dossier_audit import Audit, AuditFailure, PUBLIC, ROOT, SAVED
 
 
 class AuditTest(unittest.TestCase):
     def setUp(self):
-        self.audit = Audit(SimpleNamespace(server_port=3000), ["fictif-xyz"])
+        self.audit = Audit(SimpleNamespace(server_port=3000), ["fictif-xyz"], ["ZZZ-TEST"])
         self.audit.session = Mock()
         self.audit.session.send.return_value = {}
         self.page = Mock()
@@ -51,6 +51,20 @@ class AuditTest(unittest.TestCase):
         self.page.evaluate.side_effect = [[], True]
         with self.assertRaisesRegex(AuditFailure, "^storage$"):
             self.audit.check(self.page)
+
+    def test_write(self):
+        cases = (
+            ("files", True, SAVED, '{"model":"fictif-xyz"}', set()),
+            ("identifier", True, SAVED, '{"model":"zzz test"}', {"saved text"}),
+            ("other key", True, "other", "", {"Web write"}),
+            ("session storage", False, SAVED, "", {"Web write"}),
+        )
+        for name, local, key, value, errors in cases:
+            with self.subTest(name):
+                self.audit.errors.clear()
+                self.audit.written({"storageId": {"isLocalStorage": local},
+                                    "key": key, "newValue": value})
+                self.assertEqual(self.audit.errors, errors)
 
     def test_cache(self):
         # Same list of paths and same cache size, with a single different response.

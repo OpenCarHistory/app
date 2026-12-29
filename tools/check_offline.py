@@ -111,7 +111,10 @@ def run(browser, server):
         }""", neighbour)
         require(sorted(names) == sorted(home + f for f in PUBLIC), "Cache scope")
         require(not server.leak, "Marker transmitted")
-        require(not page.evaluate("""async () => localStorage.length || sessionStorage.length
+        # The files have their own storage, outside the public copy.
+        require(not page.evaluate("""async () =>
+                    Object.keys(localStorage).some(key => key !== 'och-files:/app/')
+                    || sessionStorage.length
                     || (await indexedDB.databases()).length"""), "Private storage")
 
     connect(False)
@@ -148,7 +151,9 @@ def run(browser, server):
     require(status(page) == "ready", "Offline restart")
     button(page, "Mes dossiers")
     field = page.get_by_role("textbox", name="Version annoncée").first
-    require(not field.input_value(), "File found after restart")
+    field.click()
+    # Flutter fills the field shortly after it receives focus.
+    page.wait_for_function("([el, text]) => el.value === text", arg=[field.element_handle(), MARKER])
     button(page, "Back")
     open_sheet(page)
     public_only(page)

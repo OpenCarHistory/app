@@ -6,8 +6,9 @@ import 'observation_date.dart';
 import 'record_validation.dart';
 
 class InspectionSection extends StatefulWidget {
-  const InspectionSection({super.key, required this.log});
+  const InspectionSection({super.key, required this.log, this.onChanged});
   final InspectionLog log;
+  final VoidCallback? onChanged;
   @override
   State<InspectionSection> createState() => _InspectionSectionState();
 }
@@ -15,12 +16,17 @@ class InspectionSection extends StatefulWidget {
 class _InspectionSectionState extends State<InspectionSection> {
   InspectionLog get log => widget.log;
 
+  void change(VoidCallback apply) {
+    setState(apply);
+    widget.onChanged?.call();
+  }
+
   Future<void> edit([Inspection? original]) async {
     final result = await Navigator.of(context).push<Inspection>(
       MaterialPageRoute(builder: (_) => _InspectionForm(original: original)),
     );
     if (!mounted || result == null) return;
-    setState(() {
+    change(() {
       if (original == null) {
         log.entries.add(result);
       } else {
@@ -37,7 +43,7 @@ class _InspectionSectionState extends State<InspectionSection> {
           '${entry.source.label} · ${entry.dateLabel}\n${entry.verdict.label}',
       action: 'Supprimer',
     );
-    if (mounted && accepted) setState(() => log.entries.remove(entry));
+    if (mounted && accepted) change(() => log.entries.remove(entry));
   }
 
   @override
@@ -70,7 +76,7 @@ class _InspectionSectionState extends State<InspectionSection> {
                 : 'Critère personnel facultatif',
           ),
           value: log.requireFavorable,
-          onChanged: (value) => setState(() => log.requireFavorable = value),
+          onChanged: (value) => change(() => log.requireFavorable = value),
         ),
         const Text(
           'Ces relevés ne déterminent pas la validité juridique du contrôle.',

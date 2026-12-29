@@ -1,6 +1,6 @@
 # Preparing a visit
 
-**Before leaving**, ask the seller for the documents. If the connection may be unavailable, [prepare offline mode](HORS_LIGNE.md) and test reopening in the browser you will use on site. Start the files after this test. Reloading erases the input. The browser asks for confirmation first when a file holds data, except on iPhone and iPad ([details and limits](CONFIDENTIALITE.md)).
+**Before leaving**, ask the seller for the documents. If the connection may be unavailable, [prepare offline mode](HORS_LIGNE.md) and test reopening in the browser you will use on site. The files are saved in that browser and come back after a reload ([details and limits](DOSSIERS_ENREGISTRES.md)).
 
 From "Mes dossiers" (my files), view the timeline of the selected car. Full dates are grouped by day. Years, months and missing dates are kept apart. The date seen never replaces the date of the event.
 

@@ -11,7 +11,7 @@
 
 No access to the SIV (the French vehicle registration system), automatic identification, import of a private report, PDF interpretation, authenticity check or automatic matching with recall campaigns. Opening an external site requires the network. The availability of additional guides depends on the PRs selected.
 
-**Privacy.** No account, advertising or telemetry. Loading requests go through the host. Files stay in memory and are lost on reload. Do not enter contact details or sharing links. Finish reviewing before closing the page. Voluntary copies in the clipboard and printed files depend on the system. Delete them separately, especially on a shared device.
+**Privacy.** No account, advertising or telemetry. Loading requests go through the host. Files are [saved on the device only](DOSSIERS_ENREGISTRES.md). Saving can be turned off, and erasing a file also erases its saved data. Do not enter contact details or sharing links. Voluntary copies in the clipboard, saved copies and printed files depend on the system. Delete them separately, especially on a shared device.
 
 ## Data, components and rights
 
@@ -58,7 +58,7 @@ On Linux, compare the result of `sha256sum path/to/archive.zip` with the checksu
 ## After an authorised deployment
 
 - Check the run's commit and the success of `verify`, then `publish`. From a new profile, check the HTTPS address given by Pages, the `/app/` base, the March 2015 and March 2014 catalogues, the notices in `assets/NOTICES` and the version of `och-worker.js` on the server.
-- Replay the [purchase cases](RECETTE_ACHAT.md) with fictional data. In particular, check the two rows with the shared CNIT, the correction from −3,400 to +1,100 km, file B being intact and the absence of input after a reload.
+- Replay the [purchase cases](RECETTE_ACHAT.md) with fictional data. In particular, check the two rows with the shared CNIT, the correction from −3,400 to +1,100 km, file B being intact, the files coming back after a reload and their absence after erasure.
 - From a profile already prepared, look for the update online, finish the visit, then close every tab and window of the app. Reopen without a network and view a record. Also test voluntary deletion, then reopening online.
 - Record the revision, browser, results and time. In case of a blocking problem, suspend approval and prepare the rollback below.
 

@@ -52,7 +52,10 @@ def run(browser):
     def check():
         inspect(session.send("Page.getNavigationHistory"), "history")
         inspect(page.evaluate("[location.href, history.state, document.title]"), "URL")
-        stored = page.evaluate("""async () => localStorage.length || sessionStorage.length
+        # The result of a comparison is saved with the files, never the two values.
+        inspect(page.evaluate("Object.entries(localStorage)"), "saved text")
+        stored = page.evaluate("""async () =>
+            Object.keys(localStorage).some(key => key !== 'och-files:/app/') || sessionStorage.length
             || (await indexedDB.databases()).length || (await caches.keys()).length""")
         if stored or context.cookies():
             violations.add("storage")

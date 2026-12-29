@@ -1,6 +1,6 @@
 # OpenCarHistory · Private test of the buyer journey
 
-Use only the fictional values in this guide and the public types in the catalogue. Do not enter any vehicle identifier, sharing link or personal document. No account is needed and nothing is sent to the seller. Files are lost on reload.
+Use only the fictional values in this guide and the public types in the catalogue. Do not enter any vehicle identifier, sharing link or personal document. No account is needed and nothing is sent to the seller. Files are saved in the browser and come back after a reload. Erase them at the end of the test.
 
 The app's interface is in French. This guide quotes its labels as they appear on screen, with an English gloss.
 

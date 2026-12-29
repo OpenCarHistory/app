@@ -47,8 +47,20 @@ def run(browser, server):
         require(page.evaluate("window.sameDocument === true"), surface + " not cancelled")
         visit.check()
 
-    # Chromium only asks after a click or a key press: open the empty files first.
+    # Saved files need no question. They come back after the reload.
     visit.click("Mes dossiers")
+    visit.fill("Version annoncée", MODEL)
+    reloaded()
+    require(not asked, "question although the files are saved")
+    visit.click("Mes dossiers")
+    visit.value("Version annoncée", MODEL)
+    visit.click("Effacer ce dossier")
+    visit.click("Confirmer l’effacement")
+
+    # From here on, the user has turned saving off. Chromium only asks after a click
+    # or a key press.
+    page.get_by_role("switch", name="Garder mes dossiers").first.click()
+    visit.wait("Rien n’est enregistré")
     visit.value("Version annoncée", "")
     reloaded()
     require(not asked, "question without data")
@@ -89,4 +101,4 @@ def run(browser, server):
 
 if __name__ == "__main__":
     verify(run)
-    print("Verified · confirmation before reload, exit and closing · none without data")
+    print("Verified · confirmation before reload, exit and closing · none without data or with saved files")

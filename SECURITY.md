@@ -1,6 +1,6 @@
 # Security policy
 
-This policy covers security problems and any leak of personal data, such as a value typed in the app that ends up in a request, an address, a log or browser storage.
+This policy covers security problems and any leak of personal data, such as a value typed in the app that ends up in a request, an address or a log, or in browser storage beyond the [saved car files](docs/DOSSIERS_ENREGISTRES.md).
 
 ## Do not report it in public
 

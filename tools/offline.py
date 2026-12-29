@@ -7,7 +7,7 @@ from pathlib import Path
 # not required by our CanvasKit configuration.
 PUBLIC = (
     "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
-    "index.html", "flutter_bootstrap.js", "main.dart.js", "print.js", "offline.js",
+    "index.html", "flutter_bootstrap.js", "main.dart.js", "print.js", "offline.js", "files.js",
     "assets/AssetManifest.bin.json", "assets/FontManifest.json", "assets/NOTICES",
     "assets/assets/ademe.json", "assets/assets/ademe-2014-03.json",
     "assets/fonts/MaterialIcons-Regular.otf",

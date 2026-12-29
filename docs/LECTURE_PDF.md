@@ -18,7 +18,7 @@
 
 Journey from proposals [#39](https://github.com/OpenCarHistory/app/pull/39), [#40](https://github.com/OpenCarHistory/app/pull/40), [#41](https://github.com/OpenCarHistory/app/pull/41) and [#43](https://github.com/OpenCarHistory/app/pull/43). Check the installed version. Never copy a sharing link into the app.
 
-1. Open "Mes dossiers" (my files), choose A or B and keep this page open. Reloading erases both files. If the document is missing, prepare a request to the seller. Leave unknown values empty.
+1. Open "Mes dossiers" (my files), and choose A or B. If the document is missing, prepare a request to the seller. Leave unknown values empty.
 2. In "Ajouter un contrôle" (add an inspection), choose "Déclaration" (statement) if the seller has only announced the inspection. After reading the report, choose "PV consulté" (report seen). Fictional example of 09/03/2026, favourable result, 143,800 km. Check the unit and leave the re-inspection unspecified if it is illegible. Reread, save and check the line. Use "Modifier" (edit) to correct an error.
 3. View HistoVec outside the app, only after voluntary sharing. In "Relevés HistoVec" (HistoVec records), add a viewing. Distinguish the report date (11/03/2026) from the date seen (12/03/2026). For a change of registered keeper or an accident mentioned, create a separate record. Keep the number of owners unknown unless explicitly stated.
 4. Tick the transcription check only after comparing it with the document. A correction requires a new confirmation. If in doubt, leave the record to be verified, cancel or delete it. Missing information does not prove the absence of an accident.
