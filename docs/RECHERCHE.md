@@ -40,7 +40,7 @@ Each record and the comparison give the provenance, declared licence and public 
 
 ## Registration certificate, or only a plate?
 
-Open the guide from the empty search, a search with no result, a record or the comparison. With only the plate, ask for the make and model, then possibly the D.2.1 code. Do not ask for a photo of the certificate. The guide has no input field and makes no request.
+Open the guide from the empty search, a search with no result, a record or the comparison. With only the plate, ask for the make and model, then possibly the D.2.1 code. Do not ask for a photo of the certificate. The guide itself has no input field and makes no request. "Chercher avec ces cases" (search with these fields) opens the form described below.
 
 The guide shows a fictional, simplified diagram of the six fields that match a catalogue column. Each box carries its own legend and example, so the meaning depends on neither colour nor position. D.2.1 is the one to ask for first. The comparison names the field to check when another one is needed.
 
@@ -67,6 +67,41 @@ The comparison suggests one check at a time, giving priority to the CNIT, then t
 - 57 pairs have the same fuel codes in a different order. For 18 of them the power also differs. Ask which fuel each power figure corresponds to, without drawing a conclusion from the order of the codes alone.
 - Three pairs differ in the punctuation of the type, variant and version.
 - One pair has different alphanumeric characters in that field. Reread those characters with the seller.
+
+## Searching with the certificate fields
+
+The form opens from the guide, or from the message shown when a plate is typed ("Remplir les cases", fill in the fields). It has the six fields of the table above and nothing else. All are optional. There is no field for the holder, the address, the VIN or the certificate number, and a plate is refused. What is typed stays in the memory of the open form, never appears on the results and is lost when the form closes.
+
+**How each field is compared** with a catalogue row, ignoring case, accents and punctuation:
+
+| Field | Agrees when |
+|---|---|
+| D.1 | One make holds all the words of the other, so `MERCEDES` agrees with `MERCEDES BENZ` |
+| D.2 | The catalogue code contains what was typed, separators aside |
+| D.2.1 | Same rule as the CNIT search. Alone, it lists the same rows in the same order |
+| D.3 | Every word is in the commercial name. If only some are, as in `MEGANE III`, it agrees in part ("Correspond en partie"). `CLASSE A` and `SERIE 3` are understood as in the search |
+| P.2 | The two values are less than 1 kW apart, because one document may round `172,5` |
+| P.3 | The fuels are the same once translated ([codes](#fuel-codes-p3)). One fuel out of two agrees in part |
+
+**Which rows are listed.** Those with the fewest differences, then the fewest partial agreements. A value missing from the catalogue costs nothing and never rules a row out. Every row of an exact D.2.1 stays listed, even when another field fits only one of them. Rows that agree on the most precise fields come first. Each record says which fields agree, differ (with the catalogue's value) or are missing.
+
+- **Contradiction** — when every row differs somewhere, the page names the fields to reread and lists the closest records.
+- **No match** — when no row has anything in common with the fields, the page names the editions searched and offers to continue without a record.
+- **Next field** — the page asks for a field that really separates the records left, D.2.1 first, then D.2, P.2, P.3, D.3 and D.1, with a second choice in case the first is empty on the certificate. It asks for no field when none would help, for example between the two rows of a dual-fuel type.
+
+The app never ticks a record. Even with a single one left, the status stays "Version à confirmer". Ticking one here is the same selection as in the catalogue.
+
+**Limits.** These rules are the project's own reading, tested on catalogue rows and fictional values, not on real certificates. The power on a hybrid's certificate may cover a single engine.
+
+### Fuel codes (P.3)
+
+Both documents use two-letter codes with the same meanings, such as `ES` (petrol), `GO` (diesel), `EL` (electric), `EH` and `EE` (petrol hybrid, plain or rechargeable), `GH` and `GL` (diesel hybrid, plain or rechargeable), `FE` (E85) and `GN` (natural gas). Three rules cover the rest.
+
+- **Dual fuel** — the certificate has one code, the catalogue two in either order. `EG` is read as `ES/GP` or `GP/ES` (petrol and LPG), `EN` as `ES/GN` or `GN/ES` (petrol and natural gas). A shared fuel, such as `ES` against `ES/GP`, agrees in part, because a car may have been converted after its approval.
+- **Certificates issued before 22 April 2012** — `EE` and `GL` then meant any petrol or diesel hybrid. They agree in part with the plain hybrids `EH` and `GH`, so these are not ruled out.
+- **Other codes** — a code from the official list that neither edition uses, such as `H2`, differs from every row. A code outside the list is left as it is, rules nothing out, and the page says that it is not recognised.
+
+**Source.** Annex VI of the same order of 9 February 2009, "Liste des sources d'énergie", 46 codes, version in force since 30 June 2024 ([LEGIARTI000049860492](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049860492)). It was read on 29 December 2026 in LEGI, like annex III, with its eight earlier versions since 2009: codes were added, none was removed, and only `EE` and `GL` were narrowed. Reading the catalogue's two-code notation as `EG` and `EN` is the project's own choice. To update, read annex VI again and compare it with the list in [the form's rules](../lib/certificate.dart).
 
 ## Reading the comparison
 
