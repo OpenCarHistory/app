@@ -23,7 +23,7 @@ The app is made for buying a used car in France, and its interface is in French.
 
 **HistoVec records.** In a file, copy only the entries visible on the report you viewed. Keep the date of the event and the date seen separate, without inventing a date. Each entry remains to be verified until its transcription is confirmed. A correction removes the confirmation. The number of owners must be stated explicitly. It is not inferred from changes of registered keeper. A partial report cannot rule out an accident.
 
-Switching files or returning to the catalogue keeps the input in memory. A full reload resets the files. The erase commands ask for confirmation and leave the public selections intact. Do not enter contact details or a sharing link. Use the VIN or licence plate only in the [optional local comparison](docs/IDENTIFIANTS.md).
+Both files are saved in the browser, on this device only, and come back after a reload. A switch turns this off and deletes the saved data. A browser may also delete it, so the page can save a copy to a file and open it again ([details and limits](docs/DOSSIERS_ENREGISTRES.md)). The erase commands ask for confirmation, also erase the saved data and leave the public selections intact. Do not enter contact details or a sharing link. Use the VIN or licence plate only in the [optional local comparison](docs/IDENTIFIANTS.md).
 
 ## Preparing a request to the seller
 
@@ -35,7 +35,7 @@ The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur)
 
 Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). Two separate editions, 11 fields extracted, leading and trailing spaces removed, without deduplication. March 2015 has 20,880 rows and 20,819 distinct CNIT codes. March 2014 has 55,044 rows and 54,982 distinct CNIT codes, with the rounding noise removed from its decimals. The two share 3,914 codes. A CNIT can correspond to several rows, and each result shows its edition. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
 
-No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Requests to access the site go through its host. No API key or AI service is needed.
+No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Car files are saved on the device only. Requests to access the site go through its host. No API key or AI service is needed.
 
 See the [register of sources and remaining checks](docs/SOURCES.md) and the [comparison of recent catalogues](docs/CATALOGUES_RECENTS.md).
 

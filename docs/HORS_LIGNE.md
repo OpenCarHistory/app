@@ -4,7 +4,7 @@
 2. Choose "Hors ligne" (offline), then "Préparer hors ligne" (prepare offline). Allow about 27 MB of public resources on the device, excluding browser overhead. Leave the page open until the message "Prêt hors ligne" (ready offline). The dates shown are those of the ADEME catalogues.
 3. Before travelling, check availability and try reopening the same address without a network in the same browser. Do this before you start entering data. The system may evict the cache, particularly if storage is full or private browsing has ended. If the copy is incomplete, reconnect and choose "Réparer la copie" (repair the copy).
 4. Search, records, comparison and the file tools work within the page. External sites need a connection. No input is sent when the network returns.
-5. Finish reviewing before closing the tabs. **Reopening does not bring the files back.** To delete the app's copy, go to "Hors ligne", choose "Supprimer la copie publique" (delete the public copy) and confirm. Files in the current page and PDFs already saved are not deleted. The ordinary HTTP cache is managed separately by the browser.
+5. Finish reviewing before closing the tabs. The public copy holds no car file. Those are [saved separately](DOSSIERS_ENREGISTRES.md) and also come back offline. To delete the app's copy, go to "Hors ligne", choose "Supprimer la copie publique" (delete the public copy) and confirm. Car files and PDFs already saved are not deleted. The ordinary HTTP cache is managed separately by the browser.
 
 ## Updating
 

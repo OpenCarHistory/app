@@ -16,7 +16,9 @@ class VisitPage extends StatefulWidget {
     required this.alias,
     required this.read,
     this.matches = const {},
+    this.onChanged,
   });
+  final VoidCallback? onChanged;
   final Map<Identifier, MatchResult> matches;
   final String alias;
   final Timeline Function() read;
@@ -42,6 +44,7 @@ class _VisitPageState extends State<VisitPage> {
         services[services.indexOf(previous)] = item;
       }
     });
+    widget.onChanged?.call();
   }
 
   Future<void> remove(Observation event) async {
@@ -51,11 +54,12 @@ class _VisitPageState extends State<VisitPage> {
       message: '${event.when} · ${event.label}',
       action: 'Supprimer',
     );
-    if (mounted && yes)
-      setState(() {
-        grouped.clear();
-        widget.read().services.remove(event.service);
-      });
+    if (!mounted || !yes) return;
+    setState(() {
+      grouped.clear();
+      widget.read().services.remove(event.service);
+    });
+    widget.onChanged?.call();
   }
 
   Future<void> group(Record key) async {

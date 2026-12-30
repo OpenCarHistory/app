@@ -19,7 +19,7 @@ The app remains usable in the browser. No app store and no account. The icon ope
 
 After [preparing offline use](HORS_LIGNE.md), close every window before entering any data and launch the icon again without a network. Check a search, then open a record. If the device is short of space or an update is pending, repeat the check online. Official links need a connection and a confirmation before opening.
 
-Reloading or closing the app loses the files. Leaving a page does not guarantee that its memory is physically erased. Use the erase commands before leaving a shared device. Uninstalling does not delete PDFs already saved.
+The files are saved on the device and come back when the app opens again, unless saving is turned off ([details and limits](DOSSIERS_ENREGISTRES.md)). Safari and the app added to the home screen may have separate storage. To move the files, save a copy in one and open it in the other. Leaving a page does not guarantee that its memory is physically erased. Use the erase commands before leaving a shared device. Uninstalling does not delete PDFs or copies already saved.
 
 ## Development checks
 

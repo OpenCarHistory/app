@@ -113,7 +113,10 @@ def run(browser, server):
         }""", neighbour)
         require(sorted(names) == sorted(home + f for f in PUBLIC), "Cache scope")
         require(not server.leak, "Marker transmitted")
-        require(not page.evaluate("""async () => localStorage.length || sessionStorage.length
+        # The files have their own storage, outside the public copy.
+        require(not page.evaluate("""async () =>
+                    Object.keys(localStorage).some(key => key !== 'och-files:/app/')
+                    || sessionStorage.length
                     || (await indexedDB.databases()).length"""), "Private storage")
 
     connect(False)
@@ -151,7 +154,7 @@ def run(browser, server):
     button(page, "Mes dossiers")
     field = page.get_by_role("textbox", name="Version annoncée").first
     focus(page, field)
-    require(not field.input_value(), "File found after restart")
+    require(field.input_value() == MARKER, "Saved file missing after restart")
     button(page, "Back")
     open_sheet(page)
     public_only(page)

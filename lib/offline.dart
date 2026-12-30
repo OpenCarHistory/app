@@ -82,7 +82,7 @@ class _OfflinePageState extends State<OfflinePage> with WidgetsBindingObserver {
     final consent = await confirmChange(
       context,
       title: 'Supprimer la copie publique ?',
-      message: 'La prochaine ouverture nécessitera une connexion. Les dossiers en mémoire et les PDF déjà enregistrés restent inchangés.',
+      message: 'La prochaine ouverture nécessitera une connexion. Tes dossiers et les PDF déjà enregistrés restent inchangés.',
       action: 'Supprimer',
     );
     if (mounted && consent) await refresh('purge');
@@ -138,7 +138,7 @@ class _OfflinePageState extends State<OfflinePage> with WidgetsBindingObserver {
                   ),
                   const SizedBox(height: 12),
                   const Text(
-                    'Aucune saisie enregistrée. Recharger ou fermer la page efface tes dossiers. Le navigateur peut supprimer la copie publique pour libérer de l’espace.',
+                    'Cette copie ne contient aucune saisie. L’enregistrement de tes dossiers se règle dans « Mes dossiers ». Le navigateur peut supprimer la copie publique pour libérer de l’espace.',
                   ),
                   const SizedBox(height: 16),
                   if (canPrepare)

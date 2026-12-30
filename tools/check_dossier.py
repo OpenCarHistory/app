@@ -8,7 +8,8 @@ from playwright.sync_api import expect, sync_playwright
 from pypdf import PdfReader
 
 from check_identifiers import CASES
-from dossier_audit import Audit, AuditFailure, LocalHandler, LocalServer, normalized, require
+from dossier_audit import (Audit, AuditFailure, LocalHandler, LocalServer, SAVED,
+                           normalized, require)
 from flutter_input import TAKEOVER, taken_over
 
 SEARCH, DRAFT, FIRST, CORRECTED, SECOND = (
@@ -24,6 +25,8 @@ INVALID = "31/02/2024"
 DECLARATION = "23/06/2025"
 DAY = "18/04/2024"
 REPORT = "15/06/2025"
+# The comparison, the search and the draft never reach the saved files.
+NEVER_SAVED = [SEARCH, DRAFT, *(v for _, one, two, _ in CASES for v in (one, two))]
 ALL_MARKERS = PRIVATE + [DECLARATION, DAY, INVALID, REPORT, MILEAGE, READING, OTHER_MILEAGE]
 
 # Explicit outputs are observed in memory, without touching the system.
@@ -149,6 +152,9 @@ class Visit:
         self.model(CORRECTED)
         self.wait("Fiche candidate")
 
+    def saved(self):
+        return self.page.evaluate("key => localStorage.getItem(key)", SAVED)
+
     def model(self, value):
         self.value("Version annoncée", value)
         if not value:
@@ -232,6 +238,11 @@ class Visit:
         self.model("")
         self.wait("Aucun PV consulté")
         self.absent(ALL_MARKERS)
+        # B keeps its saved entries, A leaves none.
+        saved = normalized(self.saved())
+        require(normalized(SECOND) in saved and not any(
+            normalized(marker) in saved for marker in ALL_MARKERS
+            if marker not in (SECOND, OTHER_MILEAGE)), "saved text after erasure")
         self.page.get_by_role("button", name="Relevés HistoVec (0)").first.wait_for()
         require(not self.page.get_by_role("button", name="Retirer la fiche").count(),
                 "record kept")
@@ -242,6 +253,7 @@ class Visit:
         self.click("Effacer les deux dossiers")
         self.click("Confirmer l’effacement")
         self.model("")
+        require(self.saved() is None, "saved text after erasure")
         for label in ("Voiture A", "Voiture B"):
             self.click(label)
             self.model("")
@@ -252,7 +264,7 @@ class Visit:
 
 
 def run(browser, server):
-    audit = Audit(server, ALL_MARKERS)
+    audit = Audit(server, ALL_MARKERS, NEVER_SAVED)
     context = browser.new_context(viewport={"width": 390, "height": 844}, locale="fr-FR",
                                   accept_downloads=False)
     context.set_default_timeout(12000)
@@ -290,8 +302,14 @@ def run(browser, server):
     page = audit.page(context)
     visit = Visit(audit, page)
     visit.click("Mes dossiers")
+    visit.click("Voiture B")
+    visit.model(FIRST)
+    # Nothing erased earlier may come back with the saved file.
+    visit.absent([marker for marker in ALL_MARKERS if marker != FIRST])
+    visit.click("Effacer les deux dossiers")
+    visit.click("Confirmer l’effacement")
     visit.model("")
-    visit.absent(ALL_MARKERS)
+    require(visit.saved() is None, "saved text after erasure")
     server.online = True
     context.set_offline(False)
     page.wait_for_timeout(1000)

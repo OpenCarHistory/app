@@ -7,6 +7,9 @@ from urllib.parse import unquote
 from check_offline import Handler, PREFIX, ROOT
 from offline import PUBLIC
 
+# The only storage key the app may write, see web/files.js.
+SAVED = "och-files:" + PREFIX
+
 
 class AuditFailure(Exception):
     """Message limited to a fixed category, never the observed content."""
@@ -34,11 +37,13 @@ class LocalServer(ThreadingHTTPServer):
 
 
 class Audit:
-    def __init__(self, server, markers):
+    def __init__(self, server, markers, never_saved=()):
         server.audit = self
         self.home = f"http://127.0.0.1:{server.server_port}{PREFIX}"
         self.errors = set()
         self.markers = [normalized(v) for v in markers]
+        self.never_saved = [normalized(v) for v in never_saved]
+        self.copy_allowed = False
         self.loading = True
         self.prepared = False
         self.allowed = {PREFIX + name for name in (*PUBLIC, "och-worker.js", "")}
@@ -85,13 +90,14 @@ class Audit:
 
     def page(self, context):
         page = context.new_page()
-        for name in ("websocket", "popup", "download"):
+        for name in ("websocket", "popup"):
             page.on(name, lambda _, key=name: self.errors.add(key))
+        page.on("download", lambda _: self.copy_allowed or self.errors.add("download"))
         page.on("framenavigated", lambda frame: self.inspect(frame.url, "navigation"))
         self.session = context.new_cdp_session(page)
         self.session.send("DOMStorage.enable")
         for event in ("domStorageItemAdded", "domStorageItemUpdated"):
-            self.session.on("DOMStorage." + event, lambda _: self.errors.add("Web write"))
+            self.session.on("DOMStorage." + event, self.written)
         self.loading = True
         page.goto(self.home)
         page.locator("flt-semantics-placeholder").evaluate("el => el.click()")
@@ -100,11 +106,20 @@ class Audit:
         self.check(page)
         return page
 
+    def written(self, event):
+        """Every write is read, even if the item is deleted before the next check."""
+        if not event["storageId"]["isLocalStorage"] or event["key"] != SAVED:
+            self.errors.add("Web write")
+        text = normalized(event["newValue"])
+        if any(marker in text for marker in self.never_saved):
+            self.errors.add("saved text")
+
     def check(self, page):
         self.inspect(self.session.send("Page.getNavigationHistory"), "history")
         self.inspect(page.evaluate("[location.href, history.state, document.title]"), "URL or title")
-        if page.context.cookies() or page.evaluate("""async () => localStorage.length
-                || sessionStorage.length || (await indexedDB.databases()).length"""):
+        if page.context.cookies() or page.evaluate("""async saved =>
+                Object.keys(localStorage).some(key => key !== saved)
+                || sessionStorage.length || (await indexedDB.databases()).length""", SAVED):
             self.errors.add("storage")
         require(not self.errors, ", ".join(sorted(self.errors)))
 

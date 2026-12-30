@@ -7,6 +7,8 @@ import 'package:opencarhistory/registration_guide.dart';
 
 import 'certificate_ui.dart';
 import 'offline.dart';
+import 'exit_stub.dart' if (dart.library.js_interop) 'exit_web.dart';
+import 'files_stub.dart' if (dart.library.js_interop) 'files_web.dart';
 import 'licences.dart';
 import 'purchase.dart';
 import 'car.dart';
@@ -46,7 +48,10 @@ class Catalog extends StatefulWidget {
 }
 
 class _CatalogState extends State<Catalog> {
-  final purchases = PurchaseSession();
+  final purchases = PurchaseSession(store: browserStore());
+  // Safety net for a page that the phone closes without a reload.
+  late final AppLifecycleListener lifecycle;
+  late final void Function() stopConfirming;
   final query = TextEditingController();
   List<Car>? cars;
   List<Car> results = [];
@@ -82,6 +87,12 @@ class _CatalogState extends State<Catalog> {
   @override
   void initState() {
     super.initState();
+    stopConfirming = confirmExit(() => purchases.saving.wouldLose);
+    lifecycle = AppLifecycleListener(
+      onStateChange: (_) => purchases.saving.save(),
+    );
+    // Files shown later, from a copy or another tab, also refer to the catalogue.
+    purchases.addListener(resolve);
     load();
   }
 
@@ -102,6 +113,7 @@ class _CatalogState extends State<Catalog> {
       } else {
         cars = [...?cars, ...rows];
         codes = {for (final car in cars!) car.cnit}.length;
+        resolve();
       }
       search(query.text);
       // Afficher cette édition avant de décoder la suivante.
@@ -109,6 +121,8 @@ class _CatalogState extends State<Catalog> {
       if (!mounted) return;
     }
   }
+
+  void resolve() => purchases.resolve(cars ?? const []);
 
   /// Ce qui manque aux résultats affichés, ou null si tout est chargé.
   String? get gap {
@@ -143,6 +157,9 @@ class _CatalogState extends State<Catalog> {
 
   @override
   void dispose() {
+    stopConfirming();
+    lifecycle.dispose();
+    purchases.dispose();
     query.dispose();
     super.dispose();
   }

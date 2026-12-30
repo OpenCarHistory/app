@@ -6,8 +6,9 @@ import 'observation_date.dart';
 import 'record_validation.dart';
 
 class HistoryPage extends StatefulWidget {
-  const HistoryPage({super.key, required this.facts});
+  const HistoryPage({super.key, required this.facts, this.onChanged});
   final List<HistoryFact> facts;
+  final VoidCallback? onChanged;
 
   @override
   State<HistoryPage> createState() => _HistoryPageState();
@@ -26,6 +27,7 @@ class _HistoryPageState extends State<HistoryPage> {
         widget.facts[widget.facts.indexOf(previous)] = entry;
       }
     });
+    widget.onChanged?.call();
   }
 
   Future<void> remove(HistoryFact fact) async {
@@ -35,7 +37,9 @@ class _HistoryPageState extends State<HistoryPage> {
       message: '${fact.title}\n${fact.dates}',
       action: 'Supprimer',
     );
-    if (mounted && accepted) setState(() => widget.facts.remove(fact));
+    if (!mounted || !accepted) return;
+    setState(() => widget.facts.remove(fact));
+    widget.onChanged?.call();
   }
 
   @override

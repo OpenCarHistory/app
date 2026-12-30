@@ -117,8 +117,8 @@ If the licence of a dataset or the quality of a match remains uncertain, suspend
 |---|---|---|
 | Edition | producer, resource, version, schema, checksum, licence, publication date | Versioned public catalogue |
 | Variant | edition + row identifier, CNIT, TVV, make, name, fuel, values and units | Public catalogue |
-| File | random local identifier, alias, candidate variants, selection if any, criteria | Page memory |
-| Observation | file, type, value, unit, date or precision, origin, date seen, confirmation | Page memory |
+| File | random local identifier, alias, candidate variants, selection if any, criteria | Page memory and local storage, until erased |
+| Observation | file, type, value, unit, date or precision, origin, date seen, confirmation | Page memory and local storage, until erased |
 | Check | rule, linked observations, status, justification, suggested question | Recalculated after a change |
 | Campaign | source, reference, revision, models, period, risk, instruction, link | Authorised public dataset |
 | Summary | filtered snapshot, date, sources and caveats | Temporary preview, then deliberate local copy |
@@ -143,7 +143,7 @@ flowchart TD
     A["Authorised public dataset"] --> B["Explicit import and Python checks"]
     B --> C["Versioned catalogue and manifest"]
     C --> D["Flutter Web app"]
-    E["Buyer's input"] --> F["Temporary in-memory file"]
+    E["Buyer's input"] --> F["File kept on the device"]
     D --> F
     F --> G["Local rules and timeline"]
     G --> H["Questions and summary"]
@@ -172,7 +172,7 @@ flowchart TD
 
 The browser downloads resources from the host, which receives the site's usual requests. Search, matching and calculations stay local. Distinguish the site's public resources from the contents of a file. Forbid requests built from an identifier or a document.
 
-- **Memory.** No file data in URL parameters, fragments, persistent application history, local storage, IndexedDB, the service worker cache or logs. Before the first entry, warn that a reload may lose the data. Provide "Effacer ce dossier" (erase this file) and "Tout effacer" (erase everything) with confirmation.
+- **Memory and storage.** Save the files in the browser's local storage only, under one key, with a visible switch ([details](DOSSIERS_ENREGISTRES.md)). Never save a VIN, a plate, the search or the draft to the seller. No file data in URL parameters, fragments, persistent application history, IndexedDB, the service worker cache or logs. When a file holds data that is not saved, let the browser ask for confirmation before a reload or an exit, where it supports this. Provide "Effacer ce dossier" (erase this file) and "Tout effacer" (erase everything) with confirmation, for the saved data too.
 - **Outputs.** Do not send statistics, detailed errors or screenshots. Open an external destination only after an explicit action, without data from the file. Protect external links from access to the originating window. State that the browser, the system and the clipboard remain under the user's control.
 - **Optional documents.** Manual entry remains the reference journey. Before accepting a file, set limits on size, pages and duration through mobile testing. Disable document actions and external resources. Reject unrecognised formats and fall back to manual entry. Release references and revoke temporary URLs after reading, rejection or cancellation.
 - **Development.** Use only fictional documents, including in issues, CI traces, screenshots, demos and tests. Never ask for a real document to reproduce a problem. A leak report must omit the values concerned and go through a private channel.
@@ -198,7 +198,7 @@ Measure initial load cost, catalogue decoding, search time and transferred size 
 | R09 | Interrupt the catalogue update | Last valid edition still available with its date |
 | R10 | Test at 320 px and at 200% text size | Useful actions reachable, errors announced and reading that does not rely on colour alone |
 | R11 | Export a fictional summary if PDF is enabled | No personal identifier, including in the file properties |
-| R12 | Reload without a connection after caching | Public catalogue usable, earlier file absent, remote links flagged |
+| R12 | Reload without a connection after caching | Public catalogue usable, saved files back unless erased or saving is off, remote links flagged |
 
 ### Definition of done
 
@@ -216,4 +216,4 @@ Measure initial load cost, catalogue decoding, search time and transferred size 
 
 **Code licence.** [GNU AGPL, version 3 only](../LICENSE), chosen by the maintainer. The public data and third-party components keep their own licences.
 
-**Later decisions.** Additional countries, optional persistent storage and native distribution.
+**Later decisions.** Additional countries, more than two files and native distribution.

@@ -6,7 +6,7 @@ In "Mes dossiers" (my files), choose the car, then "Comparer · VIN" (compare VI
 - **Écart** (difference) prompts the user to reread both documents. A transcription error is possible.
 - **Comparaison impossible** (comparison not possible) flags an empty or badly formatted value. The formats covered are 17-character alphanumeric VINs without I, O or Q, and plates in the French format of two letters, three digits and two letters without I, O or U. Older formats and ambiguous characters are not corrected. The comparison checks neither allocation nor reserved series.
 
-Each confirmation replaces the previous result of that type in the active file. Cancelling keeps it. The app keeps only the result in memory, without either value. Removing the result, erasing the file or reloading the page deletes it. No registry is called. The keyboard, the system clipboard and browser extensions remain outside the app's control.
+Each confirmation replaces the previous result of that type in the active file. Cancelling keeps it. The app keeps only the result, without either value. The result is [saved with the file](DOSSIERS_ENREGISTRES.md) on the device. Removing it or erasing the file deletes it. No registry is called. The keyboard, the system clipboard and browser extensions remain outside the app's control.
 
 ## Preparing the visit
 
