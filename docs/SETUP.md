@@ -9,7 +9,7 @@ gh auth login --hostname github.com --web --git-protocol https --scopes workflow
 bash tools/publish.sh ACCOUNT opencarhistory
 ```
 
-The script refuses a different account or a repository that already exists. It versions only the project files provided for in the archive. The login command is unnecessary if the active account is already allowed to publish workflows. If something fails after the repository is created, do not rerun the script from scratch. Check `git status`, `git remote -v` and the repository page. If only the push is missing, run `gh auth setup-git`, then `git push -u origin main`.
+The script refuses a different account or a repository that already exists. It versions only the files named in [the list of published files](../tools/published_files.txt) and leaves out anything else in the folder, such as a private document. When you add a file to the project, add it to that list: `tools/check.sh` fails if a tracked file is missing from it. The login command is unnecessary if the active account is already allowed to publish workflows. If something fails after the repository is created, do not rerun the script from scratch. Check `git status`, `git remote -v` and the repository page. If only the push is missing, run `gh auth setup-git`, then `git push -u origin main`.
 
 ## Option 2 · Repository created on the site
 
