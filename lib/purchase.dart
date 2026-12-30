@@ -28,6 +28,19 @@ class PurchaseFile {
   final history = <HistoryFact>[];
   final services = <ServiceRecord>[];
 
+  /// True as soon as a reload would lose an entry or a choice.
+  bool get hasData =>
+      candidate != null ||
+      model.isNotEmpty ||
+      mileage.isNotEmpty ||
+      declarationDate.isNotEmpty ||
+      fromSeller ||
+      matches.isNotEmpty ||
+      history.isNotEmpty ||
+      services.isNotEmpty ||
+      inspections.entries.isNotEmpty ||
+      inspections.requireFavorable;
+
   PurchaseSummary summary(DateTime today) => PurchaseSummary.prepare(
     today: today,
     matches: matches,
@@ -56,6 +69,7 @@ class PurchaseSession {
   final _files = [PurchaseFile('Voiture A'), PurchaseFile('Voiture B')];
   int active = 0;
   PurchaseFile get current => _files[active];
+  bool get hasData => _files.any((file) => file.hasData);
 
   void clear({required bool all}) {
     for (final (index, file) in _files.indexed) {
