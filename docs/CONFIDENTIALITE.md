@@ -21,7 +21,7 @@ The page's memory may be restored when navigating back. Released objects may per
 
 ## Automated search test
 
-Requires the [setup](../README.md), Chromium and Playwright for Python (tested with Chromium 156 and Playwright 1.62). Use an isolated development environment. The `CHROMIUM` variable can point to the system browser. No package is added to the app.
+Requires the [setup](../README.md), Chromium and Playwright for Python (tested with Chromium 159 and Playwright 1.62). Use an isolated development environment. The `CHROMIUM` variable can point to the system browser. No package is added to the app.
 
 ```bash
 CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh

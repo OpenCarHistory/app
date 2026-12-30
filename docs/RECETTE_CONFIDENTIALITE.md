@@ -13,7 +13,7 @@ python3 -B tools/test_dossier_audit.py
 python3 -B tools/check_dossier.py
 ```
 
-The first Python script tests the tooling itself with four simulated anomalies, including a different cache response at an unchanged path. It also checks that only the browser's own update check is accepted. The second starts a temporary server on 127.0.0.1 and a blank Chromium context. The commands return a non-zero code on failure. The browser acceptance test remains an explicit step in addition to the GitHub `verify` check.
+The first Python script tests the tooling itself with four simulated anomalies, including a different cache response at an unchanged path. It also checks that only the browser's own update check is accepted. The second starts a temporary server on 127.0.0.1 and a blank Chromium context. The commands return a non-zero code on failure. The GitHub `verify` check runs both, with the [other browser checks](LIVRAISON.md#browser-checks-in-verify).
 
 **Decision before release.** If a check fails or is missing, suspend approval. Reproduce it locally using only the synthetic data, fix it, then replay on the candidate revision. If a leak is suspected, inform the maintainer privately. Publish no sensitive value, document, trace or reproduction procedure. None of these scripts deploys the site.
 
