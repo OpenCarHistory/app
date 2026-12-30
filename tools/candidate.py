@@ -4,7 +4,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from catalog import check_snapshot
+from catalog import EDITIONS, check_snapshot
 from notices import MARKER
 from offline import PUBLIC, read_resource, render_worker
 
@@ -14,7 +14,8 @@ def archive(web, guide):
     files = {name: read_resource(web, name) for name in (*PUBLIC, "och-worker.js")}
     if b'<base href="/app/">' not in files["index.html"]:
         raise ValueError("Rebuild for the /app/ path")
-    check_snapshot(files["assets/assets/ademe.json"])
+    for edition in EDITIONS:
+        check_snapshot(edition, files["assets/assets/" + edition.out.name])
     if MARKER.encode() not in files["assets/NOTICES"]:
         raise ValueError("Font notices missing")
     version, worker = render_worker(files.__getitem__)

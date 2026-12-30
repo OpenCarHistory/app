@@ -80,7 +80,7 @@ class AboutPage extends StatelessWidget {
                   Text('Données du catalogue', style: title),
                   const SizedBox(height: 8),
                   Text(
-                    'Source ${march2015.label}, sous ${march2015.license}. Ces données gardent leur propre licence et ne sont pas couvertes par l’AGPL. L’application en reprend 11 champs, sans les espaces superflus.',
+                    'Source ${catalogEditions.map((e) => e.label).join(" et ")}, sous ${march2015.license}. Ces données gardent leur propre licence et ne sont pas couvertes par l’AGPL. L’application en reprend 11 champs, sans les espaces superflus. Les décimales de mars 2014 sont reprises sans le bruit d’arrondi de l’archive.',
                   ),
                   const SizedBox(height: 12),
                   link(PublicPage.ademe),

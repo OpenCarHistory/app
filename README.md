@@ -1,6 +1,6 @@
 # OpenCarHistory
 
-Prepare a visit and compare two used cars from a phone or computer, with no account, advertising or paid service. The French catalogue of March 2015 is optional. Manual entry also works for a car that is not in the catalogue.
+Prepare a visit and compare two used cars from a phone or computer, with no account, advertising or paid service. The French catalogues of March 2014 and March 2015 are optional. Manual entry also works for a car that is not in the catalogue.
 
 The app is made for buying a used car in France, and its interface is in French. Interface labels are quoted here as they appear on screen.
 
@@ -10,7 +10,7 @@ The app is made for buying a used car in France, and its interface is in French.
 
 [Privacy, erasure and private reporting](docs/CONFIDENTIALITE.md)
 
-1. [Search](docs/RECHERCHE.md) for a make, an engine or a CNIT (the French type-approval code, field D.2.1 on the registration certificate). Try `Mégane dCi` or `M10ALFVP000G340`.
+1. [Search](docs/RECHERCHE.md) for a make, an engine or a CNIT (the French type-approval code, field D.2.1 on the registration certificate). Try `Mégane dCi` or `M10ALFVP000G340`. With the certificate at hand, [fill in its technical fields](docs/RECHERCHE.md#searching-with-the-certificate-fields) to list the versions they allow.
 2. Tick a version to open its record. Keep this selection and run a second search to compare two cars.
 3. Check the power in kW, the mass in running order and the type-approval data. The ch/t ratio (metric horsepower per tonne) uses the minimum mass. Type-approval values do not predict real consumption.
 4. Open "Mes dossiers" (my files) to record separately the advertised version and mileage of cars A and B. State where the statement came from. Browsing the catalogue remains independent and the listing's data never replaces a technical record.
@@ -33,7 +33,7 @@ The [HistoVec buyer guide](https://histovec.interieur.gouv.fr/histovec/acheteur)
 
 ## Coverage
 
-Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), March 2015 edition, [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). 11 fields extracted and leading and trailing spaces removed, without deduplication. 20,880 rows, 20,819 distinct CNIT codes. A CNIT can correspond to several rows. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
+Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). Two separate editions, 11 fields extracted, leading and trailing spaces removed, without deduplication. March 2015 has 20,880 rows and 20,819 distinct CNIT codes. March 2014 has 55,044 rows and 54,982 distinct CNIT codes, with the rounding noise removed from its decimals. The two share 3,914 codes. A CNIT can correspond to several rows, and each result shows its edition. This date is that of the catalogue edition, not the vehicle's registration year. Unknown fuel codes are displayed as is.
 
 No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Requests to access the site go through its host. No API key or AI service is needed.
 
@@ -50,7 +50,7 @@ bash tools/check.sh
 
 With Flutter already installed on macOS or Linux, run `flutter pub get`, then `flutter run -d chrome`. The initial target is the Web. The Android and iOS projects still have to be generated and tested.
 
-`python3 tools/catalog.py` checks the structure of the bundled catalogue. [Schema v1](docs/CATALOGUE.md) describes the columns, units and provenance identifiers. To rebuild the file from the official archive, use `python3 tools/catalog.py --download`. The archive's checksum is verified before processing.
+`python3 tools/catalog.py` checks the bundled catalogues and prints one report for each edition. [Schema v1](docs/CATALOGUE.md) describes the columns, units and provenance identifiers. To rebuild the files from the official archives, use `python3 tools/catalog.py --download`. To import an archive already on your device, use `python3 tools/catalog.py --edition ademe/2014-03 --archive path/to/archive.zip`. The checksum is verified before processing, and a rejected archive leaves the current catalogue in place.
 
 [Mobile loading measurements and comparison method](docs/PERFORMANCES.md)
 
@@ -72,7 +72,7 @@ Options to assess, depending on the rights and reliability of the sources
 | Part | Licence |
 |---|---|
 | Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`) |
-| ADEME data in `assets/ademe.json` | [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), with credit to ADEME. Not covered by the AGPL. |
+| ADEME data in `assets/ademe.json` and `assets/ademe-2014-03.json` | [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), with credit to ADEME. Not covered by the AGPL. |
 | Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
 
 In the app, "Licence et code source" (licence and source code), at the bottom of the home screen, names the licence, states that there is no warranty and links to this repository. The full licence text and the notices of the components are read from the build, so they stay available offline.

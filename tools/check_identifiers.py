@@ -6,6 +6,8 @@ from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from flutter_input import TAKEOVER, focus
+
 ROOT = Path(__file__).resolve().parents[1] / "build/web"
 HOME = "http://localhost/app/"
 CASES = (
@@ -19,6 +21,7 @@ def run(browser):
         viewport={"width": 360, "height": 760}, locale="fr-FR",
         service_workers="block", accept_downloads=False,
     )
+    context.add_init_script(TAKEOVER)
     page = context.new_page()
     violations = set()
     loaded = False
@@ -71,12 +74,9 @@ def run(browser):
         click("Comparer · " + kind)
         for i, value in enumerate((first, second), 1):
             field = page.get_by_label("Document " + str(i), exact=True).first
-            field.click()
-            # DOM focus sometimes comes before the field is connected to Flutter.
-            # Wait for the keyboard configuration before simulating a paste.
-            page.wait_for_function("""el => el === document.activeElement
-                && el.type === 'password' && el.getAttribute('autocapitalize') === 'off'""",
-                arg=field.element_handle())
+            focus(page, field)
+            if field.get_attribute("type") != "password":
+                raise RuntimeError("Unmasked field")
             page.keyboard.insert_text(value)
             check()
         click("Comparer")

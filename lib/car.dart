@@ -2,17 +2,88 @@ import 'dart:convert';
 
 import 'public_page.dart';
 
-String normalize(String text) => text
-    .toLowerCase()
-    .replaceAll(RegExp('[éèêë]'), 'e')
-    .replaceAll(RegExp('[àâä]'), 'a')
-    .replaceAll(RegExp('[îïìí]'), 'i')
-    .replaceAll(RegExp('[ôöòó]'), 'o')
-    .replaceAll(RegExp('[ûüùú]'), 'u')
-    .replaceAll('ç', 'c')
-    .replaceAll('œ', 'oe')
-    .replaceAll(RegExp('[^a-z0-9]+'), ' ')
-    .trim();
+const _folded = {
+  'éèêë': 'e',
+  'àâä': 'a',
+  'îïìí': 'i',
+  'ôöòó': 'o',
+  'ûüùú': 'u',
+  'ç': 'c',
+  'œ': 'oe',
+};
+final _letters = {
+  for (final MapEntry(:key, :value) in _folded.entries)
+    for (final unit in key.codeUnits) unit: value,
+};
+
+/// Un seul passage, car la première recherche prépare chaque fiche chargée.
+///
+/// With [decimals], `1.6` and `1,6` both become `1.6` instead of `1 6`.
+String normalize(String text, {bool decimals = false}) {
+  final result = StringBuffer();
+  final units = text.toLowerCase().codeUnits;
+  var gap = false;
+  for (var i = 0; i < units.length; i++) {
+    final unit = units[i];
+    final plain =
+        (unit >= 0x61 && unit <= 0x7a) || (unit >= 0x30 && unit <= 0x39);
+    final folded = plain ? null : _letters[unit];
+    if (!plain && folded == null) {
+      if (decimals && _isDecimalMark(units, i)) {
+        result.write('.');
+      } else {
+        gap = true;
+      }
+      continue;
+    }
+    if (gap && result.isNotEmpty) result.write(' ');
+    gap = false;
+    if (plain) {
+      result.writeCharCode(unit);
+    } else {
+      result.write(folded);
+    }
+  }
+  return result.toString();
+}
+
+/// One digit only before the mark, so that `208,1.6` stays two terms.
+bool _isDecimalMark(List<int> units, int i) {
+  bool digit(int at) =>
+      at >= 0 && at < units.length && units[at] >= 0x30 && units[at] <= 0x39;
+  return (units[i] == 0x2e || units[i] == 0x2c) &&
+      digit(i - 1) &&
+      !digit(i - 2) &&
+      digit(i + 1);
+}
+
+// Usual names that the catalogue never writes. Each one must stand for the
+// same cars as the start of their catalogue names: see docs/RECHERCHE.md.
+const _mercedesClasses = 'a|b|c|cl|cla|cls|e|g|gl|gla|glk|ml|r|s|sl|slk|v';
+final _mercedesName = RegExp('^($_mercedesClasses)(?![a-z])');
+final _bmwName = RegExp(r'^(?:m?([1-7])[0-9]{2}[a-z]|activehybrid ([1-7]))');
+final _usualName = RegExp(
+  '\\bclasse ($_mercedesClasses|m)(?![a-z])|\\bserie ?([1-8])\\b',
+);
+
+/// The words of [query], where "classe A" or "série 3" is a single term.
+///
+/// Such a term holds a space, so [Car.rank] never looks for it in pieces.
+List<String> searchTerms(String query) {
+  final families = <String>[];
+  final others = normalize(query, decimals: true).replaceAllMapped(_usualName, (
+    match,
+  ) {
+    final letters = match[1];
+    families.add(
+      letters == null
+          ? 'serie ${match[2]}'
+          : 'classe ${letters == 'm' ? 'ml' : letters}',
+    );
+    return ' ';
+  }).trim();
+  return [...families, if (others.isNotEmpty) ...others.split(RegExp(' +'))];
+}
 
 const march2015 = CatalogEdition(
   sourceId: 'ademe',
@@ -23,6 +94,20 @@ const march2015 = CatalogEdition(
   publicNotice: PublicPage.ademe,
   license: 'Licence Ouverte',
 );
+
+const march2014 = CatalogEdition(
+  sourceId: 'ademe',
+  editionId: '2014-03',
+  label: 'ADEME · Mars 2014',
+  asset: 'assets/ademe-2014-03.json',
+  schemaVersion: 1,
+  publicNotice: PublicPage.ademe,
+  license: 'Licence Ouverte',
+);
+
+/// Ordre de chargement et d’affichage, de la plus récente à la plus ancienne.
+const catalogEditions = [march2015, march2014];
+const catalogLabel = 'Catalogue ADEME · Mars 2015 et 2014';
 
 /// Le format historique n'a pas d'en-tête. Le descripteur fixe son contrat.
 class CatalogEdition {
@@ -126,8 +211,48 @@ class Car {
   }
 
   late final String code = normalize(cnit).replaceAll(' ', '');
-  late final String searchKey = normalize('$make $name $cnit $fuel $tvv');
-  bool matches(List<String> terms) => terms.every(searchKey.contains);
+  late final String _words = normalize('$make $name $fuel', decimals: true);
+  late final String _codes = normalize('$cnit $tvv', decimals: true);
+
+  /// "classe a" for an A 160, "serie 3" for a 320d, null for the other models.
+  ///
+  /// An M3 or an X3 has its own name and is not a "série 3" here.
+  late final String? _family = () {
+    final model = normalize(name);
+    if (make.startsWith('MERCEDES')) {
+      final letters = _mercedesName.firstMatch(model)?[1];
+      return letters == null ? null : 'classe $letters';
+    }
+    if (make != 'BMW') return null;
+    final match = _bmwName.firstMatch(model);
+    return match == null ? null : 'serie ${match[1] ?? match[2]}';
+  }();
+
+  /// How well this row answers [terms], lowest first, or null if it does not.
+  ///
+  /// [terms] comes from [searchTerms].
+  /// 0: every term is in the make, name or fuel. 1: so is every term except an
+  /// engine size, and the name gives no size at all. From 2: one more for each
+  /// term found only in a code.
+  int? rank(List<String> terms) {
+    var inCodes = 0, sizes = 0;
+    for (final term in terms) {
+      if (term.contains(' ')) {
+        if (term != _family) return null;
+        continue;
+      }
+      if (_words.contains(term)) continue;
+      if (_codes.contains(term)) {
+        inCodes++;
+      } else if (term.contains('.') && !_words.contains('.')) {
+        sizes++;
+      } else {
+        return null;
+      }
+    }
+    if (sizes == 0) return inCodes == 0 ? 0 : inCodes + 1;
+    return inCodes == 0 && sizes < terms.length ? 1 : null;
+  }
 }
 
 /// Le schéma v1 n’identifie pas le cycle de mesure de la consommation et du CO₂.
