@@ -65,8 +65,8 @@ void main() {
       expect(car.raw, sample);
       expect(() => car.raw[0] = '', throwsUnsupportedError);
       expect(
-        car.matches(normalize('Mégane diesel ABC varianteX').split(' ')),
-        isTrue,
+        car.rank(normalize('Mégane diesel ABC varianteX').split(' ')),
+        isNotNull,
       );
       expect(car.energyCode, 'GO');
       expect(car.kw, 81);
@@ -189,7 +189,7 @@ void main() {
     expect(cars.last.id, 'ademe/2015-03/20880');
     expect(cars.map((c) => c.raw), jsonDecode(json));
     expect(cars.where((c) => c.kw == null), hasLength(56));
-    expect(cars.where((c) => c.matches(['megane', 'dci'])), isNotEmpty);
+    expect(cars.where((c) => c.rank(['megane', 'dci']) == 0), isNotEmpty);
   });
 
   test('Référence de mars 2014, séparée de mars 2015', () {

@@ -41,6 +41,10 @@ Replay the tests with `flutter --no-version-check test --no-pub test/licences_te
 2. Using only Tab and Enter, open "Code source sur GitHub" (source code on GitHub). The warning must appear before anything opens. Escape closes it.
 3. Open "Voir les mentions" (view the notices), choose a component, then scroll its text with Page Down. If the notices cannot be read within 30 seconds, a message is announced and "Réessayer" (try again) starts a new attempt.
 
+## Registration certificate form
+
+Replay the tests with `flutter --no-version-check test --no-pub test/certificate_page_test.dart`. They use the catalogue sample and fictional values. At 320 px with text at 200%, the six labels must be fully readable above their fields and announced as the name of each field. Using only Tab and Enter, go from D.2.1 to "Chercher les versions" (search for versions) and open the results. The summary is announced, and each record reads its agreements and differences in words, without relying on colour.
+
 ## Contrast
 
 sRGB relative luminance ratios calculated on the catalogue's opaque colours, rounded to two decimals. The reference threshold for normal text is 4.5 to 1.

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'car.dart';
+import 'certificate.dart';
 
 /// Une seule question à la fois, sans choisir de ligne pour l’acheteur.
 String versionQuestion(Car left, Car right) {
@@ -42,44 +43,28 @@ String versionQuestion(Car left, Car right) {
 }
 
 class RegistrationGuideButton extends StatelessWidget {
-  const RegistrationGuideButton({super.key});
+  const RegistrationGuideButton({super.key, this.openForm});
+
+  /// Opens the form for the certificate fields, null where there is none.
+  final VoidCallback? openForm;
 
   @override
   Widget build(BuildContext context) => OutlinedButton.icon(
     icon: const Icon(Icons.help_outline),
     label: const Text('Carte grise ou plaque seule ?'),
-    onPressed: () {
+    onPressed: () async {
       FocusScope.of(context).unfocus();
-      showModalBottomSheet<void>(
+      final fill = await showModalBottomSheet<bool>(
         context: context,
         isScrollControlled: true,
         useSafeArea: true,
         showDragHandle: true,
-        builder: (_) => const _RegistrationGuide(),
+        builder: (_) => _RegistrationGuide(form: openForm != null),
       );
+      if (fill == true && context.mounted) openForm!();
     },
   );
 }
-
-/// The certificate fields that match a catalogue column, worded as in annex III
-/// of the order of 9 February 2009 (see docs/RECHERCHE.md). The values are
-/// fictional and the layout is simplified on purpose.
-const registrationFields = [
-  (code: 'D.1', label: 'Marque', example: 'MARQUE-EXEMPLE'),
-  (
-    code: 'D.2',
-    label: 'Type, variante et version',
-    example: 'TYPE/VARIANTE/VERSION',
-  ),
-  (
-    code: 'D.2.1',
-    label: 'Code national d’identification du type (CNIT)',
-    example: 'CNIT-EXEMPLE',
-  ),
-  (code: 'D.3', label: 'Dénomination commerciale', example: 'MODELE-EXEMPLE'),
-  (code: 'P.2', label: 'Puissance nette maximale en kW', example: '00'),
-  (code: 'P.3', label: 'Type de carburant ou source d’énergie', example: 'XX'),
-];
 
 class RegistrationDiagram extends StatelessWidget {
   const RegistrationDiagram({super.key});
@@ -103,7 +88,7 @@ class RegistrationDiagram extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('Exemple fictif et simplifié', style: bold),
-            for (final field in registrationFields)
+            for (final field in CertificateField.values)
               MergeSemantics(
                 child: Container(
                   width: double.infinity,
@@ -112,7 +97,7 @@ class RegistrationDiagram extends StatelessWidget {
                   decoration: BoxDecoration(
                     border: Border.all(
                       color: colors.onSecondaryContainer,
-                      width: field.code == 'D.2.1' ? 3 : 1,
+                      width: field == CertificateField.cnit ? 3 : 1,
                     ),
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -121,7 +106,7 @@ class RegistrationDiagram extends StatelessWidget {
                     children: [
                       Text('${field.code} · ${field.label}'),
                       Text(field.example, style: bold),
-                      if (field.code == 'D.2.1')
+                      if (field == CertificateField.cnit)
                         const Text('À demander en premier'),
                     ],
                   ),
@@ -135,7 +120,8 @@ class RegistrationDiagram extends StatelessWidget {
 }
 
 class _RegistrationGuide extends StatelessWidget {
-  const _RegistrationGuide();
+  const _RegistrationGuide({required this.form});
+  final bool form;
 
   @override
   Widget build(BuildContext context) {
@@ -164,8 +150,15 @@ class _RegistrationGuide extends StatelessWidget {
           const RegistrationDiagram(),
           const SizedBox(height: 12),
           const Text(
-            'Les autres cases servent seulement si le comparatif te les demande. Si une case est vide ou absente, garde la version à confirmer.',
+            'Les autres cases aident si D.2.1 est vide ou correspond à plusieurs versions. Si une case est vide ou absente, garde la version à confirmer.',
           ),
+          if (form) ...[
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Chercher avec ces cases'),
+            ),
+          ],
           const SizedBox(height: 12),
           const Text(
             'Le CNIT est un code de type. Il peut correspondre à plusieurs lignes et ne permet pas d’identifier une voiture précise.',
@@ -177,7 +170,7 @@ class _RegistrationGuide extends StatelessWidget {
             'Coche deux fiches puis ouvre le comparatif pour voir quoi vérifier. En cas de doute, garde la version à confirmer.',
           ),
           const SizedBox(height: 16),
-          FilledButton(
+          OutlinedButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Fermer le guide'),
           ),
