@@ -10,6 +10,7 @@ from pypdf import PdfReader
 from check_identifiers import CASES
 from dossier_audit import (Audit, AuditFailure, LocalHandler, LocalServer, SAVED,
                            normalized, require)
+from flutter_input import TAKEOVER, taken_over
 
 SEARCH, DRAFT, FIRST, CORRECTED, SECOND = (
     "ochfictifqxa", "ochfictifqxb", "ochfictifqxc", "ochfictifqxd", "ochfictifqxe",
@@ -47,13 +48,7 @@ for (const [type, name] of [[window.ServiceWorkerContainer, 'register'],
     return original.apply(this, args);
   };
 }
-// Flutter takes over a field a few milliseconds after DOM focus. It then writes its
-// configuration, the value and the cursor in one go. Only this step touches autocorrect.
-window.attached = null;
-addEventListener('focusout', () => { attached = null }, true);
-new MutationObserver(records => { attached = records.at(-1).target }).observe(
-  document, {subtree: true, attributeFilter: ['autocorrect']});
-"""
+""" + TAKEOVER
 
 
 class Visit:
@@ -80,9 +75,7 @@ class Visit:
         else:
             field.click()
         expect(field).to_be_focused()
-        # Before this, the DOM field is empty whatever the file holds, and Flutter
-        # overwrites any key pressed or selection made.
-        self.page.wait_for_function("attached && attached === document.activeElement")
+        taken_over(self.page, field)
 
     def value(self, label, expected):
         field = self.field(label)

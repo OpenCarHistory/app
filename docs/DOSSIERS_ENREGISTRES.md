@@ -61,4 +61,4 @@ After `CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh`, run:
 python3 -B tools/check_saving.py
 ```
 
-It uses fictional values in Chromium: reload, switch, copy, refused files, second tab, blocked storage and the simulated iPhone sheet. It also checks that no VIN or plate is written and that no request carries file data.
+The GitHub `verify` check also runs it. It uses fictional values in Chromium: reload, switch, copy, refused files, second tab, blocked storage and the simulated iPhone sheet. It also checks that no VIN or plate is written and that no request carries file data.

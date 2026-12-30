@@ -10,6 +10,7 @@ from pathlib import Path
 
 from playwright.sync_api import Error, sync_playwright
 
+from flutter_input import TAKEOVER, focus
 from offline import PUBLIC
 
 ROOT = Path(__file__).resolve().parents[1] / "build/web"
@@ -74,6 +75,7 @@ def run(browser, server):
     context = browser.new_context(viewport={"width": 360, "height": 760},
                                   is_mobile=True, has_touch=True, locale="fr-FR")
     context.set_default_timeout(30000)
+    context.add_init_script(TAKEOVER)
 
     def connect(online):
         server.online = online
@@ -140,7 +142,7 @@ def run(browser, server):
     button(page, "Back")
     button(page, "Mes dossiers")
     field = page.get_by_role("textbox", name="Version annoncée").first
-    field.click()
+    focus(page, field)
     page.keyboard.insert_text(MARKER)
     require(field.input_value() == MARKER, "Marker input")
     public_only(page)
@@ -151,9 +153,8 @@ def run(browser, server):
     require(status(page) == "ready", "Offline restart")
     button(page, "Mes dossiers")
     field = page.get_by_role("textbox", name="Version annoncée").first
-    field.click()
-    # Flutter fills the field shortly after it receives focus.
-    page.wait_for_function("([el, text]) => el.value === text", arg=[field.element_handle(), MARKER])
+    focus(page, field)
+    require(field.input_value() == MARKER, "Saved file missing after restart")
     button(page, "Back")
     open_sheet(page)
     public_only(page)

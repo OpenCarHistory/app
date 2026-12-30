@@ -7,6 +7,7 @@ Search runs inside the page. To try the app, use a commercial name or a public t
 | Category | Input and processing | Destination and end of life |
 |---|---|---|
 | Current public resources | The browser loads HTML, the Flutter engine, fonts, code and the catalogue from the host. Search and comparison are local. | Public files in the repository and the build. The browser's HTTP cache may survive closing. No input may enter a resource URL or a cache key. |
+| Registration certificate fields | Six technical fields (D.1, D.2, D.2.1, D.3, P.2, P.3), typed voluntarily and compared locally. No field for the holder, address, VIN or certificate number. | Memory of the open form only. "Effacer les cases" (clear the fields) or closing the form discards them. The results do not repeat them. |
 | Current search and selection | Text in the field and its normalised form, results, references to ticked records in memory. | "Effacer" (clear) empties the search and its results. "Vider" (empty) removes the selections and keeps the search. A full reload resets both of these application states. |
 | Car files | Voluntary input, provenance and date, observations separated by file. State on the page whether they are saved. | Page memory and the browser's local storage on this device, unless the user turns saving off ([details](DOSSIERS_ENREGISTRES.md)). Never sent. The VIN, plates and draft to the seller stay out of storage. When erasure is confirmed, remove the data, texts, selections, derived states, saved data and temporary resources of the target file only. Cancelling preserves everything. "Tout effacer" (erase everything) must cover every file. |
 | Original documents, if import becomes available | File chosen explicitly. Check type, size and duration before local processing. Forbid active content and remote loading. A HistoVec sharing link stays outside the app. | Original stays with the user. Release references, stop processing and revoke temporary URLs after reading, rejection, error, cancellation and erasure. Keep only the confirmed facts. |
@@ -28,7 +29,7 @@ Only desktop Chromium has been tested. The behaviour on a real iPhone and a real
 
 ## Automated search test
 
-Requires the [setup](../README.md), Chromium and Playwright for Python (tested with Chromium 156 and Playwright 1.62). Use an isolated development environment. The `CHROMIUM` variable can point to the system browser. No package is added to the app.
+Requires the [setup](../README.md), Chromium and Playwright for Python (tested with Chromium 159 and Playwright 1.62). Use an isolated development environment. The `CHROMIUM` variable can point to the system browser. No package is added to the app.
 
 ```bash
 CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh
@@ -37,9 +38,11 @@ python3 tools/check_privacy.py
 
 [The script](../tools/check_privacy.py) reads the local build and intercepts the test context's resources. It refuses unexpected requests, uses a fictional marker and checks navigations, history, the console and storage. It replays the input and its erasure with the network simulated as unavailable, then checks the reset after a reload. Service workers are blocked to isolate this test. It validates neither the host's logs, nor a start without a network, nor future features. The additional test below remains necessary, particularly on a phone.
 
-[A second script](../tools/check_exit.py) uses a real local server and fictional values. It checks that Chromium asks before a reload, an exit and a close when a file holds data, that refusing keeps the input, and that nothing is asked with saved, empty or erased files. Storage and requests stay under watch.
+`python3 -B tools/check_certificate.py` does the same for the [registration certificate form](RECHERCHE.md#searching-with-the-certificate-fields), online then without a network: fictional markers in the fields, no request, storage or console output, no typed value on the results, and empty fields when the form is opened again.
 
-A third script checks the [saved files and copies](DOSSIERS_ENREGISTRES.md#check).
+[Another script](../tools/check_exit.py) uses a real local server and fictional values. It checks that Chromium asks before a reload, an exit and a close when a file holds data, that refusing keeps the input, and that nothing is asked with saved, empty or erased files. Storage and requests stay under watch.
+
+A further script checks the [saved files and copies](DOSSIERS_ENREGISTRES.md#check).
 
 ```bash
 python3 -B tools/check_exit.py
