@@ -49,6 +49,7 @@ class _CatalogState extends State<Catalog> {
   final purchases = PurchaseSession();
   final query = TextEditingController();
   List<Car>? cars;
+  PlateFormat? format;
   List<Car> results = [];
   bool plateTyped = false;
   bool identifierSuspected = false;
@@ -128,6 +129,12 @@ class _CatalogState extends State<Catalog> {
   void search(String value) {
     setState(() {
       final all = cars ?? <Car>[];
+      format = plateFormat(value);
+      // A car found without the filters means that this was not a plate.
+      if (format != null &&
+          candidates(all, value, mode, const Filters()).isNotEmpty) {
+        format = null;
+      }
       results = candidates(all, value, mode, filters);
       plateTyped = isPlate(value);
       // Without the filters, so that hiding a car does not raise the suspicion.
@@ -485,6 +492,10 @@ class _CatalogState extends State<Catalog> {
                                     const Text(
                                       'L’application ne peut pas retrouver une voiture à partir de sa plaque. Cherche plutôt la marque et le modèle, ou le code D.2.1 de la carte grise.',
                                     ),
+                                    if (format case final format?) ...[
+                                      const SizedBox(height: 10),
+                                      Text(format.message),
+                                    ],
                                   ],
                                 ),
                               ),
@@ -523,6 +534,13 @@ class _CatalogState extends State<Catalog> {
                                 child: const Text(
                                   'Si tu as saisi une ancienne plaque ou un VIN, l’application ne peut pas s’en servir pour retrouver une voiture.',
                                 ),
+                              ),
+                              const SizedBox(height: 10),
+                            ],
+                            if (format case final format?) ...[
+                              Semantics(
+                                liveRegion: true,
+                                child: Text(format.message),
                               ),
                               const SizedBox(height: 10),
                             ],

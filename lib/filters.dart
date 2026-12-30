@@ -64,6 +64,42 @@ final _vin = RegExp(
 /// A complete plate in the current French format, such as `SS-000-SS`.
 bool isPlate(String query) => _plate.hasMatch(normalize(query));
 
+/// What a plate says by itself. It dates neither the plate nor the car: no
+/// table of series dates was found with a licence (see docs/SOURCES.md).
+enum PlateFormat {
+  current(
+    'Format actuel, attribué en France depuis avril 2009. La plaque ne donne pas l’âge de la voiture : une voiture importée ou plus ancienne a pu recevoir ce numéro après coup. Demande au vendeur la date de première immatriculation, case B de la carte grise.',
+  ),
+  provisional(
+    'Numéro provisoire, à cause des lettres WW. La plaque ne donne pas l’âge de la voiture. Demande au vendeur pourquoi elle n’a pas encore son numéro définitif, par exemple après un import, et sa date de première immatriculation, case B de la carte grise.',
+  ),
+  older(
+    'Si c’est une plaque, elle suit l’ancien format français, remplacé en 2009. Elle ne donne pas l’âge de la voiture.',
+  ),
+  unrecognised(
+    'Format de plaque non reconnu. Les plaques françaises actuelles n’utilisent jamais les lettres I, O et U. Relis ce que tu as saisi.',
+  );
+
+  const PlateFormat(this.message);
+  final String message;
+}
+
+final _plateShape = RegExp(r'^[a-z]{2} ?[0-9]{3} ?[a-z]{2}$');
+
+/// The format [query] has the shape of, or null if it is not like a plate.
+/// A guess from the text alone: `SE 211ch`, `308 SW 110` and `iQ 100 CH` have
+/// the shape of a plate too.
+PlateFormat? plateFormat(String query) {
+  final text = normalize(query);
+  if (_plate.hasMatch(text)) {
+    return text.startsWith('ww')
+        ? PlateFormat.provisional
+        : PlateFormat.current;
+  }
+  if (_olderPlate.hasMatch(text)) return PlateFormat.older;
+  return _plateShape.hasMatch(text) ? PlateFormat.unrecognised : null;
+}
+
 /// A guess only: `308 SW 110` has the shape of an older plate, and some type
 /// codes are as long as a VIN. Never hide a result because of it.
 bool mayBeOlderPlateOrVin(String query) {
