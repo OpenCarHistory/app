@@ -4,7 +4,7 @@
 
 In short:
 
-- **Integrate** the ADEME archives only: March 2015 today, March 2014 next (#4).
+- **Integrate** the ADEME archives only: March 2015 and March 2014, as separate editions.
 - **Only link** to HistoVec, Safety Gate and the manufacturers.
 - **Exclude** the SIV (the French vehicle registration system) and accident or registration statistics.
 - **Exclude** ADEME Car Labelling from imports, and **defer** the Dutch type-approval register and the European CO₂ data. See [Recent catalogues](CATALOGUES_RECENTS.md) (#6).
@@ -26,7 +26,9 @@ Credit to keep with every copy of the data:
 
 > Source: ADEME, "Emissions de CO2 et de polluants des véhicules commercialisés en France", edition 40, March 2015, Licence Ouverte 1.0. Eleven fields extracted, leading and trailing spaces removed.
 
-Keep the link to the dataset page with it. Each record in the app already shows "ADEME · Mars 2015", "Licence Ouverte" and a link to that page. The file inside the archive is dated 31 March 2015 and was published on 15 October 2015. The page now shows an update on 15 December 2025, but the archive downloaded on 27 December 2026 still has the SHA-256 expected by the [converter](../tools/catalog.py), `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. The data has not changed, so the date to credit remains March 2015.
+> Source: ADEME, "Emissions de CO2 et de polluants des véhicules commercialisés en France", March 2014, Licence Ouverte 1.0. Eleven fields extracted, leading and trailing spaces removed, rounding noise removed from decimals.
+
+Keep the link to the dataset page with them. Each record in the app shows its edition, such as "ADEME · Mars 2015", "Licence Ouverte" and a link to that page. The file inside the March 2015 archive is dated 31 March 2015 and was published on 15 October 2015. The page now shows an update on 15 December 2025, but the archive downloaded on 27 December 2026 still has the SHA-256 expected by the [converter](../tools/catalog.py), `ffd87cbcb91392e4892bb514414234bfe4ddd83c52302e12f3434110ddcd315f`. The data has not changed, so the date to credit remains March 2015.
 
 This is a reading of the published terms, not legal advice. It gives no licence for the code.
 
@@ -74,7 +76,7 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | Source | Decision | Reason |
 |---|---|---|
 | ADEME March 2015 | **Integrated**, keep | Rights confirmed, frozen file, CNIT and TVV. Keep every CNIT match |
-| ADEME March 2014 | **Integrate** in #4, as a separate edition | Same licence and same keys. See [the notes below](#march-2014-archive-for-4) |
+| ADEME March 2014 | **Integrated**, as a separate edition | Same licence and same keys. See [the notes below](#march-2014-archive) |
 | ADEME 2001 to 2013 | **Defer** | Same licence, but the files were not examined. Decide after #4 |
 | ADEME Car Labelling | **Do not import**, never merge with the archives. [Measured in #6](CATALOGUES_RECENTS.md) | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
 | RDW type-approval register (Netherlands) | **Defer**, first import [proposed in #6](CATALOGUES_RECENTS.md#proposed-first-import) | CC0. Power, engine speed at maximum power, mass, separate NEDC and WLTP. No torque. Needs a new schema and a search by type-approval number |
@@ -157,12 +159,36 @@ print(sum(not (r[4] or r[7] or r[8]) for r in rows))
 PY
 ```
 
-## March 2014 archive, for #4
+## March 2014 archive
+
+Integrated by #4 with the [converter](../tools/catalog.py), which freezes its address, checksums and columns. The [schema](CATALOGUE.md) gives the mapping and the report.
 
 - **File** · `mars-2014-complete.csv`, dated 19 June 2014, published on 7 July 2014. Windows-1252, semicolons, decimal commas. 55,044 rows, 54,982 distinct CNIT codes, 62 of them on two rows, and 7 exact repeats.
 - **Columns** · The [dictionary](https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/e4ed13fe-a8c3-41fb-b9a6-73f73da6dc2b/20140707-092807/carlab-annuaire-variable.xlsx) describes the 2014 names, which differ from 2015. `lib_mrq` replaces `lib_mrq_doss`, `cod_cbr` replaces `energ` and `co2` replaces `co2_mixte`. The other eight fields keep their names. The last four columns are empty and unnamed.
 - **Error in the dictionary** · The descriptions of `conso_exurb` and `conso_mixte` are swapped. In the data, `conso_mixte` lies between the urban and extra-urban values in 54,959 of the 55,001 complete rows. Trust the column names.
 - **Values** · Decimals carry rounding noise, such as `11,30000019` for 11.3. Combined consumption and CO₂ are missing on the same 34 electric rows. Makes are not spelled as in 2015 (`ALFA-ROMEO`, `ALFA ROMEO`). A few accented characters are damaged in the source, and `date_maj` is empty on 51,797 rows.
+
+## Dates of the plate series
+
+Checked on 29 December 2026 for #106. **No table is used.** The app shows the format of a plate, not the period of its series.
+
+| Candidate | What was found | Verdict |
+|---|---|---|
+| [Francoplaque](https://francoplaque.fr/site_html/f_new3.html) | A date for each series since April 2009, compiled by an association. "© Copyright (depuis 1998)" on the home page, no reuse terms found on the two pages read | Do not copy without a written permission |
+| [Transbus](https://www.transbus.org/dossiers/date-immatriculation.html) | A tool that dates one plate. Its [legal notice](https://www.transbus.org/privacy.html) asks to be contacted before any copy | Do not copy without a written permission |
+| [Car Verif](https://carverif.fr/pages/quelle-immatriculation-quelle-date) | A table on a commercial site, read through search results only. No licence found | Do not copy |
+| [French Wikipedia](https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise) | No table of dates. It links to Francoplaque | Nothing to import |
+| data.gouv.fr | No dataset of series dates found. [One dataset](https://www.data.gouv.fr/datasets/plaques-dimmatriculation-francaises) describes plate types, without dates of series | Nothing to import |
+| [SDES registrations](https://www.data.gouv.fr/datasets/immatriculations-de-vehicules-routiers) | Totals, Licence Ouverte | They count registrations, not plate numbers. A series date worked out from them would be a guess |
+
+Each date is a fact, but a compilation can be protected as a whole. To go further, get a written permission or find a table under an open licence, then record its version, licence and update method here. Published tables differ by several weeks, so show a period and never a day, and answer "unknown" after the last series.
+
+**Source of the formats.** Annex VII of the [order of 9 February 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020237165/), "Composition des numéros d'immatriculation", version in force since 29 June 2015 (LEGIARTI000030801732), and the order of 23 March 2009, which sets the start at 15 April 2009. Read in [LEGI](https://www.data.gouv.fr/datasets/legi-codes-lois-et-reglements-consolides), full archive of 8 November 2026, without the later updates, under the Licence Ouverte.
+
+- **Scope** — two letters, three digits and two letters for a permanent number, the same shape starting with WW for a provisional one. Article 8 of the same order lists the reasons for a WW number, including imports being processed. Field B of the certificate comes from annex III.
+- **Former format** — the note under [article R322-2 of the Code de la route](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032401205) quotes the order of 23 March 2009: cars already registered kept the former rules until 14 October 2009. The date a given plate changed is not known.
+- **Limits** — the shape of the former plates and the absence of I, O and U were not found in these texts. Both come from common knowledge already used by the search.
+- **Update** — nothing is imported or downloaded by the app. Read annex VII again before changing the formats.
 
 ## Which evidence should you ask for?
 
@@ -170,7 +196,7 @@ PY
 
 | Information | Local catalogue or calculation | To ask the seller | Limit, restricted access or unknown |
 |---|---|---|---|
-| Licence plate | Missing | Useful technical fields from the certificate | No SIV lookup by plate |
+| Licence plate | Missing. [Format only](#dates-of-the-plate-series), read on the device | Useful technical fields from the certificate | No SIV lookup by plate. The series is not dated |
 | VIN | Missing | Visual check on site that it matches | No transmission or storage in the app |
 | CNIT | Type code | Field D.2.1 if filled in | Several rows possible |
 | Variant | TVV, make, name | Type, variant and version on the certificate | Trim level and options to be confirmed |
@@ -207,6 +233,6 @@ PY
 
 ## Recommended next steps
 
-1. **March 2014 edition (#4)** · Rights, file and columns are now documented. Static import, separate from March 2015.
+1. **ADEME archives** · March 2015 and March 2014 are integrated (#4). The files from 2001 to 2013 still have to be examined.
 2. **Recalls (#21)** · Import RappelConso alone, as [decided in #20](RAPPELS.md). Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
 3. **Recent catalogues (#6)** · [Compared](CATALOGUES_RECENTS.md). Define a schema that keeps NEDC and WLTP apart before any import, and measure the European data once its servers are back.

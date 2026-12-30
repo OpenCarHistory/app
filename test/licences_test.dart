@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opencarhistory/car.dart';
 import 'package:opencarhistory/licences.dart';
 import 'package:opencarhistory/public_link.dart';
 
@@ -82,6 +83,9 @@ void main() {
     expect(find.textContaining('sans aucune garantie'), findsOneWidget);
     expect(find.textContaining('Licence Ouverte'), findsOneWidget);
     expect(find.textContaining('pas couvertes par l’AGPL'), findsOneWidget);
+    for (final text in [march2015.label, march2014.label, 'bruit d’arrondi']) {
+      expect(find.textContaining(text), findsOneWidget);
+    }
     await tester.binding.setSurfaceSize(const Size(640, 320));
     await tester.pumpAndSettle();
     await tap(tester, 'Voir les mentions');

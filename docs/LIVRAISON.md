@@ -15,7 +15,7 @@ No access to the SIV (the French vehicle registration system), automatic identif
 
 ## Data, components and rights
 
-**Only redistributed dataset** · ADEME, [vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), edition 40 of March 2015. [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence), confirmed on the dataset page on 27 December 2026. It allows transformation and redistribution, including commercially, if every copy credits ADEME and gives the March 2015 date. Keep the link to the dataset page and never suggest that ADEME endorses the app. The [exact credit and its basis](SOURCES.md#licence-of-the-ademe-archives) are in the source register. Eleven fields extracted, leading and trailing spaces removed, no merging. Out of 20,880 rows, 20,819 distinct CNIT codes. The date is that of the catalogue. Updated explicitly by the [converter](../tools/catalog.py) after a review of the rights and the [schema](CATALOGUE.md). No update during a visit.
+**Only redistributed dataset** · ADEME, [vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france), editions of March 2015 (edition 40) and March 2014. [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence), confirmed on the dataset page on 27 December 2026. It allows transformation and redistribution, including commercially, if every copy credits ADEME and gives the date of each edition. Keep the link to the dataset page and never suggest that ADEME endorses the app. The [exact credit and its basis](SOURCES.md#licence-of-the-ademe-archives) are in the source register. Eleven fields extracted, leading and trailing spaces removed, no merging. March 2015 has 20,819 distinct CNIT codes out of 20,880 rows, March 2014 has 54,982 out of 55,044, with the rounding noise removed from its decimals. The date is that of the catalogue. Updated explicitly by the [converter](../tools/catalog.py) after a review of the rights and the [schema](CATALOGUE.md). No update during a visit.
 
 **Distributed notices** · Keep `assets/NOTICES` in the build and the offline copy. With Flutter 3.50.4 and the current lock file, [the check](../tools/notices.py) follows the 14 runtime dependencies in the Dart graph, excluding test tools. It compares the local texts with the generated notices before the checksums are calculated. It then adds the credits and texts missing from the engine's list (FreeType, libjpeg-turbo, Emscripten, musl) and stops if the engine texts differ from those [reviewed](LICENCES.md).
 
@@ -37,27 +37,32 @@ No access to the SIV (the French vehicle registration system), automatic identif
 ```bash
 set -e
 CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh
-python3 -B tools/test_dossier_audit.py
-python3 -B tools/check_dossier.py
-python3 -B tools/check_visit.py
-python3 -B tools/check_print.py
-python3 -B tools/check_install.py
-python3 -B tools/check_offline.py
+bash tools/setup_browser.sh
+bash tools/check_browser.sh
 ```
 
 The [Pages workflow](../.github/workflows/pages.yml) checks PRs and every update to `main` without publishing. Only a [manual run on `main`](SETUP.md#publishing) publishes, once the checks pass. It publishes the head of `main`, so check that this is the approved commit and get the authorisation before starting it. Do not use the repository initialisation script for a release.
+
+### Browser checks in `verify`
+
+The required `verify` check runs the same commands on every PR, on every update to `main` and before every publication. A failure in any of them blocks both the merge and the publication.
+
+- **Pinned tools.** [The setup script](../tools/setup_browser.sh) downloads Chromium 159.0.8154.112 (Chrome for Testing) and the [Python packages](../tools/browser-requirements.txt), Playwright 1.62.0 and pypdf 6.21.4. It compares each file with a recorded SHA-256 checksum. They go into the user cache, never into the build. To change a version, update its checksum, run the checks several times and update the reference environments in these pages.
+- **Scope.** [The runner](../tools/browser_checks.py) executes every `tools/check_*.py` script, up to three at a time, on the build that would be published. A new script with this name is included automatically. The checks need a build for `/app/`, so `verify` fails in a repository with another name. There is no automatic retry. A check that passes only now and then must be fixed.
+- **Reports.** The public log shows the name, duration and result of each check. A failure adds a fixed category or the type of error, with the line numbers in the scripts. The error text is dropped, because Playwright may quote the content of a field. No trace, screenshot, video or log file is uploaded. For more detail, run the script concerned on your own machine.
+- **Duration.** On 27 December 2026, the whole of `verify` took 3 min 35 s on GitHub, including 8 seconds for the browser setup and 69 seconds for the seven checks. The longest, `check_visit.py`, sets the total. Each check is stopped after five minutes.
 
 ## Preparing a private acceptance copy
 
 After the checks on a clean copy of the chosen commit, run `python3 -B tools/candidate.py`. This optional step writes to `build/`, outside `build/web/`. It publishes nothing. For the same build, the same [guide](ESSAIS.md) and the same versions of Python and zlib, two runs produce the same bytes. The name uses the first twelve characters of the ZIP's SHA-256. Keep the full checksum with the tested commit. A file with the same name but different contents blocks writing.
 
-The ZIP contains the guide, the 22 public resources used offline and `och-worker.js` under `app/`. The script checks the base path, the frozen catalogue, the font credits marker and the exact match between the worker, the resources and its template. Any change to the build requires a new compilation and a new acceptance test. Other files remain excluded, including sources, logs and debug files.
+The ZIP contains the guide, the 23 public resources used offline and `och-worker.js` under `app/`. The script checks the base path, the frozen catalogues, the font credits marker and the exact match between the worker, the resources and its template. Any change to the build requires a new compilation and a new acceptance test. Other files remain excluded, including sources, logs and debug files.
 
 On Linux, compare the result of `sha256sum path/to/archive.zip` with the checksum communicated. On macOS, use `shasum -a 256 path/to/archive.zip`. Then unpack into an empty folder and follow `ESSAIS.md`. The guide gives the full cache version, which differs from the ZIP's checksum. These consistency checks prove neither the origin of the build nor the clearance of rights. They do not replace the browser and phone tests.
 
 ## After an authorised deployment
 
-- Check the run's commit and the success of `verify`, then `publish`. From a new profile, check the HTTPS address given by Pages, the `/app/` base, the March 2015 catalogue, the notices in `assets/NOTICES` and the version of `och-worker.js` on the server.
+- Check the run's commit and the success of `verify`, then `publish`. From a new profile, check the HTTPS address given by Pages, the `/app/` base, the March 2015 and March 2014 catalogues, the notices in `assets/NOTICES` and the version of `och-worker.js` on the server.
 - Replay the [purchase cases](RECETTE_ACHAT.md) with fictional data. In particular, check the two rows with the shared CNIT, the correction from −3,400 to +1,100 km, file B being intact and the absence of input after a reload.
 - From a profile already prepared, look for the update online, finish the visit, then close every tab and window of the app. Reopen without a network and view a record. Also test voluntary deletion, then reopening online.
 - Record the revision, browser, results and time. In case of a blocking problem, suspend approval and prepare the rollback below.

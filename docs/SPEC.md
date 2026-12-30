@@ -8,13 +8,13 @@ The app's interface is in French. Interface labels are quoted here in French, wi
 
 ## 1. Starting point and expected outcome
 
-The initial version is a Flutter Web comparison tool. It searches 20,880 rows from the March 2015 ADEME edition locally, covering 20,819 distinct CNIT codes (the French national type-approval identifier). It lets users keep two selections and displays type-approval data. The features described below are the development target. Check the published version to see which ones are available.
+The initial version is a Flutter Web comparison tool. It searches two separate ADEME editions locally: 20,880 rows from March 2015, covering 20,819 distinct CNIT codes (the French national type-approval identifier), and 55,044 rows from March 2014, covering 54,982. It lets users keep two selections and displays type-approval data. The features described below are the development target. Check the published version to see which ones are available.
 
 | Need | First useful result | Limit to preserve |
 |---|---|---|
 | I only have the listing | Search for a model, keep several candidates and prepare questions | The year of first registration is not enough to choose a version |
 | The seller knows the CNIT | Search for the code and compare the variants | A single value can lead to several rows |
-| I only have the licence plate | Explain which fields and supporting documents to ask for | The site does not reconstruct the registration certificate from the plate |
+| I only have the licence plate | Show its format, then explain which fields and supporting documents to ask for | The site does not reconstruct the registration certificate from the plate |
 | The seller shares a report | Record the useful facts with their date and origin | Sharing remains voluntary and coverage may be partial |
 | I am unsure whether to travel | See the missing documents and the discrepancies to clarify | The buyer keeps the final decision |
 
@@ -47,7 +47,8 @@ The personal criterion "CT favorable documenté avant déplacement" (favourable 
 2. Ignore case, common accents, punctuation and extra spaces in free-text search. Keep the source value for display. Rank an exact CNIT ahead of partial matches.
 3. Show the number of candidates, the active filters and a command to clear them. If the catalogue has no result, state which edition was searched and offer to continue without a record.
 4. Highlight useful differences, including fuel, power, gearbox, mass and variant. Never arbitrarily select the first row.
-5. Keep two independent selections. Replacing a selection requires an explicit action. Changing a candidate record does not delete the readings already entered.
+5. From the certificate fields D.1, D.2, D.2.1, D.3, P.2 and P.3, list the possible versions, show which fields agree, differ or are missing, and name the next field to ask for. Never treat the last one left as confirmed.
+6. Keep two independent selections. Replacing a selection requires an explicit action. Changing a candidate record does not delete the readings already entered.
 
 Every record gives access to the producer, edition, units, licence and limits. Missing data is shown as "Non renseigné" (not provided). A type-approval value remains identified as such. Torque and its engine-speed range require published data for the variant concerned.
 
@@ -102,7 +103,7 @@ This table lists the options selected and the validations still needed. Before i
 
 | Resource | Intended use | Initial decision |
 |---|---|---|
-| [ADEME, vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | Versions, specifications, emissions | March 2015 integrated under the [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). Check every other edition separately |
+| [ADEME, vehicles sold in France](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france) | Versions, specifications, emissions | March 2015 and March 2014 integrated separately under the [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf) (French open licence). Check every other edition separately |
 | [HistoVec](https://histovec.interieur.gouv.fr/histovec/acheteur) and [Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/R68264) | Voluntary sharing and reading of administrative information | Official link and entry by the buyer. Accidents subject to supervised repair do not cover all accidents |
 | [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | Potential French recall campaigns | Licence Ouverte 2.0. Import allowed in #21 under [conditions](RAPPELS.md#conditions-for-the-import): match on type-approval number and production dates, remove VIN ranges |
 | [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | Candidate European alerts | Link only. RappelConso already carries most of its vehicle alerts that concern France |

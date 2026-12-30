@@ -1,4 +1,4 @@
-"""Check that only a manual run on main can publish the site."""
+"""Check that every run is verified and that only a manual run on main can publish the site."""
 import re
 import unittest
 from pathlib import Path
@@ -23,7 +23,18 @@ class WorkflowTests(unittest.TestCase):
 
     def test_verify_always_runs(self):
         self.assertNotRegex(self.jobs["verify"], r"(?m)^    if:")
-        self.assertIn("- run: bash tools/check.sh\n", self.jobs["verify"])
+        # In this order, so that the browser checks use the build that may be published.
+        steps = re.findall(r"(?m)^      - (.+)$", self.jobs["verify"])
+        self.assertEqual(steps[1:5], [
+            "run: bash tools/setup.sh", "run: bash tools/setup_browser.sh",
+            "run: bash tools/check.sh", "run: bash tools/check_browser.sh"])
+        self.assertEqual(steps[5:], [f"if: {MANUAL}"])
+        self.assertNotIn("continue-on-error", self.jobs["verify"])
+
+    def test_no_report_upload(self):
+        # The Pages build is the only upload. No trace, screenshot, video or log.
+        uploads = re.findall(r"uses: (\S*upload\S*)@", "".join(self.jobs.values()))
+        self.assertEqual(uploads, ["actions/upload-pages-artifact"])
 
     def test_upload_is_manual(self):
         self.assertIn(
