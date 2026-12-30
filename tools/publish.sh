@@ -53,6 +53,10 @@ for f in assets/ademe-2014-03.json docs/RAPPELS.md lib/recalls.dart test/recalls
   [[ -f "$f" && ! -L "$f" ]] || exit 1
   files+=("$f")
 done
+for f in assets/recalls.json lib/recall_edition.dart test/recall_edition_test.dart tools/recalls.py tools/test_recalls.py tools/compare_recalls.py; do
+  check_source "$f"
+  files+=("$f")
+done
 for f in docs/LECTURE_PDF.md tools/pdf/bench.py tools/pdf/probe.mjs; do
   [[ -f "$f" && ! -L "$f" ]] || exit 1
   files+=("$f")

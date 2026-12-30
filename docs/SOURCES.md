@@ -8,7 +8,7 @@ In short:
 - **Only link** to HistoVec, Safety Gate and the manufacturers.
 - **Exclude** the SIV (the French vehicle registration system) and accident or registration statistics.
 - **Exclude** ADEME Car Labelling from imports, and **defer** the Dutch type-approval register and the European CO₂ data. See [Recent catalogues](CATALOGUES_RECENTS.md) (#6).
-- **Import** recalls from RappelConso only, in #21, under the [conditions set in #20](RAPPELS.md#conditions-for-the-import).
+- **Import** recalls from RappelConso only, under the [conditions set in #20](RAPPELS.md#conditions-for-the-import). Done in #21, with a [dated edition](RAPPELS.md#the-bundled-edition).
 
 ## Licence of the ADEME archives
 
@@ -81,7 +81,7 @@ This is a reading of the published terms, not legal advice. It gives no licence 
 | ADEME Car Labelling | **Do not import**, never merge with the archives. [Measured in #6](CATALOGUES_RECENTS.md) | Rights are clear. No CNIT or TVV to match on, no torque or engine speed, and consumption by speed phase, unlike the archives' urban and extra-urban values |
 | RDW type-approval register (Netherlands) | **Defer**, first import [proposed in #6](CATALOGUES_RECENTS.md#proposed-first-import) | CC0. Power, engine speed at maximum power, mass, separate NEDC and WLTP. No torque. Needs a new schema and a search by type-approval number |
 | European Environment Agency | **Defer**, not measured in #6 | Rights are clear. Rows are registrations, so size and grouping must be measured, and the columns checked. A European type-approval number is not a CNIT |
-| RappelConso V2 | **Import** in #21, under [conditions](RAPPELS.md#conditions-for-the-import) | Rights are clear and 95% of car notices give a type-approval number. A name match is wrong most of the time (see below) and VIN ranges must be removed |
+| RappelConso V2 | **Integrated** in #21, under [conditions](RAPPELS.md#conditions-for-the-import) | Rights are clear and 95% of car notices give a type-approval number. A name match is wrong most of the time (see below) and VIN ranges must be removed |
 | Safety Gate | **Only link** | RappelConso's car notices are its alerts concerning France, [under the same number](RAPPELS.md#measurements) |
 | HistoVec | **Only link**, voluntary entry of the facts seen | Individual data shared by the seller. Never query, scrape or save a sharing link |
 | SIV | **Exclude** | Restricted, paid and personal data. No search for a person or a plate |
@@ -212,5 +212,5 @@ Integrated by #4 with the [converter](../tools/catalog.py), which freezes its ad
 ## Recommended next steps
 
 1. **ADEME archives** · March 2015 and March 2014 are integrated (#4). The files from 2001 to 2013 still have to be examined.
-2. **Recalls (#21)** · Import RappelConso alone, as [decided in #20](RAPPELS.md). Compare the EU type-approval number and production dates, never the name alone, and remove VIN ranges.
+2. **Recalls (#22)** · RappelConso is [imported](RAPPELS.md#the-bundled-edition) without its VIN ranges. Compare the EU type-approval number and production dates, never the name alone.
 3. **Recent catalogues (#6)** · [Compared](CATALOGUES_RECENTS.md). Define a schema that keeps NEDC and WLTP apart before any import, and measure the European data once its servers are back.

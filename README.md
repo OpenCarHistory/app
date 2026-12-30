@@ -37,6 +37,8 @@ Source: [ADEME, data on vehicles sold in France](https://www.data.gouv.fr/datase
 
 No lookup by licence plate in the SIV (the French vehicle registration system). No history linked to a person and no guarantee about a specific car. Search and selections stay in memory, in the browser. Requests to access the site go through its host. No API key or AI service is needed.
 
+Recalls: [DGCCRF, RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits), copy of 28 December 2026, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf). 1,870 car and motorcycle notices, without the VIN ranges. The app shows the date of this copy but does not compare it with a car yet. [Contents, limits and update](docs/RAPPELS.md#the-bundled-edition).
+
 See the [register of sources and remaining checks](docs/SOURCES.md) and the [comparison of recent catalogues](docs/CATALOGUES_RECENTS.md).
 
 ## Development
@@ -73,6 +75,7 @@ Options to assess, depending on the rights and reliability of the sources
 |---|---|
 | Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`) |
 | ADEME data in `assets/ademe.json` and `assets/ademe-2014-03.json` | [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), with credit to ADEME. Not covered by the AGPL. |
+| RappelConso data in `assets/recalls.json` | [Licence Ouverte 2.0](https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf), with credit to the DGCCRF. Not covered by the AGPL. |
 | Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
 
 In the app, "Licence et code source" (licence and source code), at the bottom of the home screen, names the licence, states that there is no warranty and links to this repository. The full licence text and the notices of the components are read from the build, so they stay available offline.

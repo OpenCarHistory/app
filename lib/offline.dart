@@ -134,7 +134,7 @@ class _OfflinePageState extends State<OfflinePage> with WidgetsBindingObserver {
                   if (pending) const LinearProgressIndicator(),
                   const SizedBox(height: 16),
                   const Text(
-                    'Prépare la copie en ligne avant ta visite. Prévois environ 27 Mo pour la recherche, les fiches et les outils du dossier. Les sites externes restent accessibles uniquement avec une connexion.',
+                    'Prépare la copie en ligne avant ta visite. Prévois environ 28 Mo pour la recherche, les fiches et les outils du dossier. Les sites externes restent accessibles uniquement avec une connexion.',
                   ),
                   const SizedBox(height: 12),
                   const Text(

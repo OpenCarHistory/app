@@ -1,7 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'car.dart';
+import 'observation_date.dart';
 import 'public_link.dart';
+import 'recall_edition.dart';
 
 class RecallButton extends StatelessWidget {
   const RecallButton({super.key, this.cars = const []});
@@ -13,14 +16,17 @@ class RecallButton extends StatelessWidget {
     label: const Text('Vérifier les rappels'),
     onPressed: () => Navigator.push<void>(
       context,
-      MaterialPageRoute(builder: (_) => _RecallGuide(cars)),
+      MaterialPageRoute(builder: (_) => RecallGuide(cars: cars)),
     ),
   );
 }
 
-class _RecallGuide extends StatelessWidget {
-  const _RecallGuide(this.cars);
+class RecallGuide extends StatelessWidget {
+  const RecallGuide({super.key, this.cars = const [], this.today});
   final List<Car> cars;
+
+  /// Current day by default.
+  final DateTime? today;
 
   @override
   Widget build(BuildContext context) {
@@ -40,8 +46,10 @@ class _RecallGuide extends StatelessWidget {
                   Text('À confirmer avec le constructeur', style: title),
                   const SizedBox(height: 8),
                   const Text(
-                    'Aucune campagne n’est chargée dans l’application. Même si tu ne trouves aucun avis, un rappel peut concerner le véhicule.',
+                    'Même si tu ne trouves aucun avis, un rappel peut concerner le véhicule.',
                   ),
+                  const SizedBox(height: 12),
+                  _EditionStatus(today),
                   if (cars.isNotEmpty) ...[
                     const Divider(height: 32),
                     Text('Repères du catalogue', style: title),
@@ -94,4 +102,50 @@ class _RecallGuide extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Says which copy of the notices the app holds and how old it is.
+class _EditionStatus extends StatefulWidget {
+  const _EditionStatus(this.today);
+  final DateTime? today;
+
+  @override
+  State<_EditionStatus> createState() => _EditionStatusState();
+}
+
+class _EditionStatusState extends State<_EditionStatus> {
+  // Read here only, so that the notices do not slow down the first screen.
+  final Future<RecallEdition> edition = rootBundle
+      .loadString(recallAsset)
+      .then(RecallEdition.decode);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: edition,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return const Text(
+          'La copie des avis RappelConso est indisponible. Consulte directement le site.',
+        );
+      }
+      final edition = snapshot.data;
+      if (edition == null) return const Text('Lecture des avis…');
+      final date = formatDay(edition.retrieved);
+      final count = edition.notices.length;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'L’application contient $count avis RappelConso pour les voitures et les deux-roues, copie du $date. Elle ne les compare pas à ton véhicule. Source DGCCRF, sous Licence Ouverte 2.0.',
+          ),
+          if (edition.isOutdated(widget.today ?? DateTime.now())) ...[
+            const SizedBox(height: 12),
+            const Text(
+              'Cette copie a plus de 30 jours ou sa date est incertaine. Des avis ont pu être ajoutés, corrigés ou retirés. Consulte le site pour l’état actuel.',
+            ),
+          ],
+        ],
+      );
+    },
+  );
 }

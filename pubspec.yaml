@@ -16,3 +16,4 @@ flutter:
   assets:
     - assets/ademe.json
     - assets/ademe-2014-03.json
+    - assets/recalls.json

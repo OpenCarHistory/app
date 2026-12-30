@@ -1,6 +1,6 @@
 # Checking recalls before buying
 
-From the home page, a search with no result, a record or the comparison, choose "Vérifier les rappels" (check recalls). The guide works offline. It shows the variants of the open record to help prepare the discussion with the seller. No recall notice is bundled and opening the guide triggers no external search.
+From the home page, a search with no result, a record or the comparison, choose "Vérifier les rappels" (check recalls). The guide works offline. It shows the variants of the open record to help prepare the discussion with the seller. The app contains a dated copy of the RappelConso car notices. The guide shows how many there are, the day they were copied and a warning once that copy is more than 30 days old. It does not compare them with the car yet, and opening the guide triggers no external search.
 
 Look up notices by hand if necessary. After confirmation, the browser opens the chosen public page in another tab, without a referrer, input or added identifier. The third-party site then receives the usual connection information and applies its own rules. Cancelling keeps you in the app.
 
@@ -12,11 +12,11 @@ Issue [#20](https://github.com/OpenCarHistory/app/issues/20). It replaces the pr
 
 | Source | Verdict | Reason |
 |---|---|---|
-| DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | **Import allowed** in #21, under the [conditions below](#conditions-for-the-import) | Clear licence, updated continuously, follows corrections, and 95% of car notices give an EU type-approval number |
+| DGCCRF · [RappelConso V2](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits) | **Imported** in #21, under the [conditions below](#conditions-for-the-import) | Clear licence, updated continuously, follows corrections, and 95% of car notices give an EU type-approval number |
 | European Commission · [Safety Gate](https://ec.europa.eu/safety-gate/screen/home) | **Only link** | Importing it too would mostly add alerts with no known link to France, and its weekly files keep the uncorrected text |
 | French commercial version, from the ADEME catalogue | **No automatic match** | The catalogue has neither a type-approval number nor a manufacturing date |
 
-Until #21 and #22 are done, the app still bundles no notice and only links to both sites. Even after them, a match is a lead: only the make's network can confirm that a campaign applies to a car.
+Until #22 is done, the app compares no notice with a car and only links to both sites. Even after it, a match is a lead: only the make's network can confirm that a campaign applies to a car.
 
 ## What each source offers
 
@@ -88,7 +88,64 @@ For #21, from RappelConso only:
 4. **Detect changes between editions** · Compare the fields, because the version number does not change. A notice that disappears must leave the app and be reported, since it may have been withdrawn.
 5. **Use the alert number as the key** · It is the same in both sources, so no grouping by name or translation is needed.
 
-Use fictional data to test corrections, withdrawals, scope conflicts, destination domains, expiry and recovery of the last valid dataset after a failure. While these checks are missing, no recall download or update task may start.
+Fictional data tests corrections, withdrawals, scope conflicts, destination domains, expiry and recovery of the last valid dataset after a failure, in [the import tests](../tools/test_recalls.py) and [the reader tests](../test/recall_edition_test.dart).
+
+## The bundled edition
+
+[`assets/recalls.json`](../assets/recalls.json) comes from the RappelConso V2 export of 28 December 2026. Credit to keep with every copy:
+
+> Source: DGCCRF, "RappelConso V2 - Rappels de produits", copied on 28 December 2026, Licence Ouverte 2.0. Eight fields kept for cars and motorcycles, type-approval numbers and production dates extracted from the text.
+
+| Measured on this edition | Notices |
+|---|---:|
+| Total, published from 19 January 2018 to 25 December 2026 | 1,870 |
+| With at least one type-approval number | 1,774 |
+| With complete production ranges | 1,388 |
+| With both | 1,344 |
+| Without a make | 1 |
+
+### Schema v1
+
+The header gives the source, credit, licence, dataset page, day of the copy, SHA-256 of the export and SHA-256 of the edition itself, calculated on everything else in the file. Each notice is an array on its own line, sorted by alert number, so that a review shows exactly what changed.
+
+| Index | Field | Rule |
+|---|---|---|
+| 0 | reference | Alert number in capitals. It is the key |
+| 1 | published | Publication date. It says nothing about manufacture |
+| 2 | make | As published. Empty if the notice names none |
+| 3 | model | The notice's short label. The longer model text is not kept, because it contains VIN ranges |
+| 4 | risk | Published values from a closed list, separated by a vertical bar |
+| 5 | approvals | Type-approval numbers without extension or leading zeros. Numbers whose directive cannot be read are left out |
+| 6 | periods | Production ranges as pairs of full dates |
+| 7 | url | Address of the notice on `rappel.conso.gouv.fr` |
+
+**An empty period or type-approval list means unknown**, never "not concerned". Periods are kept only if the ranges explain every date in the text. A single date, a month, a typing error or a model name that looks like a year, such as 2008, leaves the list empty. That is why 1,388 notices have a period here, while 1,440 give at least two full dates. When a notice has several ranges, the model that each one covers is not kept.
+
+The app also has no instruction to show, because the source leaves that field empty for cars. The guide sends the user to the notice and the make.
+
+### Update
+
+Nothing is automatic. Check the licence on the [dataset page](https://www.data.gouv.fr/datasets/rappelconso-v2-rappels-de-produits), then run from the root:
+
+```bash
+python3 -B tools/recalls.py --download
+```
+
+To import an export already downloaded, keep it outside the repository because of the VIN ranges, and use `--export path/to/export.json --retrieved 2026-12-28`. Without an option, the tool checks the bundled file offline.
+
+The report lists the notices added, corrected (with the fields that changed) and withdrawn. Copy it into the pull request, check the withdrawn notices on the official site, and update the date and the measurements above.
+
+The whole import is refused, and the current file stays in place, in any of these cases:
+
+- the export is unreadable, empty, from another category or missing a column;
+- an address leads anywhere other than a notice on `rappel.conso.gouv.fr`;
+- a kept field contains a VIN, a long part of one or a licence plate;
+- two rows with the same alert number differ, since nothing says which one is right;
+- the risk is not in the known list;
+- the export is older than the current edition;
+- more than 10 notices disappear at once, which looks like a truncated export. After checking them, add `--allow-withdrawals`.
+
+The message gives the rule and a count, never the text of a notice. To go back to an earlier edition, revert the commit.
 
 ## What could not be checked
 

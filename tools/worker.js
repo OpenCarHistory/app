@@ -38,6 +38,7 @@ async function availability() {
     if (path.startsWith("assets/assets/ademe")) missing.add("catalogue ADEME");
     else if (path.startsWith("canvaskit/")) missing.add("moteur graphique");
     else if (path.startsWith("assets/fonts/")) missing.add("polices");
+    else if (path === "assets/assets/recalls.json") missing.add("avis RappelConso");
     else missing.add("fichiers de l’application");
   }
   return missing.size ? "incomplete:" + [...missing].join(", ") : "ready";

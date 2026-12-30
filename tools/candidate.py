@@ -7,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from catalog import EDITIONS, check_snapshot
 from notices import MARKER
 from offline import PUBLIC, read_resource, render_worker
+from recalls import parse as check_recalls
 
 
 def archive(web, guide):
@@ -16,6 +17,7 @@ def archive(web, guide):
         raise ValueError("Rebuild for the /app/ path")
     for edition in EDITIONS:
         check_snapshot(edition, files["assets/assets/" + edition.out.name])
+    check_recalls(files["assets/assets/recalls.json"])
     if MARKER.encode() not in files["assets/NOTICES"]:
         raise ValueError("Font notices missing")
     version, worker = render_worker(files.__getitem__)

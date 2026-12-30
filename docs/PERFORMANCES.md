@@ -51,6 +51,21 @@ Measured on 27 December 2026 for [#4](https://github.com/OpenCarHistory/app/issu
 - **First result, warm** — just above the 20% threshold, by 273 ms. Both files are then local, so the first search covers 3.6 times as many rows. It was 1,828 ms (+41%) before text normalisation was rewritten as a single pass. Individual values, one edition: 1,293, 1,219, 1,322, 1,304 and 1,216 ms. Two editions: 1,494, 1,605, 1,441, 1,566 and 1,568 ms.
 - **Size** — `ademe-2014-03.json` adds 6,894,471 bytes, 561,383 with gzip. The total is 1.0% above the threshold of 3,890,368 bytes set from the December 2026 reference. The version with one edition was already 3.9% above that reference. The offline copy grows from about 20 to 27 MB.
 
+## With the recall notices
+
+Measured on 29 December 2026 for [#21](https://github.com/OpenCarHistory/app/issues/21), before and after adding `assets/recalls.json`, one after the other on the same machine and with the same settings as the two editions above. Medians of five pairs.
+
+| Median | Without the notices | With the notices | Difference |
+|---|---:|---:|---:|
+| First render, cold (ms) | 7,321 | 7,305 | −0.2% |
+| First result, cold (ms) | 8,188 | 8,122 | −0.8% |
+| Results from both editions, cold (ms) | 9,700 | 9,412 | −3.0% |
+| First render, warm (ms) | 501 | 504 | +0.6% |
+| First result, warm (ms) | 1,319 | 1,316 | −0.2% |
+| Initial size, gzip (bytes) | 3,935,945 | 3,937,590 | +0.04% |
+
+The notices, 418,796 bytes raw and about 70,400 with gzip, are requested only when "Vérifier les rappels" (check recalls) opens. Only the code that reads them adds to the initial size, which is 1.2% above the threshold of 3,890,368 bytes. It was already 1.2% above without them. The offline copy grows from 27.3 to 27.7 MB.
+
 ## Reproducing without telemetry
 
 From the [prepared root](../README.md), use Chromium and the Playwright Python package installed in the test environment. The `CHROMIUM` variable can give the executable. The measurement needs no external service and no change to the Flutter dependencies.
