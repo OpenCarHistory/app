@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 
 from check_offline import Handler, ROOT, require
+from flutter_input import TAKEOVER, focus
 
 
 def manifest(home):
@@ -37,7 +38,7 @@ def run(browser, server):
     url = manifest(home)
     page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,
                             has_touch=True, locale="fr-FR")
-    page.add_init_script("window.open = (...args) => {window.destination = args}")
+    page.add_init_script(TAKEOVER + "window.open = (...args) => {window.destination = args}")
     session = page.context.new_cdp_session(page)
     session.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 38, "bottom": 26}})
     page.goto(home)
@@ -60,7 +61,7 @@ def run(browser, server):
     tap("Hors ligne")
     tap("Back")
     field = page.get_by_role("textbox").first
-    field.click()
+    focus(page, field)
     page.set_viewport_size({"width": 390, "height": 480})
     page.keyboard.insert_text("Megane dCi")
     page.get_by_role("checkbox", name="RENAULT MEGANE").first.wait_for()
