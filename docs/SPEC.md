@@ -214,6 +214,6 @@ Measure initial load cost, catalogue decoding, search time and transferred size 
 
 **Stable version.** Full acceptance testing for every delivered feature, verified privacy, up-to-date documentation and sources, tested mobile access and rollback path. PDF import, a recall database or any other conditional feature may stay disabled if testing or rights are insufficient. Explain these limits in the release notes.
 
-**Code licence.** [GNU AGPL, version 3 only](../LICENSE), chosen by the maintainer. The public data and third-party components keep their own licences.
+**Code licence.** [GNU AGPL, version 3 only](../LICENSE), chosen by the maintainer, with an [app store permission](../APP_STORE_PERMISSION.md). The public data and third-party components keep their own licences.
 
 **Later decisions.** Additional countries, optional persistent storage and native distribution.

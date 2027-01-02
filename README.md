@@ -71,7 +71,7 @@ Options to assess, depending on the rights and reliability of the sources
 
 | Part | Licence |
 |---|---|
-| Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`) |
+| Code, tests, tools, documentation, interface text and icons written for OpenCarHistory | [GNU AGPL, version 3 only](LICENSE) (`AGPL-3.0-only`), with the [app store permission](APP_STORE_PERMISSION.md) |
 | ADEME data in `assets/ademe.json` and `assets/ademe-2014-03.json` | [Licence Ouverte 1.0](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), with credit to ADEME. Not covered by the AGPL. |
 | Flutter, Dart packages and fonts included in the build | Their own licences, listed in the build's `assets/NOTICES`. See the [component table](docs/LIVRAISON.md#data-components-and-rights). |
 
@@ -79,6 +79,8 @@ In the app, "Licence et code source" (licence and source code), at the bottom of
 
 Copyright (C) 2026 OpenCarHistory contributors. Anyone may use, change and redistribute the code under the AGPL, including commercially. Anyone who distributes it, modified or not, or lets people use a modified version over a network, must give them access to its source code under the same licence. The software comes without any warranty.
 
+The app store permission lets anyone publish the app or a modified version on a store such as Apple's, whose terms could otherwise conflict with the AGPL. The source code must stay freely available to everyone.
+
 These licences also apply to the versions published in this repository before the `LICENSE` file was added on 27 December 2026.
 
-By submitting a contribution, you agree to license it under `AGPL-3.0-only`. Only submit work that you have the right to license this way. You keep your copyright. See [the licence of your contribution](CONTRIBUTING.md#licence-of-your-contribution).
+By submitting a contribution, you agree to license it under `AGPL-3.0-only` with the app store permission. Only submit work that you have the right to license this way. You keep your copyright. See [the licence of your contribution](CONTRIBUTING.md#licence-of-your-contribution).

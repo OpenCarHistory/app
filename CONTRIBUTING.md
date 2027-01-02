@@ -53,8 +53,8 @@ Work on a branch or a fork, then open a pull request against `main`. Fill in the
 
 ## Licence of your contribution
 
-By submitting a contribution, you agree to license it under `AGPL-3.0-only`, the [licence of the project](README.md#licences). You keep the copyright on your work.
+By submitting a contribution, you agree to license it under `AGPL-3.0-only` with the [app store permission](APP_STORE_PERMISSION.md), like the [rest of the project](README.md#licences). You keep the copyright on your work.
 
 - Only submit work that you have the right to license this way. If you wrote it for an employer or a client, check first that they allow it.
-- If part of it comes from someone else, such as code, an icon or a font, give its source and licence in the pull request and keep its notices. Do not submit it if it has no licence or if its licence is not compatible with the AGPL.
+- If part of it comes from someone else, such as code, an icon or a font, give its source and licence in the pull request and keep its notices. Do not submit it if it has no licence or if its licence is not compatible with the AGPL. Code under the GPL or AGPL from another project also needs its authors' agreement to the app store permission, so ask before you use it.
 - Data keeps the licence of its provider and is recorded in the [register of sources](docs/SOURCES.md).

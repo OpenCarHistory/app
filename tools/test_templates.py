@@ -64,6 +64,13 @@ class TemplateTests(unittest.TestCase):
         template = ".github/pull_request_template.md"
         for path in ("README.md", "CONTRIBUTING.md", template):
             self.assertIn("`AGPL-3.0-only`", read(path), path)
+            self.assertIn("APP_STORE_PERMISSION.md", read(path), path)
+
+    def test_app_store_permission_requires_the_source(self):
+        permission = read("APP_STORE_PERMISSION.md")
+        for text in ("section 7", "Corresponding Source", "at no charge"):
+            self.assertIn(text, permission)
+        self.assertIn(" APP_STORE_PERMISSION.md ", read("tools/publish.sh"))
 
     def test_private_reporting_matches_the_privacy_page(self):
         for path in ("SECURITY.md", "docs/CONFIDENTIALITE.md"):
@@ -72,7 +79,7 @@ class TemplateTests(unittest.TestCase):
             self.assertIn("only if GitHub", text)
 
     def test_local_links(self):
-        for path in ("CONTRIBUTING.md", "SECURITY.md"):
+        for path in ("CONTRIBUTING.md", "SECURITY.md", "APP_STORE_PERMISSION.md"):
             for target in re.findall(r"\]\((?!https?:)([^)#]+)", read(path)):
                 self.assertTrue((ROOT / target).is_file(), f"{path}: {target}")
 

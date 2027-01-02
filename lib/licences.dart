@@ -61,7 +61,7 @@ class AboutPage extends StatelessWidget {
                   Text('OpenCarHistory', style: title),
                   const SizedBox(height: 8),
                   const Text(
-                    'Copyright (C) 2026 contributeurs d’OpenCarHistory. Logiciel libre sous licence GNU AGPL, version 3 uniquement (AGPL-3.0-only). Tu peux l’utiliser, le modifier et le redistribuer selon les termes de cette licence.',
+                    'Copyright (C) 2026 contributeurs d’OpenCarHistory. Logiciel libre sous licence GNU AGPL, version 3 uniquement (AGPL-3.0-only). Tu peux l’utiliser, le modifier et le redistribuer selon les termes de cette licence. Une autorisation supplémentaire permet aussi de le publier sur les boutiques d’applications. Son texte se trouve avec le code source.',
                   ),
                   const SizedBox(height: 12),
                   const Text(

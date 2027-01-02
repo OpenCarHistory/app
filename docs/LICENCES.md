@@ -87,3 +87,9 @@ These points are uncertain and need a decision or a legal opinion before release
 2. **Material Icons.** The SDK gives CC BY 4.0, while Google's [`material-design-icons` package](https://www.npmjs.com/package/material-design-icons) declares Apache-2.0. The build follows the SDK and credits the font under CC BY 4.0, the stricter of the two on attribution.
 3. **`NOTICE` files.** Apache-2.0 requires any `NOTICE` file to be passed on. The Dart packages have none. The source trees of Wuffs, Abseil and FlatBuffers were not checked.
 4. **Unused modules.** `skwasm`, `wimp` and `webparagraph` are published without being used. Removing them from the upload would reduce what has to be reviewed.
+5. **App store permission.** The [permission](../APP_STORE_PERMISSION.md) was written without a lawyer on 29 December 2026 ([#119](https://github.com/OpenCarHistory/app/issues/119)). Before the first store release, have a lawyer check:
+   - whether its wording covers the store's current terms, in particular Apple's end-user licence and developer agreement, which were not reviewed here;
+   - whether it is valid under French law, and whether the notice in the README is enough for section 7 of the AGPL, which asks for a statement in the relevant source files;
+   - who holds the rights to the code written with AI tools, since only a rights holder can grant this permission.
+
+   Every contribution must carry the same permission. Accepting one under the AGPL alone would block a store release until its author agrees.
