@@ -64,8 +64,9 @@ class MileageReport {
         final unit = group.key;
         final items = group.value;
         if (items.map((v) => v.reading).toSet().length > 1) {
+          // No value of the day can be trusted: keep the last reliable reading
+          // as the reference, so that a later drop is not hidden.
           conflicts.add(items);
-          previous.remove(unit);
           continue;
         }
         final next = items.first;

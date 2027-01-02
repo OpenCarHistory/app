@@ -41,9 +41,15 @@ This date shows when the mileage was stated. The date of the odometer reading ma
 
 ## Reading the differences
 
-"Compteur" compares two different days with documented readings in the same unit. Nothing is calculated between kilometres and miles. A disagreement on the same day interrupts the series concerned. Identical values on one day count once. A statement alone, an odometer reading without a unit or a partial date does not contribute to the calculation.
+"Compteur" compares two different days with documented readings in the same unit. Nothing is calculated between kilometres and miles. A disagreement on the same day is listed as a discrepancy, and none of that day's values is used in the comparison. The next reading is compared with the last reliable reading before that day, and the result cites both dates. Without an earlier reliable reading, nothing is compared. Identical values on one day count once. A statement alone, an odometer reading without a unit or a partial date does not contribute to the calculation.
 
 A replacement, even if only stated, separates the series and neutralises its period. Without a date, all comparisons are suspended. For positive or zero differences, the indicative rate is rounded from the difference multiplied by 365.25 and divided by the number of days elapsed. A decrease calls for rereading the documents.
+
+### Test with a day of conflicting readings
+
+1. In A, add four reports seen with the unit km. Enter 150 000 on 04/05/2019, 160 000 and 165 000 on 04/05/2021, then 90 000 on 04/05/2023.
+2. Open "Préparer ma visite", then "Questions". Check that two discrepancies appear: the different readings of 2021, and a 60,000 km decrease citing 04/05/2019 and 04/05/2023. Find both in "Relire la synthèse".
+3. Add a service entry dated 01/06/2022 with the odometer replacement switched on. The decrease disappears, because the readings no longer belong to the same period. The 2021 discrepancy remains.
 
 ## Checking the latest inspection
 
