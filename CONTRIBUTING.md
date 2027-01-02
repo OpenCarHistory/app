@@ -51,4 +51,10 @@ If you change what the app stores, sends, copies or prints, also follow the [pri
 
 Work on a branch or a fork, then open a pull request against `main`. Fill in the template: the linked issue, the checks you ran and every failure, including one that already happens on `main`. The maintainer reviews and merges. Merging does not publish the site.
 
-By submitting a contribution, you agree to license it under `AGPL-3.0-only`, as stated in the [README](README.md#licences). Only submit work that you have the right to license this way.
+## Licence of your contribution
+
+By submitting a contribution, you agree to license it under `AGPL-3.0-only`, the [licence of the project](README.md#licences). You keep the copyright on your work.
+
+- Only submit work that you have the right to license this way. If you wrote it for an employer or a client, check first that they allow it.
+- If part of it comes from someone else, such as code, an icon or a font, give its source and licence in the pull request and keep its notices. Do not submit it if it has no licence or if its licence is not compatible with the AGPL.
+- Data keeps the licence of its provider and is recorded in the [register of sources](docs/SOURCES.md).
