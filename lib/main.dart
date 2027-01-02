@@ -571,10 +571,12 @@ class _CatalogState extends State<Catalog> {
                             ),
                           ),
                           if (!plateTyped &&
-                              (query.text.isNotEmpty || !filters.empty))
+                              (query.text.isNotEmpty || !filters.empty)) ...[
+                            const SizedBox(height: 12),
                             const Text(
                               '0 candidat · essaie une autre recherche ou retire les filtres.',
                             ),
+                          ],
                           const SizedBox(height: 18),
                           Wrap(
                             spacing: 8,
