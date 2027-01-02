@@ -37,15 +37,20 @@ No access to the SIV (the French vehicle registration system), automatic identif
 ```bash
 set -e
 CI=true GITHUB_REPOSITORY=OpenCarHistory/app bash tools/check.sh
-python3 -B tools/test_dossier_audit.py
-python3 -B tools/check_dossier.py
-python3 -B tools/check_visit.py
-python3 -B tools/check_print.py
-python3 -B tools/check_install.py
-python3 -B tools/check_offline.py
+bash tools/setup_browser.sh
+bash tools/check_browser.sh
 ```
 
 The [Pages workflow](../.github/workflows/pages.yml) checks PRs and every update to `main` without publishing. Only a [manual run on `main`](SETUP.md#publishing) publishes, once the checks pass. It publishes the head of `main`, so check that this is the approved commit and get the authorisation before starting it. Do not use the repository initialisation script for a release.
+
+### Browser checks in `verify`
+
+The required `verify` check runs the same commands on every PR, on every update to `main` and before every publication. A failure in any of them blocks both the merge and the publication.
+
+- **Pinned tools.** [The setup script](../tools/setup_browser.sh) downloads Chromium 159.0.8154.112 (Chrome for Testing) and the [Python packages](../tools/browser-requirements.txt), Playwright 1.62.0 and pypdf 6.21.4. It compares each file with a recorded SHA-256 checksum. They go into the user cache, never into the build. To change a version, update its checksum, run the checks several times and update the reference environments in these pages.
+- **Scope.** [The runner](../tools/browser_checks.py) executes every `tools/check_*.py` script, up to three at a time, on the build that would be published. A new script with this name is included automatically. The checks need a build for `/app/`, so `verify` fails in a repository with another name. There is no automatic retry. A check that passes only now and then must be fixed.
+- **Reports.** The public log shows the name, duration and result of each check. A failure adds a fixed category or the type of error, with the line numbers in the scripts. The error text is dropped, because Playwright may quote the content of a field. No trace, screenshot, video or log file is uploaded. For more detail, run the script concerned on your own machine.
+- **Duration.** On 27 December 2026, the whole of `verify` took 3 min 35 s on GitHub, including 8 seconds for the browser setup and 69 seconds for the seven checks. The longest, `check_visit.py`, sets the total. Each check is stopped after five minutes.
 
 ## Preparing a private acceptance copy
 

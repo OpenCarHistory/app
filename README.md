@@ -10,7 +10,7 @@ The app is made for buying a used car in France, and its interface is in French.
 
 [Privacy, erasure and private reporting](docs/CONFIDENTIALITE.md)
 
-1. [Search](docs/RECHERCHE.md) for a make, an engine or a CNIT (the French type-approval code, field D.2.1 on the registration certificate). Try `Mégane dCi` or `M10ALFVP000G340`.
+1. [Search](docs/RECHERCHE.md) for a make, an engine or a CNIT (the French type-approval code, field D.2.1 on the registration certificate). Try `Mégane dCi` or `M10ALFVP000G340`. With the certificate at hand, [fill in its technical fields](docs/RECHERCHE.md#searching-with-the-certificate-fields) to list the versions they allow.
 2. Tick a version to open its record. Keep this selection and run a second search to compare two cars.
 3. Check the power in kW, the mass in running order and the type-approval data. The ch/t ratio (metric horsepower per tonne) uses the minimum mass. Type-approval values do not predict real consumption.
 4. Open "Mes dossiers" (my files) to record separately the advertised version and mileage of cars A and B. State where the statement came from. Browsing the catalogue remains independent and the listing's data never replaces a technical record.

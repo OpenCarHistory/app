@@ -57,6 +57,34 @@ bool _isDecimalMark(List<int> units, int i) {
       digit(i + 1);
 }
 
+// Usual names that the catalogue never writes. Each one must stand for the
+// same cars as the start of their catalogue names: see docs/RECHERCHE.md.
+const _mercedesClasses = 'a|b|c|cl|cla|cls|e|g|gl|gla|glk|ml|r|s|sl|slk|v';
+final _mercedesName = RegExp('^($_mercedesClasses)(?![a-z])');
+final _bmwName = RegExp(r'^(?:m?([1-7])[0-9]{2}[a-z]|activehybrid ([1-7]))');
+final _usualName = RegExp(
+  '\\bclasse ($_mercedesClasses|m)(?![a-z])|\\bserie ?([1-8])\\b',
+);
+
+/// The words of [query], where "classe A" or "série 3" is a single term.
+///
+/// Such a term holds a space, so [Car.rank] never looks for it in pieces.
+List<String> searchTerms(String query) {
+  final families = <String>[];
+  final others = normalize(query, decimals: true).replaceAllMapped(_usualName, (
+    match,
+  ) {
+    final letters = match[1];
+    families.add(
+      letters == null
+          ? 'serie ${match[2]}'
+          : 'classe ${letters == 'm' ? 'ml' : letters}',
+    );
+    return ' ';
+  }).trim();
+  return [...families, if (others.isNotEmpty) ...others.split(RegExp(' +'))];
+}
+
 const march2015 = CatalogEdition(
   sourceId: 'ademe',
   editionId: '2015-03',
@@ -186,14 +214,33 @@ class Car {
   late final String _words = normalize('$make $name $fuel', decimals: true);
   late final String _codes = normalize('$cnit $tvv', decimals: true);
 
+  /// "classe a" for an A 160, "serie 3" for a 320d, null for the other models.
+  ///
+  /// An M3 or an X3 has its own name and is not a "série 3" here.
+  late final String? _family = () {
+    final model = normalize(name);
+    if (make.startsWith('MERCEDES')) {
+      final letters = _mercedesName.firstMatch(model)?[1];
+      return letters == null ? null : 'classe $letters';
+    }
+    if (make != 'BMW') return null;
+    final match = _bmwName.firstMatch(model);
+    return match == null ? null : 'serie ${match[1] ?? match[2]}';
+  }();
+
   /// How well this row answers [terms], lowest first, or null if it does not.
   ///
+  /// [terms] comes from [searchTerms].
   /// 0: every term is in the make, name or fuel. 1: so is every term except an
   /// engine size, and the name gives no size at all. From 2: one more for each
   /// term found only in a code.
   int? rank(List<String> terms) {
     var inCodes = 0, sizes = 0;
     for (final term in terms) {
+      if (term.contains(' ')) {
+        if (term != _family) return null;
+        continue;
+      }
       if (_words.contains(term)) continue;
       if (_codes.contains(term)) {
         inCodes++;

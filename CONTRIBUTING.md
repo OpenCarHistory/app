@@ -45,7 +45,7 @@ bash tools/check.sh
 
 This checks the catalogue, formatting, analysis, tests and Web build. It stops at the first failure. GitHub runs the same command on each pull request.
 
-If you change what the app stores, sends, copies or prints, also follow the [privacy review checklist](docs/CONFIDENTIALITE.md#reproducible-review-checklist). `tools/check.sh` does not run the browser scripts.
+If you change what the app stores, sends, copies or prints, also follow the [privacy review checklist](docs/CONFIDENTIALITE.md#reproducible-review-checklist). `tools/check.sh` does not run the browser scripts. On Linux x86-64, run `bash tools/setup_browser.sh` once, then `bash tools/check_browser.sh`. The pull request's `verify` check [runs them too](docs/LIVRAISON.md#browser-checks-in-verify).
 
 ## Open a pull request
 

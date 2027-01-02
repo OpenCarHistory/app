@@ -6,6 +6,8 @@ from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from flutter_input import TAKEOVER, focus
+
 ROOT = Path(__file__).resolve().parents[1] / "build/web"
 HOME = "http://localhost/app/"
 MARKER = "ochtestlocalqx"
@@ -19,6 +21,7 @@ def require(ok, category):
 
 def run(browser):
     context = browser.new_context(service_workers="block", locale="fr-FR")
+    context.add_init_script(TAKEOVER)
     page = context.new_page()
     violations = set()
     requests = []
@@ -74,9 +77,7 @@ def run(browser):
     field = page.get_by_role("textbox").filter(visible=True).first
 
     def search():
-        # A bulk insertion may target an old field while Flutter
-        # restores input after clearing. Replay the keystrokes.
-        field.click()
+        focus(page, field)
         field.press_sequentially(MARKER, delay=45)
         require(field.input_value() == MARKER, "complete input")
         page.get_by_text("Aucune version trouvée", exact=True).wait_for()

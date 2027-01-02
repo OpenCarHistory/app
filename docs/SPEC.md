@@ -14,7 +14,7 @@ The initial version is a Flutter Web comparison tool. It searches two separate A
 |---|---|---|
 | I only have the listing | Search for a model, keep several candidates and prepare questions | The year of first registration is not enough to choose a version |
 | The seller knows the CNIT | Search for the code and compare the variants | A single value can lead to several rows |
-| I only have the licence plate | Explain which fields and supporting documents to ask for | The site does not reconstruct the registration certificate from the plate |
+| I only have the licence plate | Show its format, then explain which fields and supporting documents to ask for | The site does not reconstruct the registration certificate from the plate |
 | The seller shares a report | Record the useful facts with their date and origin | Sharing remains voluntary and coverage may be partial |
 | I am unsure whether to travel | See the missing documents and the discrepancies to clarify | The buyer keeps the final decision |
 
@@ -47,7 +47,8 @@ The personal criterion "CT favorable documenté avant déplacement" (favourable 
 2. Ignore case, common accents, punctuation and extra spaces in free-text search. Keep the source value for display. Rank an exact CNIT ahead of partial matches.
 3. Show the number of candidates, the active filters and a command to clear them. If the catalogue has no result, state which edition was searched and offer to continue without a record.
 4. Highlight useful differences, including fuel, power, gearbox, mass and variant. Never arbitrarily select the first row.
-5. Keep two independent selections. Replacing a selection requires an explicit action. Changing a candidate record does not delete the readings already entered.
+5. From the certificate fields D.1, D.2, D.2.1, D.3, P.2 and P.3, list the possible versions, show which fields agree, differ or are missing, and name the next field to ask for. Never treat the last one left as confirmed.
+6. Keep two independent selections. Replacing a selection requires an explicit action. Changing a candidate record does not delete the readings already entered.
 
 Every record gives access to the producer, edition, units, licence and limits. Missing data is shown as "Non renseigné" (not provided). A type-approval value remains identified as such. Torque and its engine-speed range require published data for the variant concerned.
 
